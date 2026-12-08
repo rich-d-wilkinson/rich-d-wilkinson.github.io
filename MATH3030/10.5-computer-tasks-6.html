@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>10.5 Computer tasks | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="10.5 Computer tasks | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -398,7 +398,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h2><span class="header-section-number">10.5</span> Computer tasks<a href="10.5-computer-tasks-6.html#computer-tasks-6" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="q1-1" class="section level5 unnumbered hasAnchor">
 <h5>Q1<a href="10.5-computer-tasks-6.html#q1-1" class="anchor-section" aria-label="Anchor link to header"></a></h5>
-<p>The gasoline dataset in the <code>pls</code> dataset consists of data on 60 different gasoline samples. For each sample, the near-infra-read (NIR) spectrum has been measured, which consists of measurements at 401 different wavelengths.</p>
+<p>The gasoline dataset in the <code>pls</code> package consists of data on 60 different gasoline samples. For each sample, the near-infrared (NIR) spectrum has been measured, which consists of measurements at 401 different wavelengths.</p>
 <div class="sourceCode" id="cb333"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb333-1"><a href="10.5-computer-tasks-6.html#cb333-1" tabindex="-1"></a><span class="fu">library</span>(pls)</span>
 <span id="cb333-2"><a href="10.5-computer-tasks-6.html#cb333-2" tabindex="-1"></a><span class="fu">data</span>(gasoline)</span>
 <span id="cb333-3"><a href="10.5-computer-tasks-6.html#cb333-3" tabindex="-1"></a><span class="fu">matplot</span>(<span class="fu">seq</span>(<span class="dv">900</span>,<span class="dv">1700</span>,<span class="dv">2</span>),<span class="fu">t</span>(gasoline<span class="sc">$</span>NIR), <span class="at">type=</span><span class="st">&#39;l&#39;</span>, <span class="at">ylab=</span><span class="st">&#39;log(1/R)&#39;</span>,</span>
@@ -425,7 +425,7 @@ How many principal components would you retain in your model to ensure the best 
 </div>
 <div id="q2-1" class="section level5 unnumbered hasAnchor">
 <h5>Q2<a href="10.5-computer-tasks-6.html#q2-1" class="anchor-section" aria-label="Anchor link to header"></a></h5>
-<p>The <code>lm</code> command in R will automatically work if you pass in a matrix of response variables. To demonstrate this, lets try to predict the sepal width and sepal length from the petal length and widths for the iris data.</p>
+<p>The <code>lm</code> command in R will automatically work if you pass in a matrix of response variables. To demonstrate this, let’s try to predict the sepal width and sepal length from the petal length and widths for the iris data.</p>
 <div class="sourceCode" id="cb336"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb336-1"><a href="10.5-computer-tasks-6.html#cb336-1" tabindex="-1"></a><span class="fu">lm</span>(<span class="fu">cbind</span>(Sepal.Length, Sepal.Width) <span class="sc">~</span> Petal.Length<span class="sc">+</span>Petal.Width,</span>
 <span id="cb336-2"><a href="10.5-computer-tasks-6.html#cb336-2" tabindex="-1"></a>   <span class="at">data=</span>iris)</span></code></pre></div>
 <p>Check that the parameter estimates you find are the same as if you did two univariate linear regressions.</p>

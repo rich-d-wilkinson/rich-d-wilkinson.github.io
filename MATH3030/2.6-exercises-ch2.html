@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>2.6 Exercises | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="2.6 Exercises | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -409,7 +409,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 \end{array}\right)\]</span></p>
 <ul>
 <li>What is <span class="math inline">\(\operatorname{rank}(\mathbf A)\)</span>?</li>
-<li>Write the product <span class="math inline">\(\mathbf A\mathbf x\)</span> where <span class="math inline">\(\mathbf x^\top=(x_1, x_2, x_3)\)</span> as both the inner product of the rows of <span class="math inline">\(\mathbf A\)</span> and <span class="math inline">\(\mathbf x\)</span>, and as a linear combination of the columns of <span class="math inline">\(\mathbf A\)</span> (see section <a href="2.2-linalg-vecspaces.html#colsspace">2.2.2</a>)</li>
+<li>Write the product <span class="math inline">\(\mathbf A\mathbf x\)</span> where <span class="math inline">\(\mathbf x^\top=(x_1, x_2, x_3)\)</span> as both the inner product of the rows of <span class="math inline">\(\mathbf A\)</span> and <span class="math inline">\(\mathbf x\)</span>, and as a linear combination of the columns of <span class="math inline">\(\mathbf A\)</span> (see Section <a href="2.2-linalg-vecspaces.html#colsspace">2.2.2</a>)</li>
 <li>Describe the column space of <span class="math inline">\(\mathbf A\)</span>. What is its dimension?</li>
 <li>Find a vector in the kernel of <span class="math inline">\(\mathbf A\)</span>.</li>
 <li>Describe the kernel of <span class="math inline">\(\mathbf A\)</span> as a vector space and give a basis for the space.</li>
@@ -421,7 +421,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><p>Let’s consider the inner product space <span class="math inline">\(\mathbb{R}^3\)</span> with the Euclidean inner product
 <span class="math display">\[\langle \mathbf x, \mathbf y\rangle = \mathbf x^\top \mathbf y\]</span>
 Let
-<span class="math display">\[\mathbf x_1 = \left(\begin{array}{c}1\\2\\0\end{array}\right), \quad \mathbf x_2 = \left(\begin{array}{c}-1\\0\\-2\end{array}\right). \quad \mathbf x_3 = \left(\begin{array}{c}2\\-1\\1\end{array}\right)
+<span class="math display">\[\mathbf x_1 = \left(\begin{array}{c}1\\2\\0\end{array}\right), \quad \mathbf x_2 = \left(\begin{array}{c}-1\\0\\-2\end{array}\right), \quad \mathbf x_3 = \left(\begin{array}{c}2\\-1\\1\end{array}\right)
   \]</span></p>
 <ul>
 <li>What is the angle between <span class="math inline">\(\mathbf x_1\)</span> and <span class="math inline">\(\mathbf x_2\)</span>? Which pairs of vectors are orthogonal to each other?</li>
@@ -448,7 +448,7 @@ where <span class="math inline">\(\mathbf Q\)</span> is an <span class="math inl
 <li>Show that <span class="math inline">\(\mathbf P\)</span> is a projection matrix.</li>
 <li>Describe the subspace <span class="math inline">\(\mathbf P\)</span> projects onto.</li>
 <li>Describe the image and kernel of <span class="math inline">\(\mathbf P\)</span>.</li>
-<li>Repeat the above questions using <span class="math inline">\(\mathbf I-\mathbf P\)</span> and check proposition <a href="2.3-linalg-innerprod.html#prp:projIP">2.4</a>.</li>
+<li>Repeat the above questions using <span class="math inline">\(\mathbf I-\mathbf P\)</span> and check Proposition <a href="2.3-linalg-innerprod.html#prp:projIP">2.4</a>.</li>
 </ul></li>
 <li><p>Let <span class="math inline">\(W=\mathbb{R}^3\)</span> with the usual inner product.
 Consider the orthogonal projection from <span class="math inline">\(W\)</span> onto the subspace <span class="math inline">\(U\)</span> defined by
@@ -458,8 +458,8 @@ Consider the orthogonal projection from <span class="math inline">\(W\)</span> o
 <li>What is the projection of the vector <span class="math display">\[\mathbf v=\left(\begin{array}{c} 1\\1\\0\end{array}\right)\]</span>
 onto <span class="math inline">\(U\)</span>? Show that this vector does minimize <span class="math inline">\(||\mathbf v-\mathbf u||\)</span> for <span class="math inline">\(\mathbf u\in U\)</span>.</li>
 </ul></li>
-<li><p>The centering matrix will be play an important role in this module, as we will use it to remove the column means from a matrix (so that each column has mean zero), <em>centering</em> the matrix.</p>
-<p>Define <span class="math display">\[\mathbf H=\mathbf I_n - n^{-1}{\bf 1}_n {\bf 1}_n^\top\]</span> to be the <span class="math inline">\(n \times n\)</span> centering matrix (see <a href="2.4-centering-matrix.html#centering-matrix">2.4</a>).<br />
+<li><p>The centering matrix will play an important role in this module, as we will use it to remove the column means from a matrix (so that each column has mean zero), <em>centering</em> the matrix.</p>
+<p>Define <span class="math display">\[\mathbf H=\mathbf I_n - n^{-1}{\bf 1}_n {\bf 1}_n^\top\]</span> to be the <span class="math inline">\(n \times n\)</span> centering matrix (see Section <a href="2.4-centering-matrix.html#centering-matrix">2.4</a>).<br />
 Let <span class="math inline">\(\mathbf x=(x_1, \ldots , x_n)^\top\)</span> denote a vector and let <span class="math inline">\(\mathbf X=[\mathbf x_1 ,\ldots , \mathbf x_n]^\top\)</span> denote an <span class="math inline">\(n \times p\)</span> data matrix.</p>
 <p>Define the scalar sample mean to be <span class="math inline">\(\bar{x}=n^{-1}\sum_{i=1}^n x_i\)</span> and the sample mean vector to be <span class="math inline">\(\bar{\mathbf x}=n^{-1} \sum_{i=1}^n \mathbf x_i\)</span>.</p>
 <ol style="list-style-type: lower-roman">

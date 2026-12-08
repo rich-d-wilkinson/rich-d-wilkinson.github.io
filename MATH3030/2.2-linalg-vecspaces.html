@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>2.2 Vector spaces | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="2.2 Vector spaces | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -427,8 +427,8 @@ are said to be <strong>linearly dependent</strong> if there exist scalars
 Otherwise, these vectors are said to be <strong>linearly independent</strong>.</p>
 </div>
 <div class="definition">
-<p><span id="def:span" class="definition"><strong>Definition 2.3  </strong></span>Given a set of vectors <span class="math inline">\(S=\{s_1, \ldots, s_n\}\)</span>, the <strong>span</strong> of <span class="math inline">\(S\)</span> is the smallest vector space containing <span class="math inline">\(S\)</span> or equivalently, is the set of all linear combinations of vectors from <span class="math inline">\(S\)</span>
-<span class="math display">\[\operatorname{span}(S) = \left\{ \sum_{i=1}^k \alpha_i s_i \mid k \in \mathbb{N}, \alpha_i \in \mathbb{R}, s_i \in S\right\}\]</span></p>
+<p><span id="def:span" class="definition"><strong>Definition 2.3  </strong></span>Given a set of vectors <span class="math inline">\(S=\{\mathbf{s}_1, \ldots, \mathbf{s}_n\}\)</span>, the <strong>span</strong> of <span class="math inline">\(S\)</span> is the smallest vector space containing <span class="math inline">\(S\)</span> or equivalently, is the set of all linear combinations of vectors from <span class="math inline">\(S\)</span>
+<span class="math display">\[\operatorname{span}(S) = \left\{ \sum_{i=1}^n \alpha_i \mathbf{s}_i \mid \alpha_i \in \mathbb{R}\right\}\]</span></p>
 </div>
 <div class="definition">
 <p><span id="def:basis" class="definition"><strong>Definition 2.4  </strong></span>A <strong>basis</strong> of a vector space <span class="math inline">\(V\)</span> is a set of linearly independent vectors in <span class="math inline">\(V\)</span> that span <span class="math inline">\(V\)</span>.</p>
@@ -451,12 +451,12 @@ Otherwise, these vectors are said to be <strong>linearly independent</strong>.</
 <p>But a better way to think of <span class="math inline">\(\mathbf A\mathbf x\)</span> is as a linear combination of the columns of <span class="math inline">\(\mathbf A\)</span>.</p>
 <p><span class="math display">\[ \left( \begin{array}{cc} 1 &amp; 2\\ 3&amp;4\\5&amp;6\end{array}\right) \left(\begin{array}{c}x_1\\ x_2\end{array}\right) = x_1\left(\begin{array}{c}1\\3\\5 \end{array}\right)+x_2\left(\begin{array}{c}2\\4\\6 \end{array}\right)\]</span></p>
 <div class="definition">
-<p><span id="def:rank" class="definition"><strong>Definition 2.6  </strong></span>The <strong>column space</strong> of a <span class="math inline">\(n\times p\)</span> matrix <span class="math inline">\(\mathbf A\)</span> is the set of all linear combinations of the columns of <span class="math inline">\(\mathbf A\)</span>:
+<p><span id="def:rank" class="definition"><strong>Definition 2.6  </strong></span>The <strong>column space</strong> of an <span class="math inline">\(n\times p\)</span> matrix <span class="math inline">\(\mathbf A\)</span> is the set of all linear combinations of the columns of <span class="math inline">\(\mathbf A\)</span>:
 <span class="math display">\[\mathcal{C}(\mathbf A) = \{\mathbf A\mathbf x:  \mathbf x\in \mathbb{R}^p\}\subset \mathbb{R}^n\]</span></p>
 </div>
 <p>For <span class="math display">\[\mathbf A=\left( \begin{array}{cc} 1 &amp; 2\\ 3&amp;4\\5&amp;6\end{array}\right) \]</span> we can see that the column space is a 2-dimensional plane in <span class="math inline">\(\mathbb{R}^3\)</span>. The matrix <span class="math inline">\(\mathbf B\)</span> has the same column space as <span class="math inline">\(\mathbf A\)</span>
 <span class="math display">\[\mathbf B=\left( \begin{array}{cccc} 1 &amp; 2&amp;3 &amp;4\\ 3&amp;4 &amp;7&amp;10\\5&amp;6&amp;11&amp;16\end{array}\right) \]</span></p>
-<p>The number of linearly independent columns of <span class="math inline">\(\mathbf A\)</span> is called the <strong>column rank</strong> of <span class="math inline">\(\mathbf A\)</span>, and is equal to the dimension of the column space of <span class="math inline">\(\mathcal{C}(\mathbf A)\)</span>. The <strong>column rank</strong> of <span class="math inline">\(\mathbf A\)</span> and <span class="math inline">\(\mathbf B\)</span> is 2.</p>
+<p>The number of linearly independent columns of <span class="math inline">\(\mathbf A\)</span> is called the <strong>column rank</strong> of <span class="math inline">\(\mathbf A\)</span>, and is equal to the dimension of the column space <span class="math inline">\(\mathcal{C}(\mathbf A)\)</span>. The <strong>column rank</strong> of <span class="math inline">\(\mathbf A\)</span> and <span class="math inline">\(\mathbf B\)</span> is 2.</p>
 <p>The <strong>row space</strong> of <span class="math inline">\(\mathbf A\)</span> is defined to be the column space of <span class="math inline">\(\mathbf A^\top\)</span>, and the <strong>row rank</strong> is the number of linearly independent rows of <span class="math inline">\(\mathbf A\)</span>.</p>
 <div class="theorem">
 <p><span id="thm:rowrank" class="theorem"><strong>Theorem 2.1  </strong></span>The <strong>row rank</strong> of a matrix equals the <strong>column rank</strong>.</p>
@@ -465,7 +465,7 @@ Otherwise, these vectors are said to be <strong>linearly independent</strong>.</
 <div class="proof">
 <p><span id="unlabeled-div-1" class="proof"><em>Proof</em>. </span>The proof of this theorem is very simple. Let <span class="math inline">\(\mathbf C\)</span> be an <span class="math inline">\(n \times r\)</span> matrix (where <span class="math inline">\(r=\operatorname{rank}(\mathbf A)\)</span>) with columns chosen to be a set of <span class="math inline">\(r\)</span> linearly independent columns from <span class="math inline">\(\mathbf A\)</span>. Then we know each column of <span class="math inline">\(\mathbf A\)</span> can be written as a linear combination of the columns of <span class="math inline">\(\mathbf C\)</span>, i.e.
 <span class="math display">\[\mathbf A= \mathbf C\mathbf R.\]</span>
-The dimension of <span class="math inline">\(\mathbf R\)</span> must be <span class="math inline">\(r \times p\)</span>. But now we can see that the rows of <span class="math inline">\(\mathbf A\)</span> are formed by a linear combination of the rows of <span class="math inline">\(\mathbf R\)</span>. Thus the row rank of <span class="math inline">\(\mathbf A\)</span> is at most <span class="math inline">\(r\)</span> (=the column rank of <span class="math inline">\(\mathbf A\)</span>). This holds for any matrix, so is true for <span class="math inline">\(\mathbf A^\top\)</span>: namely <span class="math inline">\(\operatorname{row-rank}(A^\top)\leq \operatorname{column-rank}(A^\top)\)</span>. But the row space of <span class="math inline">\(\mathbf A^\top\)</span> equals <span class="math inline">\(\mathcal{C}(\mathbf A)\)</span>, thus proving the theorem!</p>
+The dimension of <span class="math inline">\(\mathbf R\)</span> must be <span class="math inline">\(r \times p\)</span>. But now we can see that the rows of <span class="math inline">\(\mathbf A\)</span> are formed by a linear combination of the rows of <span class="math inline">\(\mathbf R\)</span>. Thus the row rank of <span class="math inline">\(\mathbf A\)</span> is at most <span class="math inline">\(r\)</span> (=the column rank of <span class="math inline">\(\mathbf A\)</span>). This holds for any matrix, so is true for <span class="math inline">\(\mathbf A^\top\)</span>: namely <span class="math inline">\(\operatorname{row-rank}(\mathbf A^\top)\leq \operatorname{column-rank}(\mathbf A^\top)\)</span>. But the row space of <span class="math inline">\(\mathbf A^\top\)</span> equals <span class="math inline">\(\mathcal{C}(\mathbf A)\)</span>, thus proving the theorem!</p>
 </div>
 <div class="corollary">
 <p><span id="cor:unnamed-chunk-1" class="corollary"><strong>Corollary 2.1  </strong></span>The rank of an <span class="math inline">\(n\times p\)</span> matrix is at most <span class="math inline">\(\min(n,p)\)</span>.</p>
@@ -490,7 +490,7 @@ So the rank of <span class="math inline">\(\mathbf D\)</span> is <span class="ma
 \end{align*}\]</span></p>
 <p>The <strong>image</strong> of <span class="math inline">\(\mathbf A\)</span> is precisely the column space of <span class="math inline">\(\mathbf A\)</span>:
 <span class="math display">\[\operatorname{Im}(\mathbf A) = \{\mathbf A\mathbf x: \mathbf x\in \mathbb{R}^p\}=\mathcal{C}(\mathbf A) \subset \mathbb{R}^n\]</span></p>
-<p>The <strong>kernel</strong> of <span class="math inline">\(A\)</span> is the set of vectors mapped to zero:
+<p>The <strong>kernel</strong> of <span class="math inline">\(\mathbf A\)</span> is the set of vectors mapped to zero:
 <span class="math display">\[\operatorname{Ker}(\mathbf A)=\{\mathbf x: \mathbf A\mathbf x={\boldsymbol 0}\}\subset \mathbb{R}^p\]</span>
 and is sometimes called the <strong>null-space</strong> of <span class="math inline">\(\mathbf A\)</span> and denoted <span class="math inline">\(\mathcal{N}(\mathbf A)\)</span>.</p>
 <div class="theorem">
@@ -499,7 +499,7 @@ and is sometimes called the <strong>null-space</strong> of <span class="math inl
 </div>
 <p>If we’re thinking about matrices, then <span class="math inline">\(\dim \mathcal{C}(\mathbf A)+\dim \mathcal{N}(\mathbf A)=p\)</span>, or equivalently that<br />
 <span class="math inline">\(\operatorname{rank}(\mathbf A)+\dim \mathcal{N}(\mathbf A)=p\)</span>.</p>
-<p>We’ve already said that the row space of <span class="math inline">\(\mathbf A\)</span> is <span class="math inline">\(\mathcal{C}(\mathbf A^\top)\)</span>. The left-null space is <span class="math inline">\(\{\mathbf x\in \mathbb{R}^n: \mathbf x^\top \mathbf A={\boldsymbol 0}\}\)</span> or equivalently <span class="math inline">\(\{x \in \mathbb{R}^n: \mathbf A^\top \mathbf x=0\}=\mathcal{N}(\mathbf A^\top)\)</span>. And so by the rank-nullity theorem we must have
+<p>We’ve already said that the row space of <span class="math inline">\(\mathbf A\)</span> is <span class="math inline">\(\mathcal{C}(\mathbf A^\top)\)</span>. The left-null space is <span class="math inline">\(\{\mathbf x\in \mathbb{R}^n: \mathbf x^\top \mathbf A={\boldsymbol 0}\}\)</span> or equivalently <span class="math inline">\(\{\mathbf x\in \mathbb{R}^n: \mathbf A^\top \mathbf x={\boldsymbol 0}\}=\mathcal{N}(\mathbf A^\top)\)</span>. And so by the rank-nullity theorem we must have
 <span class="math display">\[n=\dim \mathcal{C}(\mathbf A^\top) + \dim \mathcal{N}(\mathbf A^\top)=
 \operatorname{rank}(\mathbf A)+\dim \operatorname{Ker}(\mathbf A^\top).\]</span></p>
 <div class="example">
@@ -516,7 +516,7 @@ This is a single equation with three unknowns, and so there must be a plane of s
 So we have
 <span class="math display">\[\dim \mathcal{C}(\mathbf D)+\dim \mathcal{N}(\mathbf D)=1+2=3\]</span>
 as required by the rank-nullity theorem.</p>
-<p>If we consider <span class="math inline">\(\mathbf D^\top\)</span>, we already know <span class="math inline">\(\dim \mathcal{C}(\mathbf D^\top)=1\)</span> (as row-rank=column rank), and the rank-nullity theorem tells us that the dimension of the null space of <span class="math inline">\(\mathbf D^\top\)</span> must be <span class="math inline">\(2-1=1\)</span>. This is easy to confirm as <span class="math inline">\(\mathbf D^\top x=0\)</span> implies
+<p>If we consider <span class="math inline">\(\mathbf D^\top\)</span>, we already know <span class="math inline">\(\dim \mathcal{C}(\mathbf D^\top)=1\)</span> (as row-rank=column rank), and the rank-nullity theorem tells us that the dimension of the null space of <span class="math inline">\(\mathbf D^\top\)</span> must be <span class="math inline">\(2-1=1\)</span>. This is easy to confirm as <span class="math inline">\(\mathbf D^\top \mathbf x={\boldsymbol 0}\)</span> implies
 <span class="math display">\[x_1+2x_2=0\]</span>
 which is a line in <span class="math inline">\(\mathbb{R}^2\)</span>
 <span class="math display">\[\mathcal{N}(\mathbf D^\top) = \operatorname{span}\left\{ \left(\begin{array}{c}-2\\1\end{array}\right)\right\}\]</span></p>
@@ -525,7 +525,7 @@ which is a line in <span class="math inline">\(\mathbb{R}^2\)</span>
 <ul>
 <li>Precisely when the kernel of <span class="math inline">\(\mathbf A\)</span> contains only the zero vector, i.e., has dimension 0. In this case the column space of <span class="math inline">\(\mathbf A\)</span> is the original space, and <span class="math inline">\(\mathbf A\)</span> is surjective and so must have an inverse. A simpler way to determine if <span class="math inline">\(\mathbf A\)</span> has an inverse is to consider its determinant.</li>
 </ul>
-<p><strong>Question:</strong> Suppose we are given a <span class="math inline">\(n\times p\)</span> matrix <span class="math inline">\(\mathbf A\)</span>, and a n-vector <span class="math inline">\(\mathbf y\)</span>. When does
+<p><strong>Question:</strong> Suppose we are given an <span class="math inline">\(n\times p\)</span> matrix <span class="math inline">\(\mathbf A\)</span>, and an <span class="math inline">\(n\)</span>-vector <span class="math inline">\(\mathbf y\)</span>. When does
 <span class="math display">\[\mathbf A\mathbf x= \mathbf y\]</span>
 have a solution?</p>
 <ul>
@@ -536,7 +536,7 @@ have a solution?</p>
 <ul>
 <li>Suppose <span class="math inline">\(\mathbf x\)</span> and <span class="math inline">\(\mathbf x&#39;\)</span> are both solutions with <span class="math inline">\(\mathbf x\not =\mathbf x&#39;\)</span>. We can write <span class="math inline">\(\mathbf x&#39;=\mathbf x+\mathbf u\)</span> for some vector <span class="math inline">\(\mathbf u\)</span> and note that
 <span class="math display">\[\mathbf y=\mathbf A\mathbf x&#39; = \mathbf A\mathbf x+\mathbf A\mathbf u= \mathbf y+\mathbf A\mathbf u\]</span>
-and so <span class="math inline">\(\mathbf A\mathbf u={\boldsymbol 0}\)</span>, i.e., <span class="math inline">\(\mathbf u\in \mathcal{N}(\mathbf A)\)</span>. So there are multiple solutions when the null-space of <span class="math inline">\(\mathbf A\)</span> contains more than the zero vector. If the dimension of <span class="math inline">\(\mathcal{N}(A)\)</span> is one, there is a line of solutions. If the dimension is two, there is a plane of solutions, etc.</li>
+and so <span class="math inline">\(\mathbf A\mathbf u={\boldsymbol 0}\)</span>, i.e., <span class="math inline">\(\mathbf u\in \mathcal{N}(\mathbf A)\)</span>. So there are multiple solutions when the null-space of <span class="math inline">\(\mathbf A\)</span> contains more than the zero vector. If the dimension of <span class="math inline">\(\mathcal{N}(\mathbf A)\)</span> is one, there is a line of solutions. If the dimension is two, there is a plane of solutions, etc.</li>
 </ul>
 </div>
 </div>

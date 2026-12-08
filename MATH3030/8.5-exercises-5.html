@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>8.5 Exercises | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="8.5 Exercises | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -442,35 +442,34 @@ and that the largest eigenvalue of $\bW^{-1} \bB$ is $4.17$ with eigenvector $(1
 Calculate Fisher's linear discriminant function and compare the allocation regions with those given by the sample ML discriminant rule.
 -->
 <ol start="5" style="list-style-type: decimal">
-<li>The<code>palmerpenguins</code> R package contains size measurements of adult foraging penguins near Palmer Station, Antarctica.
+<li>The <code>palmerpenguins</code> R package contains size measurements of adult foraging penguins near Palmer Station, Antarctica.
 We will begin by looking at a subset of this data, looking at just the <em>Adelie</em> (<span class="math inline">\(n_1=151\)</span>) and <em>Chinstrap</em> (<span class="math inline">\(n_2=68\)</span>) penguins, and just the <em>bill length</em> and <em>bill depth</em> measurements. The sample mean and covariance for each group are</li>
 </ol>
 <p><span class="math display">\[\begin{align*}
-{\boldsymbol{\mu}}_{A}&amp;=\begin{pmatrix}38.8 \\18.3 \\\end{pmatrix} \qquad \boldsymbol{\Sigma}_A = \begin{pmatrix}7.09&amp;1.27 \\1.27&amp;1.48 \\\end{pmatrix}\\
-{\boldsymbol{\mu}}_{C}&amp;=\begin{pmatrix}48.8 \\18.4 \\\end{pmatrix}\qquad \boldsymbol{\Sigma}_C = \begin{pmatrix}11.2&amp;2.48 \\2.48&amp;1.29 \\\end{pmatrix}
+\hat{{\boldsymbol{\mu}}}_{A}&amp;=\begin{pmatrix}38.8 \\18.3 \\\end{pmatrix} \qquad \mathbf S_A = \begin{pmatrix}7.09&amp;1.27 \\1.27&amp;1.48 \\\end{pmatrix}\\
+\hat{{\boldsymbol{\mu}}}_{C}&amp;=\begin{pmatrix}48.8 \\18.4 \\\end{pmatrix}\qquad \mathbf S_C = \begin{pmatrix}11.2&amp;2.48 \\2.48&amp;1.29 \\\end{pmatrix}
 \end{align*}\]</span></p>
 <!-- 
 https://github.com/allisonhorst/palmerpenguins
 -->
 <ol style="list-style-type: lower-roman">
-<li><p>Find the ML discriminant rule for allocating a new penguin <span class="math inline">\(\mathbf z=(z_1,z_2)^T\)</span> as either <em>Adelie</em> or <em>Chinstrap</em> assuming that the population covariance matrices for the two groups are equal. In particular, determine the sample ML rule for allocating the new observation <span class="math inline">\(\mathbf z\)</span>. Find the equation of the straight line which separates the two allocation regions and plot the two regions graphically.</p></li>
+<li><p>Find the ML discriminant rule for allocating a new penguin <span class="math inline">\(\mathbf x=(x_1,x_2)^T\)</span> as either <em>Adelie</em> or <em>Chinstrap</em> assuming that the population covariance matrices for the two groups are equal. In particular, determine the sample ML rule for allocating the new observation <span class="math inline">\(\mathbf x\)</span>. Find the equation of the straight line which separates the two allocation regions and plot the two regions graphically.</p></li>
 <li><p>Find the Bayes discriminant rule estimating the prior probabilities using the observed frequencies <span class="math inline">\(n_1\)</span> and <span class="math inline">\(n_2\)</span>. How does this differ to the ML rule?</p></li>
 <li><p>In addition to the <em>Adelie</em> and <em>Chinstrap</em> penguins, there are also <span class="math inline">\(n_3=123\)</span> measurements on <em>Gentoo</em> penguins with sample mean and covariance
 <span class="math display">\[
-{\boldsymbol{\mu}}_{G}=\begin{pmatrix}47.5 \\15 \\\end{pmatrix} \qquad \boldsymbol{\Sigma}_G = \begin{pmatrix}9.5&amp;1.95 \\1.95&amp;0.963 \\\end{pmatrix}\]</span>
+\hat{{\boldsymbol{\mu}}}_{G}=\begin{pmatrix}47.5 \\15 \\\end{pmatrix} \qquad \mathbf S_G = \begin{pmatrix}9.5&amp;1.95 \\1.95&amp;0.963 \\\end{pmatrix}\]</span>
 The within-group covariance matrix is
-<span class="math display">\[ \frac{1}{342}(151 \mathbf S_A + 68 \mathbf S_C + 123 \mathbf S_G) = \begin{pmatrix}9.25&amp;1.9 \\1.9&amp;1.24 \\\end{pmatrix}.\]</span>
+<span class="math display">\[ \frac{1}{342}(150 \mathbf S_A + 67 \mathbf S_C + 122 \mathbf S_G) = \begin{pmatrix}8.68&amp;1.74 \\1.74&amp;1.25 \\\end{pmatrix}.\]</span>
 The eigendecomposition of <span class="math inline">\(\mathbf W^{-1}\mathbf B\)</span> is found in R to be</p></li>
 </ol>
-<div class="sourceCode" id="cb281"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb281-1"><a href="8.5-exercises-5.html#cb281-1" tabindex="-1"></a>WiB.eig</span></code></pre></div>
 <pre><code>## eigen() decomposition
 ## $values
-## [1] 9.847607 1.269243
+## [1] 7.563606 0.634458
 ## 
 ## $vectors
 ##            [,1]      [,2]
-## [1,]  0.3470103 0.3350582
-## [2,] -0.9378613 0.9421974</code></pre>
+## [1,]  0.3629885 0.3265380
+## [2,] -0.9317936 0.9451841</code></pre>
 <p>Calculate Fisher’s linear discriminant function using just a single LDA variable.</p>
 <ol start="4" style="list-style-type: lower-roman">
 <li>What would Fisher’s discriminant rule be if you use both LDA variables?</li>

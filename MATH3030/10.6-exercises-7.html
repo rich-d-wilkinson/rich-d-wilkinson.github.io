@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>10.6 Exercises | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="10.6 Exercises | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -401,7 +401,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><p>Show that the ridge regression estimator of <span class="math inline">\(\boldsymbol \beta\)</span> is
 <span class="math display">\[\hat{\boldsymbol \beta}^{ridge} = (\mathbf X^\top \mathbf X+ \lambda\mathbf I_p)^{-1}\mathbf X^\top \mathbf y.\]</span>
 Prove that the inverse exists if <span class="math inline">\(\lambda &gt; 0\)</span>.</p>
-<p>Finally, prove that the estimator can rewritten as
+<p>Finally, prove that the estimator can be rewritten as
 <span class="math display">\[\hat{\boldsymbol \beta}^{ridge} = \mathbf X^\top(\mathbf X\mathbf X^\top + \lambda\mathbf I_n)^{-1} \mathbf y.\]</span>
 When might this be useful?</p></li>
 </ol>
@@ -422,7 +422,7 @@ which can be rearranged to give
 $$\hat{\bbeta}^{ridge} = (\bX^\top \bX + \lambda\bI)^{-1}\bX^\top \by$$
 when the inverse exists. 
 
-To prove the inverse always exists if $\lambda>0$, note that a matrix is invertible if and only if it is positive definite.  If we let $\bw \in \mathbb{R}^p$, then 
+To prove the inverse always exists if $\lambda>0$, note that a positive definite matrix is invertible (all its eigenvalues are strictly positive).  If we let $\bw \in \mathbb{R}^p$ with $\bw \neq \bzero$, then 
 
 $$\bw^\top (\bX^\top \bX + \lambda \bI)\bw = (\bX\bw)^\top(\bX\bw)+\lambda \bw^\top \bw= ||\bX\bw||_2^2 + \lambda ||\bw||_2^2>0.$$
 
@@ -509,7 +509,8 @@ as required.
 Thus 
 $$\bA_k = \var(\hat{\bbeta}^{ols})-\var(\hat{\bbeta}_k) = \sigma^2 \sum_{i=k+1}^p \frac{\bv_i \bv_i^\top}{\lambda_i}
 $$
-and this is clearly positive definite as $\lambda_i>0$.
+and this is clearly positive semi-definite as $\lambda_i>0$.
+Consequently, for any $\bx \in \mathbb{R}^p$, $$\var(\bx^\top \hat{\bbeta}^{ols})-\var(\bx^\top \hat{\bbeta}_k) = \bx^\top \bA_k \bx \geq 0,$$ i.e. $\var(\bx^\top \hat{\bbeta}_k)\leq \var(\bx^\top \hat{\bbeta}^{ols})$.
 
 -->
 

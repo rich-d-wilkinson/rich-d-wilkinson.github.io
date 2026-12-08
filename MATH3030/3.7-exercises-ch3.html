@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>3.7 Exercises | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="3.7 Exercises | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -398,7 +398,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h2><span class="header-section-number">3.7</span> Exercises<a href="3.7-exercises-ch3.html#exercises-ch3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <!-- checked-->
 <ol start="0" style="list-style-type: decimal">
-<li><p>There is a great Twitter thread on the SVD by Daniella Witten. Read it <a href="https://twitter.com/WomenInStat/status/1285610321747611653">here</a>.</p></li>
+<li><p>There is a great Twitter thread on the SVD by Daniela Witten. Read it <a href="https://twitter.com/WomenInStat/status/1285610321747611653">here</a>.</p></li>
 <li><p>Let <span class="math inline">\(\boldsymbol{\Sigma}\)</span> be an arbitrary covariance matrix.</p>
 <ul>
 <li>Show <span class="math inline">\(\boldsymbol{\Sigma}\)</span> is symmetric and
@@ -424,7 +424,7 @@ The eigen-decomposition of <span class="math inline">\(\mathbf X^\top \mathbf X\
 \right) \left(\begin{array}{cc}3&amp;0\\0&amp;1\end{array}
 \right)\frac{1}{\sqrt{2}}\left(\begin{array}{cc}1&amp;-1\\1&amp;1\end{array}
 \right)^\top \]</span>
-Use this fact to compute answer the following questions:
+Use this fact to answer the following questions:
 <ul>
 <li>What are the singular values of <span class="math inline">\(\mathbf X\)</span>?</li>
 <li>What are the right singular vectors of <span class="math inline">\(\mathbf X\)</span>?</li>
@@ -440,13 +440,13 @@ Use this fact to compute answer the following questions:
 
 $$U =\left(\begin{array}{ccc}\frac{2}{\sqrt{6}}&0&\frac{1}{\sqrt{3}}\\
 \frac{1}{\sqrt{6}}& \frac{1}{\sqrt{2}}&\frac{-1}{\sqrt{3}}\\
-\frac{-1}{\sqrt{6}}& \frac{-1}{\sqrt{2}}&\frac{1}{\sqrt{3}}
+\frac{1}{\sqrt{6}}& \frac{-1}{\sqrt{2}}&\frac{-1}{\sqrt{3}}
 \end{array}
 \right)$$-->
 <ol start="4" style="list-style-type: decimal">
 <li><p>The SVD can be used to solve linear systems of the form
 <span class="math display">\[\mathbf A\mathbf x= \mathbf y\]</span>
-where <span class="math inline">\(\mathbf A\)</span> is a <span class="math inline">\(n\times p\)</span> matrix, with compact SVD
+where <span class="math inline">\(\mathbf A\)</span> is an <span class="math inline">\(n\times p\)</span> matrix, with compact SVD
 <span class="math inline">\(\mathbf A= \mathbf U\boldsymbol{\Sigma}\mathbf V^\top\)</span>.</p>
 <ul>
 <li><p>If <span class="math inline">\(\mathbf A\)</span> is a square invertible matrix, show that <span class="math display">\[\tilde{\mathbf x} = \mathbf V\boldsymbol{\Sigma}^{-1} \mathbf U^\top \mathbf y\]</span> is the unique solution to <span class="math inline">\(\mathbf A\mathbf x= \mathbf y\)</span>, i.e., show that <span class="math inline">\(\mathbf A^{-1} =  \mathbf V\boldsymbol{\Sigma}^{-1} \mathbf U^\top\)</span>.</p></li>
@@ -455,7 +455,7 @@ where <span class="math inline">\(\mathbf A\)</span> is a <span class="math inli
 \right)\)</span> and <span class="math inline">\(\mathbf y= \left(\begin{array}{c}2\\1\\1\end{array}
 \right)\)</span>. Then <span class="math inline">\(\mathbf A\mathbf x=\mathbf y\)</span> is an over-determined system in that there are 3 equations in 2 unknowns. Compute <span class="math inline">\(\tilde{\mathbf x}=\mathbf A^+\mathbf y\)</span>. Is this a solution to the equation?</p></li>
 </ul>
-<p><strong>Note</strong> that you computed the svd for <span class="math inline">\(\mathbf A\)</span> in Q2.</p>
+<p><strong>Note</strong> that you computed the svd for <span class="math inline">\(\mathbf A\)</span> in Q3.</p>
 <ul>
 <li>Now suppose <span class="math inline">\(\mathbf y= \left(\begin{array}{c}1\\-1\\1\end{array}
 \right)\)</span>. There is no solution to <span class="math inline">\(\mathbf A\mathbf x=\mathbf y\)</span> in this case as <span class="math inline">\(\mathbf y\)</span> is not in the column space of <span class="math inline">\(\mathbf A\)</span>. Prove that <span class="math inline">\({\tilde{\mathbf x}} = \mathbf A^+\mathbf y\)</span> solves the least squares problem
@@ -470,7 +470,7 @@ This is an underdetermined system, as there are 2 equations in 3 unknowns, and s
 <ul>
 <li>Find the full SVD for <span class="math inline">\(\mathbf B=\mathbf U\boldsymbol{\Sigma}\mathbf V^\top\)</span> (noting that <span class="math inline">\(\mathbf B=\mathbf A^\top\)</span> for <span class="math inline">\(\mathbf A\)</span> from the previous question).</li>
 <li>Compute
-<span class="math inline">\(\tilde{\mathbf x}=\mathbf B^+\mathbf y\)</span>, check it is a solution to the equation, and explain why <span class="math display">\[\tilde{\mathbf x}= \sum_{i=1}^r \mathbf v_i \frac{\mathbf u_i^\top \mathbf y}{\sigma_i}\]</span> in general, where <span class="math inline">\(r\leq max(n,p)\)</span> is the rank of <span class="math inline">\(\mathbf B\)</span>, and write out <span class="math inline">\(\tilde{\mathbf x}\)</span> explicitly in this form for the given <span class="math inline">\(\mathbf B\)</span>.</li>
+<span class="math inline">\(\tilde{\mathbf x}=\mathbf B^+\mathbf y\)</span>, check it is a solution to the equation, and explain why <span class="math display">\[\tilde{\mathbf x}= \sum_{i=1}^r \mathbf v_i \frac{\mathbf u_i^\top \mathbf y}{\sigma_i}\]</span> in general, where <span class="math inline">\(r\leq \min(n,p)\)</span> is the rank of <span class="math inline">\(\mathbf B\)</span>, and write out <span class="math inline">\(\tilde{\mathbf x}\)</span> explicitly in this form for the given <span class="math inline">\(\mathbf B\)</span>.</li>
 <li>Consider <span class="math inline">\(\mathbf x\)</span> of the form
 <span class="math display">\[\mathbf x= \tilde{\mathbf x} + \sum_{i=r+1}^p \alpha_i \mathbf v_i\]</span>
 and explain why any <span class="math inline">\(\mathbf x\)</span> of this form is also a solution to <span class="math inline">\(\mathbf B\mathbf x=\mathbf y\)</span>. Thus write out all possible solutions of the equation.</li>

@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>4.2 PCA: a formal description with proofs | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="4.2 PCA: a formal description with proofs | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -402,8 +402,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 \mathbf S=\mathbf V\boldsymbol \Lambda\mathbf V^\top = \sum_{j=1}^p  \lambda_j \mathbf v_j \mathbf v_j^\top,
 \tag{4.2}
 \end{equation}\]</span>
-where the eigenvalues are <span class="math inline">\(\lambda_1 \geq \lambda_2 \geq \lambda_p \geq 0\)</span> with <span class="math inline">\(\boldsymbol \Lambda=\text{diag}\{\lambda_1, \ldots, \lambda_p\}\)</span>, and <span class="math inline">\(\mathbf V\)</span> contains the eigenvectors of <span class="math inline">\(\mathbf S\)</span>. If <span class="math inline">\(\mathbf S\)</span> is of full rank, then <span class="math inline">\(\lambda_p&gt;0\)</span>. If <span class="math inline">\(\mathbf S\)</span> is rank <span class="math inline">\(r\)</span>, with <span class="math inline">\(r&lt;p\)</span>, then <span class="math inline">\(\lambda_{r+1}=\ldots \lambda_p=0\)</span> and we can truncate <span class="math inline">\(\mathbf V\)</span> to consider just the first <span class="math inline">\(r\)</span> columns.</p>
-<p>The principal components of <span class="math inline">\(\mathbf X\)</span> are defined sequentially. If the <span class="math inline">\(\mathbf v_k\)</span> is value of <span class="math inline">\(\mathbf u\)</span> that maximizes the objective for the <span class="math inline">\(k^{th}\)</span> problem (for <span class="math inline">\(k&lt;j\)</span>), then the <span class="math inline">\(j^{th}\)</span> principal component is the solution to the following optimization problem:
+where the eigenvalues are <span class="math inline">\(\lambda_1 \geq \lambda_2 \geq \ldots \geq \lambda_p \geq 0\)</span> with <span class="math inline">\(\boldsymbol \Lambda=\text{diag}\{\lambda_1, \ldots, \lambda_p\}\)</span>, and <span class="math inline">\(\mathbf V\)</span> contains the eigenvectors of <span class="math inline">\(\mathbf S\)</span>. If <span class="math inline">\(\mathbf S\)</span> is of full rank, then <span class="math inline">\(\lambda_p&gt;0\)</span>. If <span class="math inline">\(\mathbf S\)</span> is rank <span class="math inline">\(r\)</span>, with <span class="math inline">\(r&lt;p\)</span>, then <span class="math inline">\(\lambda_{r+1}=\ldots =\lambda_p=0\)</span> and we can truncate <span class="math inline">\(\mathbf V\)</span> to consider just the first <span class="math inline">\(r\)</span> columns.</p>
+<p>The principal components of <span class="math inline">\(\mathbf X\)</span> are defined sequentially. If <span class="math inline">\(\mathbf v_k\)</span> is the value of <span class="math inline">\(\mathbf u\)</span> that maximizes the objective for the <span class="math inline">\(k^{th}\)</span> problem (for <span class="math inline">\(k&lt;j\)</span>), then the <span class="math inline">\(j^{th}\)</span> principal component is the solution to the following optimization problem:
 <span class="math display" id="eq:pcmaxgen">\[\begin{equation}
 \max_{\mathbf u: \, \vert \vert \mathbf u\vert \vert =1}\mathbf u^\top \mathbf S\mathbf u
 \tag{4.3}
@@ -423,7 +423,7 @@ subject to Equation <a href="4.2-pca-a-formal-description-with-proofs.html#eq:pc
 <span class="math display">\[\mathcal{L} = \mathbf u^\top  \mathbf S\mathbf u+\lambda(1-\mathbf u^\top \mathbf u)\]</span>
 Differentiating (see <a href="2.1-linalg-basics.html#vectordiff">2.1.4</a>) with respect to <span class="math inline">\(\mathbf u\)</span> and setting the derivative equal to zero gives
 <span class="math display">\[2\mathbf S\mathbf u-2\lambda \mathbf u=0\]</span>
-Rearranging we see that <span class="math inline">\(\mathbf u\)</span> must satify
+Rearranging we see that <span class="math inline">\(\mathbf u\)</span> must satisfy
 <span class="math display">\[\mathbf S\mathbf u=\lambda \mathbf u\mbox{ with } \mathbf u^\top \mathbf u=1\]</span>
 i.e., <span class="math inline">\(\mathbf u\)</span> is a unit eigenvector of <span class="math inline">\(\mathbf S\)</span>. Substituting this back in to the objective we see
 <span class="math display">\[\mathbf u^\top \mathbf S\mathbf u= \lambda\]</span>
@@ -464,7 +464,7 @@ In matrix form, the full set of PC scores is given by
 <ol style="list-style-type: decimal">
 <li><p>The sample mean vector of <span class="math inline">\(\mathbf y_1, \ldots , \mathbf y_n\)</span> is the zero vector: <span class="math inline">\(\bar{\mathbf y}={\mathbf 0}_p\)</span></p></li>
 <li><p>The sample covariance matrix of <span class="math inline">\(\mathbf y_1, \ldots, \mathbf y_n\)</span> is
-<span class="math display">\[\Lambda = \operatorname{diag}(\lambda_1, \ldots, \lambda_p)\]</span>
+<span class="math display">\[\boldsymbol \Lambda= \operatorname{diag}(\lambda_1, \ldots, \lambda_p)\]</span>
 i.e., for each fixed <span class="math inline">\(j\)</span>, the sample variance of <span class="math inline">\(y_{ij}\)</span> is <span class="math inline">\(\lambda_j\)</span>, and <span class="math inline">\(y_{ij}\)</span> is uncorrelated with <span class="math inline">\(y_{ik}\)</span> for <span class="math inline">\(j\not = k\)</span>.</p></li>
 <li><p>For <span class="math inline">\(j\leq k\)</span> the sample variance of <span class="math inline">\(\{y_{ij}\}_{i=1, \ldots , n}\)</span> is greater than or equal to the sample variance of <span class="math inline">\(\{y_{ik}\}_{i=1, \ldots , n}\)</span>.
 <span class="math display">\[\mathbf v_1^\top \mathbf S\mathbf v_1 \geq \mathbf v_2^\top \mathbf S\mathbf v_2 \geq \ldots \geq \mathbf v_p^\top \mathbf S\mathbf v_p\geq 0\]</span>
@@ -476,17 +476,17 @@ Note that if <span class="math inline">\(\operatorname{rank}(\mathbf S)=r&lt;p\)
 </ol>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-15" class="proof"><em>Proof</em>. </span>For i.
+<p><span id="unlabeled-div-15" class="proof"><em>Proof</em>. </span>For 1.
 <span class="math display">\[\bar{\mathbf y} = \frac{1}{n}\sum_{i=1}^n \mathbf V^\top(\mathbf x_i-\bar{\mathbf x}) = \frac{1}{n} \mathbf V^\top\sum_{i=1}^n(\mathbf x_i-\bar{\mathbf x}) ={\boldsymbol 0}.\]</span></p>
 <p>For 2. the sample covariance matrix of <span class="math inline">\(\mathbf y_1, \ldots, \mathbf y_n\)</span> is
 <span class="math display">\[\begin{align*}
-\frac{1}{n}\sum_{i=1}^n \mathbf y_i \mathbf y_i^\top &amp;=\frac{1}{n} \sum \mathbf V^\top (\mathbf x_i-\bar{\mathbf x})(\mathbf x_i - \mathbf x)^\top \mathbf V\\
+\frac{1}{n}\sum_{i=1}^n \mathbf y_i \mathbf y_i^\top &amp;=\frac{1}{n} \sum \mathbf V^\top (\mathbf x_i-\bar{\mathbf x})(\mathbf x_i - \bar{\mathbf x})^\top \mathbf V\\
 &amp;=\mathbf V^\top \mathbf S\mathbf V\\
-&amp;=\mathbf V^\top \mathbf V\boldsymbol \Lambda\mathbf V^\top \mathbf V\mbox{ substiting the spectral decomposition for }\mathbf S\\
+&amp;=\mathbf V^\top \mathbf V\boldsymbol \Lambda\mathbf V^\top \mathbf V\mbox{ substituting the spectral decomposition for }\mathbf S\\
 &amp;=\boldsymbol \Lambda
 \end{align*}\]</span></p>
 <ol start="3" style="list-style-type: decimal">
-<li><p>is a consequence 2. and of ordering the eigenvalues in decreasing magnitude.</p></li>
+<li><p>is a consequence of 2. and of ordering the eigenvalues in decreasing magnitude.</p></li>
 <li><p>follows from lemma <a href="2.1-linalg-basics.html#lem:trace">2.1</a> and the spectral decomposition of <span class="math inline">\(\mathbf S\)</span>:
 <span class="math display">\[\operatorname{tr}(\mathbf S) = \operatorname{tr}(\mathbf V\boldsymbol \Lambda\mathbf V^\top)  =\operatorname{tr}(\mathbf V^\top \mathbf V\boldsymbol \Lambda)=\operatorname{tr}(\boldsymbol \Lambda)=\sum\lambda_i\]</span></p></li>
 <li><p>follows from <a href="3.2-spectraleigen-decomposition.html#prp:deteig">3.2</a>.</p></li>
@@ -621,7 +621,7 @@ of the variability in the sample is ‘explained’ by the <span class="math inl
 \begin{pmatrix}0.939&amp;0.052&amp;0.00583&amp;0.00334&amp;8.58e-17&amp;-1.27e-17 \\\end{pmatrix}
 \]</span></p>
 <p>There is no point computing the scores for PC 5 and 6, because these do not explain any of the variability in the data. Similarly, there is little value in computing the scores for PCs 3 &amp; 4 because they account for less than 1% of the variability in the data.</p>
-<p>We can, therefore, choose to compute only the first two PC scores. We are reducing the dimension of our data set from <span class="math inline">\(p=5\)</span> to <span class="math inline">\(p=2\)</span> while still retaining 99% of the variability. The first PC score/transformed variable is given by:
+<p>We can, therefore, choose to compute only the first two PC scores. We are reducing the dimension of our data set from <span class="math inline">\(p=6\)</span> to <span class="math inline">\(p=2\)</span> while still retaining 99% of the variability. The first PC score/transformed variable is given by:
 <span class="math display">\[\begin{align*}
 y_{i1} &amp;= -0.17(W_i-\bar{W}) +0.03(D_i-\bar{D}) +0.14(L_i-\bar{L})\\
 &amp; \qquad +-0.5(G_i-\bar{G}) +0.28(GA_i-\bar{GA})+-0.79(GD_i-\bar{GD}),
@@ -700,9 +700,9 @@ Leicester City
 </tr>
 </tbody>
 </table>
-<p>Now that we have reduced the dimension to <span class="math inline">\(p=2\)</span>, we can visualise the differences between the teams.</p>
+<p>Now that we have reduced the dimension to <span class="math inline">\(r=2\)</span>, we can visualise the differences between the teams.</p>
 <p><img src="04-pca_files/figure-html/unnamed-chunk-24-1.png" width="672" /></p>
-<p>We might interpret the PCs as follows. The first PC seems to measure the difference in goals scored and conceded between teams. Low values of PC1 indicate good peformance, and high values poor performance. Teams are rewarded with -0.79 for each positive goal difference, and -0.5 for each goal scored, whilst being penalised by 0.28 for every goal they concede. So a team with a large negative PC1 score tends to score lots of goals and concede few. If we rank teams by their PC1 score, and compare this with the rankings using 3 points for a win and 1 point for a draw we get a different ranking of the teams.</p>
+<p>We might interpret the PCs as follows. The first PC seems to measure the difference in goals scored and conceded between teams. Low values of PC1 indicate good performance, and high values poor performance. Teams are rewarded with -0.79 for each positive goal difference, and -0.5 for each goal scored, whilst being penalised by 0.28 for every goal they concede. So a team with a large negative PC1 score tends to score lots of goals and concede few. If we rank teams by their PC1 score, and compare this with the rankings using 3 points for a win and 1 point for a draw we get a different ranking of the teams.</p>
 <table>
 <thead>
 <tr class="header">
@@ -740,7 +740,7 @@ Leicester City
 </tbody>
 </table>
 <p>The second PC has a strong positive loading for both goals for and against. A team with a large positive PC 2 score was, therefore, involved in matches with lots of goals. We could, therefore, interpret PC 2 as an ‘entertainment’ measure, ranking teams according to their involvement in high-scoring games.</p>
-<p>The above example raises the question of how many PCs should we use in practice. If we reduce the dimension to <span class="math inline">\(p=1\)</span> then we can rank observations and analyse our new variable with univariate statistics. If we reduce the dimension to <span class="math inline">\(p=2\)</span> then it is still easy to visualise the data. However, reducing the dimension to <span class="math inline">\(p=1\)</span> or <span class="math inline">\(p=2\)</span> may involve losing lots of information and a sensible answer should depend on the objectives of the analysis and the data itself.</p>
+<p>The above example raises the question of how many PCs should we use in practice. If we reduce the dimension to <span class="math inline">\(r=1\)</span> then we can rank observations and analyse our new variable with univariate statistics. If we reduce the dimension to <span class="math inline">\(r=2\)</span> then it is still easy to visualise the data. However, reducing the dimension to <span class="math inline">\(r=1\)</span> or <span class="math inline">\(r=2\)</span> may involve losing lots of information and a sensible answer should depend on the objectives of the analysis and the data itself.</p>
 <p>The scree graph for the football example is:</p>
 <p><img src="04-pca_files/figure-html/unnamed-chunk-27-1.png" width="672" /></p>
 <p>There are many possible methods for choosing the number of PCs to retain for analysis, including:</p>
@@ -757,13 +757,13 @@ Note that all correlation matrices are also covariance matrices, but not all cov
 Before doing PCA we must decide whether to do PCA based on <span class="math inline">\(\mathbf S\)</span> or <span class="math inline">\(\mathbf R\)</span>? As we will see later</p>
 <ul>
 <li>PCA based on <span class="math inline">\(\mathbf R\)</span> (but not <span class="math inline">\(\mathbf S\)</span>) is scale invariant, whereas</li>
-<li>PCA based on <span class="math inline">\(\mathbf S\)</span> is invariant under orthogonal rotation.</li>
+<li>PCA based on <span class="math inline">\(\mathbf S\)</span> (but not <span class="math inline">\(\mathbf R\)</span>) is equivariant under orthogonal transformations (the eigenvalues and PC scores are unchanged, and the loadings are rotated).</li>
 </ul>
 <p>If the original <span class="math inline">\(p\)</span> variables represent very different types of quantity or show marked differences in variances, then it will usually be better to use <span class="math inline">\(\mathbf R\)</span> rather than <span class="math inline">\(\mathbf S\)</span>. However, in some circumstances, we may wish to use <span class="math inline">\(\mathbf S\)</span>, such as when the <span class="math inline">\(p\)</span> variables are measuring similar entities and the sample variances are not too different.</p>
 <p>Given that the required numerical calculations are easy to perform in R, we might wish to do it both ways and see if it makes much difference. To use the correlation matrix <span class="math inline">\(\mathbf R\)</span>, we just add the option <code>scale=TRUE</code> when using the <code>prcomp</code> command. Note that <code>prcomp</code> uses <span class="math inline">\(n-1\)</span> when computing the covariance matrix, rather than <span class="math inline">\(n\)</span>.</p>
 <div id="football-example-continued" class="section level4 hasAnchor" number="4.2.3.1">
 <h4><span class="header-section-number">4.2.3.1</span> Football example continued<a href="4.2-pca-a-formal-description-with-proofs.html#football-example-continued" class="anchor-section" aria-label="Anchor link to header"></a></h4>
-<p>If we repeat the analysis of the football data using <span class="math inline">\(\mathbf R\)</span> instead of <span class="math inline">\(\mathbf S\)</span>, we get find principal components:</p>
+<p>If we repeat the analysis of the football data using <span class="math inline">\(\mathbf R\)</span> instead of <span class="math inline">\(\mathbf S\)</span>, we find the principal components:</p>
 <p><span class="math display">\[\begin{align*}
 \boldsymbol \Lambda&amp;= \text{diag}\begin{pmatrix}4.51&amp;1.25&amp;0.156&amp;0.0863&amp;1.13e-32&amp;3.13e-35 \\\end{pmatrix}\\
 \;\\
@@ -797,14 +797,14 @@ The first PC now has loadings which are more evenly balanced across the 6 origin
 <td align="right">-1.29</td>
 </tr>
 <tr class="even">
-<td align="left">Chelsea</td>
-<td align="right">-1.29</td>
-<td align="right">1.08</td>
-</tr>
-<tr class="odd">
 <td align="left">Leicester City</td>
 <td align="right">-1.66</td>
 <td align="right">0.12</td>
+</tr>
+<tr class="odd">
+<td align="left">Chelsea</td>
+<td align="right">-1.29</td>
+<td align="right">1.08</td>
 </tr>
 <tr class="even">
 <td align="left">Tottenham Hotspur</td>
@@ -881,14 +881,14 @@ In the sample PCA case, the <span class="math inline">\(y_{ij}\)</span> can ofte
 </div>
 <p>Note that, defining <span class="math inline">\(\mathbf y=(Y_1, \ldots , Y_p)^\top\)</span> as before, part 1. implies that <span class="math inline">\({\mathbb{E}}(\mathbf y)={\mathbf 0}_p\)</span> and parts 2. and 3. together imply that
 <span class="math display">\[
-\text{Var}(\mathbf y)=\boldsymbol \Lambda\equiv \text{diag}(\check{\lambda}_1, \ldots , \check{\lambda}_p).
+\text{Var}(\mathbf y)=\check{\boldsymbol \Lambda} \equiv \text{diag}(\check{\lambda}_1, \ldots , \check{\lambda}_p).
 \]</span></p>
 <p>Consider now a repeated sampling framework in which we assume that <span class="math inline">\(\mathbf x_1, \ldots , \mathbf x_n\)</span> are IID random vectors from a population
 with mean vector <span class="math inline">\(\pmb \mu\)</span> and covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span>.</p>
 <p>What is the relationship between the sample PCA based on the sample of observed vectors <span class="math inline">\(\mathbf x_1, \ldots , \mathbf x_n\)</span>, and the population PCA based on the unobserved random vector <span class="math inline">\(\mathbf x\)</span>,
 from the same population?</p>
 <p>If the elements of <span class="math inline">\(\boldsymbol{\Sigma}\)</span> are all finite, then as <span class="math inline">\(n\)</span> increases, the elements of the sample covariance matrix <span class="math inline">\(\mathbf S\)</span> will converge to the corresponding elements
-of the population covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. Consequently, we expect the principal components from sample PCA to converge to the population PCA values as <span class="math inline">\(n\)</span> grows large. Justification of this statement comes from the weak law of large numbers applied to the components of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>, but the details are beyond the scope of this module.</p>
+of the population covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. Consequently, we expect the principal components from sample PCA to converge to the population PCA values as <span class="math inline">\(n\)</span> grows large (for the eigenvectors, up to sign and provided the population eigenvalues are distinct). Justification of this statement comes from the weak law of large numbers applied to the components of <span class="math inline">\(\mathbf S\)</span>, but the details are beyond the scope of this module.</p>
 </div>
 <div id="pca-under-transformations-of-variables" class="section level3 hasAnchor" number="4.2.5">
 <h3><span class="header-section-number">4.2.5</span> PCA under transformations of variables<a href="4.2-pca-a-formal-description-with-proofs.html#pca-under-transformations-of-variables" class="anchor-section" aria-label="Anchor link to header"></a></h3>

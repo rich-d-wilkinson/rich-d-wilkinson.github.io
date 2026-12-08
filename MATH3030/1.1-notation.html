@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>1.1 Notation | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="1.1 Notation | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -403,7 +403,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 {\mathbf X}=\left[ \begin{array}{ccc}
 - &amp;\mathbf x_1^\top&amp;-\\
 - &amp;\mathbf x_2^\top&amp;-\\
-- &amp;..&amp;-\\
+- &amp;\vdots&amp;-\\
 - &amp;\mathbf x_n^\top&amp;-
 \end{array}\right ]
 \]</span>
@@ -521,7 +521,7 @@ Algeria
 </tbody>
 </table>
 <p>The data vector for the USA is
-<span class="math display">\[x_1^\top=(1,2,4,3)\]</span></p>
+<span class="math display">\[\mathbf x_1^\top=(1,2,4,3)\]</span></p>
 <div class="example">
 <p><span id="exm:exam" class="example"><strong>Example 1.2  </strong></span>Exam marks for a set of <span class="math inline">\(n\)</span> students where <span class="math inline">\(P =\)</span> mark in probability and <span class="math inline">\(S =\)</span> mark in statistics.
 Let <span class="math inline">\(x_{ij}\)</span> denote the <span class="math inline">\(j\)</span>th variable measured on the <span class="math inline">\(i\)</span>th subject.</p>
@@ -588,7 +588,7 @@ n
 </tbody>
 </table>
 <div class="example">
-<p><span id="exm:iris" class="example"><strong>Example 1.3  </strong></span>The <code>iris</code> dataset is a famous set of measurements collected on the sepal length and width, and the petal length and width, of 50 flowers for each of 3 species of iris (setosa, versicolor, and virginica). The dataset is built into R (try typing <code>iris</code> in R) and is often used to demonstrate multivariate statistical methods. For these data, <span class="math inline">\(p=5\)</span>, and <span class="math inline">\(n=150\)</span>.</p>
+<p><span id="exm:iris" class="example"><strong>Example 1.3  </strong></span>The <code>iris</code> dataset is a famous set of measurements collected on the sepal length and width, and the petal length and width, of 50 flowers for each of 3 species of iris (setosa, versicolor, and virginica). The dataset is built into R (try typing <code>iris</code> in R) and is often used to demonstrate multivariate statistical methods. For these data, <span class="math inline">\(p=5\)</span> (counting the species label as a variable), and <span class="math inline">\(n=150\)</span>.</p>
 </div>
 <table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
 <thead>
@@ -768,7 +768,7 @@ virginica
 </table>
 <div class="example">
 <p><span id="exm:mnist" class="example"><strong>Example 1.4  </strong></span>The MNIST dataset is a collection of handwritten digits that is widely used in statistics and machine learning to test algorithms.
-It contains 60,000 images of hand-written digits. Here are the first 12 images:</p>
+It contains 70,000 images of hand-written digits (a training set of 60,000 and a test set of 10,000). Here are the first 12 images:</p>
 <!--```{r, echo=FALSE, eval=FALSE}
 load(file="mnist.rda")
 source('mnisttools.R')
@@ -776,7 +776,7 @@ plot.mnist(mnist$train$x[1:12,])
 ```-->
 <p><img src="MNIST2.png" /></p>
 <p>Each digit has been converted to a grid of <span class="math inline">\(28\times 28\)</span> pixels, with a grayscale intensity level specified for each pixel. When we store these on a computer, we flatten each grid to a vector of length 784.
-So for this dataset, <span class="math inline">\(n=60,000\)</span> and <span class="math inline">\(p=784\)</span>. As an example of what the data look like, the intensities (times 100) for the first image above are shown in the plot below:</p>
+So for the training set, <span class="math inline">\(n=60,000\)</span> and <span class="math inline">\(p=784\)</span>. As an example of what the data look like, the intensities (times 100) for the first image above are shown in the plot below:</p>
 <p><img src="MNIST3.png" /></p>
 </div>
 <!--REWRITE AND EXPAND THIS SECTION BY GIVING EXAMPLES. Do a computer task sheet. Perhaps define bias in that.
@@ -793,7 +793,7 @@ https://towardsdatascience.com/the-art-of-effective-visualization-of-multi-dimen
 <li>Can we simplify the data? For example, we rank football teams using <span class="math inline">\(3W+D\)</span> and we rank students by their average module mark. Is this fair? Can we reduce the dimension in a better way?</li>
 <li>Can we use the data to discriminate, for example, between male and female students?</li>
 <li>Are the different iris species different shapes?</li>
-<li>Can we build a model to predict the intended digit from an image of someones handwriting? Or predict the species of iris from measurements of its sepal and petal?</li>
+<li>Can we build a model to predict the intended digit from an image of someone’s handwriting? Or predict the species of iris from measurements of its sepal and petal?</li>
 </ul>
 <p>We could just apply standard univariate techniques to each variable in turn, but this ignores possible dependencies between the variables which we must represent to draw valid conclusions.</p>
 <p><strong>What is the difference between MVA and standard linear regression?</strong></p>

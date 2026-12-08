@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>5.3 Properties | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="5.3 Properties | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -398,7 +398,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h2><span class="header-section-number">5.3</span> Properties<a href="5.3-properties.html#properties" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>The CC variables have a mean of zero. Their correlation structure is given in the following proposition:</p>
 <div class="proposition">
-<p><span id="prp:ccavar" class="proposition"><strong>Proposition 5.4  </strong></span>Assume that <span class="math inline">\(\mathbf S_{\mathbf x\mathbf x}\)</span> and <span class="math inline">\(\mathbf S_{\mathbf y\mathbf y}\)</span> both have full rank. Then for <span class="math inline">\(1 \leq k,\ell \leq t\)</span>,
+<p><span id="prp:ccavar" class="proposition"><strong>Proposition 5.5  </strong></span>Assume that <span class="math inline">\(\mathbf S_{\mathbf x\mathbf x}\)</span> and <span class="math inline">\(\mathbf S_{\mathbf y\mathbf y}\)</span> both have full rank. Then for <span class="math inline">\(1 \leq k,\ell \leq t\)</span>,
 <span class="math display">\[
 {\mathbb{C}\operatorname{or}}(\eta_k,  \psi_{\ell})=\begin{cases} \sigma_k &amp;\text{if} \quad k=\ell\\
 0 &amp; \text{if} \quad k \neq \ell, \end{cases}
@@ -437,8 +437,8 @@ where
 <span class="math display">\[
 \sigma_1=\vert \vert \mathbf Q\vert \vert_F = \operatorname{tr}(\mathbf Q^\top \mathbf Q)^{\frac{1}{2}} \qquad \text{and} \qquad \mathbf u_1=\mathbf Q/\vert \vert \mathbf Q\vert \vert_F.
 \]</span>
-Note that <span class="math inline">\(\mathbf v=1\)</span> here.
-Consequently, the first canoncial correlation vector for <span class="math inline">\(\mathbf x\)</span> is
+Note that <span class="math inline">\(\mathbf v_1=1\)</span> here.
+Consequently, the first canonical correlation vector for <span class="math inline">\(\mathbf x\)</span> is
 <span class="math display">\[\begin{align*}
 \mathbf a&amp;=\mathbf S_{\mathbf x\mathbf x}^{-1/2}\mathbf u_1 =\mathbf S_{\mathbf x\mathbf x}^{-1/2} \frac{\mathbf Q}{||\mathbf Q||_F}\\
 &amp;=\mathbf S_{\mathbf x\mathbf x}^{-1/2} \frac{1}{\vert \vert \mathbf S_{\mathbf x\mathbf x}^{-1/2}\mathbf S_{\mathbf xy}S_{yy}^{-1/2}\vert \vert_F}\mathbf S_{\mathbf x\mathbf x}^{-1/2}\mathbf S_{\mathbf x\mathbf y}S_{yy}^{-1/2}\\
@@ -481,7 +481,7 @@ where here and below, a tilde above a symbol is used to indicate that the corres
 than the old <span class="math inline">\(\mathbf x\)</span>, <span class="math inline">\(\mathbf y\)</span> coordinates.
 Due to the fact that <span class="math inline">\(\mathbf T\)</span> and <span class="math inline">\(\mathbf R\)</span> are orthogonal,
 <span class="math display">\[
-\tilde{\mathbf S}_{\mathbf b\mathbf h}^{ 1/2}={\mathbf T}\mathbf S_{\mathbf x\mathbf x}^{ 1/2}{\mathbf T}^\top, \qquad
+\tilde{\mathbf S}_{\mathbf h\mathbf h}^{ 1/2}={\mathbf T}\mathbf S_{\mathbf x\mathbf x}^{ 1/2}{\mathbf T}^\top, \qquad
 \tilde{\mathbf S}_{\mathbf h\mathbf h}^{ -1/2}={\mathbf T}\mathbf S_{\mathbf x\mathbf x}^{ -1/2}{\mathbf T}^\top
 \]</span>
 <span class="math display">\[
@@ -490,7 +490,7 @@ Due to the fact that <span class="math inline">\(\mathbf T\)</span> and <span cl
 \]</span>
 The analogue of <a href="5.3-properties.html#eq:Axy">(5.13)</a> in the new coordinates is given by
 <span class="math display">\[\begin{align*}
-\tilde{\mathbf Q}_{\mathbf h k}&amp;=\tilde{\mathbf S}_{\mathbf h\mathbf h}^{-1/2}\tilde{\mathbf S}_{\mathbf h k}\tilde{\mathbf S}_{\mathbf k\mathbf k}^{-1/2}\\
+\tilde{\mathbf Q}_{\mathbf h\mathbf k}&amp;=\tilde{\mathbf S}_{\mathbf h\mathbf h}^{-1/2}\tilde{\mathbf S}_{\mathbf h\mathbf k}\tilde{\mathbf S}_{\mathbf k\mathbf k}^{-1/2}\\
 &amp;={\mathbf T} \mathbf S_{\mathbf x\mathbf x}^{-1/2}{\mathbf T}^\top {\mathbf T}\mathbf S_{\mathbf x\mathbf y}{\mathbf R}^\top {\mathbf R}\mathbf S_{\mathbf y\mathbf y}^{-1/2}{\mathbf R}^\top\\
 &amp;={\mathbf T}\mathbf S_{\mathbf x\mathbf x}^{-1/2}\mathbf S_{\mathbf x\mathbf y}\mathbf S_{\mathbf y\mathbf y}^{-1/2}{\mathbf R}^\top\\
 &amp;={\mathbf T} \mathbf Q_{\mathbf x\mathbf y}{\mathbf R}^\top.
@@ -505,16 +505,27 @@ So, again using the fact that <span class="math inline">\(\mathbf T\)</span> and
 \end{align*}\]</span>
 where, for <span class="math inline">\(j=1, \ldots,t\)</span>, the <span class="math inline">\(\tilde{\mathbf u}_j={\mathbf T}\mathbf u_j\)</span> are mutually orthogonal unit vectors,
 and the <span class="math inline">\(\tilde{\mathbf v}_j={\mathbf R}{\mathbf v}_j\)</span> are also mutually orthogonal unit vectors.</p>
-<p>Consequently, <span class="math inline">\(\tilde{\mathbf Q}_{\mathbf h k}\)</span> has the same singular values as <span class="math inline">\(\mathbf Q_{\mathbf x\mathbf y}\)</span>, namely <span class="math inline">\(\sigma_1, \ldots , \sigma_t\)</span> in both cases, and so the canonical correlation coefficients are invariant with respect to the transformations <a href="5.3-properties.html#eq:transformations">(5.12)</a>. Moreover, since the optimal linear combinations for the <span class="math inline">\(j\)</span>th CC in the original coordinates are given by <span class="math inline">\(\mathbf a_j =\mathbf S_{\mathbf x\mathbf x}^{-1/2}{\mathbf u}_j\)</span> and <span class="math inline">\(\mathbf b_j=\mathbf S_{\mathbf y\mathbf y}^{-1/2}{\mathbf v}_j\)</span>, the optimal linear combinations in the new coordinates are given by
+<p>Consequently, <span class="math inline">\(\tilde{\mathbf Q}_{\mathbf h\mathbf k}\)</span> has the same singular values as <span class="math inline">\(\mathbf Q_{\mathbf x\mathbf y}\)</span>, namely <span class="math inline">\(\sigma_1, \ldots , \sigma_t\)</span> in both cases, and so the canonical correlation coefficients are invariant with respect to the transformations <a href="5.3-properties.html#eq:transformations">(5.12)</a>. Moreover, since the optimal linear combinations for the <span class="math inline">\(j\)</span>th CC in the original coordinates are given by <span class="math inline">\(\mathbf a_j =\mathbf S_{\mathbf x\mathbf x}^{-1/2}{\mathbf u}_j\)</span> and <span class="math inline">\(\mathbf b_j=\mathbf S_{\mathbf y\mathbf y}^{-1/2}{\mathbf v}_j\)</span>, the optimal linear combinations in the new coordinates are given by
 <span class="math display">\[\begin{align*}
-\tilde{\mathbf a}_{j}&amp;=\mathbf S_{\mathbf h\mathbf h}^{-1/2}{\mathbf T}{\mathbf u}_j\\
+\tilde{\mathbf a}_{j}&amp;=\tilde{\mathbf S}_{\mathbf h\mathbf h}^{-1/2}{\mathbf T}{\mathbf u}_j\\
 &amp;={\mathbf T}\mathbf S_{\mathbf x\mathbf x}^{-1/2}{\mathbf T}^\top {\mathbf T}{\mathbf u}_j\\
 &amp;={\mathbf T}\mathbf S_{\mathbf x\mathbf x}^{-1/2}{\mathbf u}_j \\
 &amp;={\mathbf T}\mathbf a_{j},
 \end{align*}\]</span>
 and a similar argument shows that <span class="math inline">\(\tilde{\mathbf b}_{j}={\mathbf R}\mathbf b_{j}\)</span>. So under transformations <a href="5.3-properties.html#eq:transformations">(5.12)</a>,
 the optimal vectors <span class="math inline">\(\mathbf a_{j}\)</span> and <span class="math inline">\(\mathbf b_{j}\)</span> transform in an equivariant manner to <span class="math inline">\(\tilde{\mathbf a}_{j}\)</span> and <span class="math inline">\(\tilde{\mathbf b}_{j}\)</span>, respectively, <span class="math inline">\(j=1, \ldots , t\)</span>.</p>
-<p>If either of <span class="math inline">\(\mathbf T\)</span> or <span class="math inline">\(\mathbf R\)</span> in <a href="5.3-properties.html#eq:transformations">(5.12)</a> is not an orthogonal matrix then the singular values are not invariant and the CC vectors do not transform in an equivariant manner.</p>
+<p>The argument above used the orthogonality of <span class="math inline">\(\mathbf T\)</span> and <span class="math inline">\(\mathbf R\)</span>, but the conclusions hold, in a slightly modified form, for any non-singular matrices <span class="math inline">\(\mathbf T\)</span> (<span class="math inline">\(p \times p\)</span>) and <span class="math inline">\(\mathbf R\)</span> (<span class="math inline">\(q \times q\)</span>) in <a href="5.3-properties.html#eq:transformations">(5.12)</a>. For any <span class="math inline">\(\mathbf a\)</span> and <span class="math inline">\(\mathbf b\)</span>, the expressions for <span class="math inline">\(\tilde{\mathbf S}_{\mathbf h\mathbf h}\)</span>, <span class="math inline">\(\tilde{\mathbf S}_{\mathbf k\mathbf k}\)</span> and <span class="math inline">\(\tilde{\mathbf S}_{\mathbf h\mathbf k}\)</span> above (which hold for any <span class="math inline">\(\mathbf T\)</span> and <span class="math inline">\(\mathbf R\)</span>) give
+<span class="math display">\[
+\mathbf a^\top \tilde{\mathbf S}_{\mathbf h\mathbf k}\mathbf b=({\mathbf T}^\top\mathbf a)^\top \mathbf S_{\mathbf x\mathbf y}({\mathbf R}^\top\mathbf b), \qquad
+\mathbf a^\top \tilde{\mathbf S}_{\mathbf h\mathbf h}\mathbf a=({\mathbf T}^\top\mathbf a)^\top \mathbf S_{\mathbf x\mathbf x}({\mathbf T}^\top\mathbf a), \qquad
+\mathbf b^\top \tilde{\mathbf S}_{\mathbf k\mathbf k}\mathbf b=({\mathbf R}^\top\mathbf b)^\top \mathbf S_{\mathbf y\mathbf y}({\mathbf R}^\top\mathbf b),
+\]</span>
+and similarly for the constraints <span class="math inline">\(\tilde{\mathbf a}_i^\top \tilde{\mathbf S}_{\mathbf h\mathbf h}\mathbf a=0\)</span> and <span class="math inline">\(\tilde{\mathbf b}_i^\top \tilde{\mathbf S}_{\mathbf k\mathbf k}\mathbf b=0\)</span>. Since <span class="math inline">\(\mathbf a\mapsto {\mathbf T}^\top \mathbf a\)</span> and <span class="math inline">\(\mathbf b\mapsto {\mathbf R}^\top \mathbf b\)</span> are bijections when <span class="math inline">\(\mathbf T\)</span> and <span class="math inline">\(\mathbf R\)</span> are non-singular, the sequence of optimisation problems in the new coordinates is just the original sequence after this change of variables. Consequently:</p>
+<ul>
+<li>the canonical correlations <span class="math inline">\(\sigma_1, \ldots, \sigma_t\)</span> are invariant under any non-singular <span class="math inline">\(\mathbf T\)</span> and <span class="math inline">\(\mathbf R\)</span>;</li>
+<li>the CC vectors transform as <span class="math inline">\(\tilde{\mathbf a}_j=({\mathbf T}^\top)^{-1}\mathbf a_j\)</span> and <span class="math inline">\(\tilde{\mathbf b}_j=({\mathbf R}^\top)^{-1}\mathbf b_j\)</span>, which reduce to <span class="math inline">\({\mathbf T}\mathbf a_j\)</span> and <span class="math inline">\({\mathbf R}\mathbf b_j\)</span> when <span class="math inline">\(\mathbf T\)</span> and <span class="math inline">\(\mathbf R\)</span> are orthogonal (because then <span class="math inline">\(({\mathbf T}^\top)^{-1}={\mathbf T}\)</span>);</li>
+<li>the CC variables are unchanged, since <span class="math inline">\(\tilde{\mathbf a}_j^\top(\mathbf h_i-\bar{\mathbf h})=\mathbf a_j^\top {\mathbf T}^{-1}{\mathbf T}(\mathbf x_i-\bar{\mathbf x})=\mathbf a_j^\top(\mathbf x_i-\bar{\mathbf x})=\eta_{ij}\)</span>, and similarly for the <span class="math inline">\(\psi_{ij}\)</span>.</li>
+</ul>
 <!--## Testing for zero canonical correlation coefficients
 
 So far in Part II of this module we have not considered formal statistical inference (e.g. hypothesis testing, construction of confidence regions).  Inference in various multivariate settings is considered in Part III.  However, before moving on, we briefly explain how to perform tests for zero correlations in the CCA setting, under the assumption that the $\bz_i∂ = (\bx_i^\top , \by_i^\top)^\top$ are IID multivariate normal.

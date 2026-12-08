@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>9.5 Computer tasks | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="9.5 Computer tasks | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -399,10 +399,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="q1" class="section level5 unnumbered hasAnchor">
 <h5>Q1<a href="9.5-computer-tasks-5.html#q1" class="anchor-section" aria-label="Anchor link to header"></a></h5>
 <p>Perform hierarchical clustering with single, complete and average linkage using the iris data. You could also look
-at other method’s such as Ward’s method (see <code>?hclust</code> for details).</p>
+at other methods such as Ward’s method (see <code>?hclust</code> for details).</p>
 <ul>
 <li>In each case, cut the dendrogram to give three distinct groups, and compute the confusion matrix comparing the clusters found with the Species label.
-Commment on which linkage method has worked best in this case.</li>
+Comment on which linkage method has worked best in this case.</li>
 </ul>
 <!--Complete linkage and Ward's method seem quite good here
 
@@ -423,7 +423,7 @@ would appear to be better if the purpose is to form three distinct clusters.
 </div>
 <div id="q2" class="section level5 unnumbered hasAnchor">
 <h5>Q2<a href="9.5-computer-tasks-5.html#q2" class="anchor-section" aria-label="Anchor link to header"></a></h5>
-<p>Download the Indian Premier League data from Moodle and load it into R. We will filter the data to only look at players who played at least 10 innings, and the select just the information on the number of runs they scored, their high score (HS), their batting average (Avg), their best figures (BF), their strike rate (SR), and the number of 4s and 6s they hit.</p>
+<p>Download the Indian Premier League data from Moodle and load it into R. We will filter the data to only look at players who played at least 10 matches, and then select just the information on the number of runs they scored, their high score (HS), their batting average (Avg), the number of balls they faced (BF), their strike rate (SR), and the number of 4s and 6s they hit.</p>
 <div class="sourceCode" id="cb312"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb312-1"><a href="9.5-computer-tasks-5.html#cb312-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb312-2"><a href="9.5-computer-tasks-5.html#cb312-2" tabindex="-1"></a>IPL<span class="ot">&lt;-</span><span class="fu">read.csv</span>(<span class="st">&#39;IPL.csv&#39;</span>)</span>
 <span id="cb312-3"><a href="9.5-computer-tasks-5.html#cb312-3" tabindex="-1"></a>IPL10<span class="ot">&lt;-</span>IPL <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(Mat.x<span class="sc">&gt;=</span><span class="dv">10</span>) <span class="sc">%&gt;%</span></span>

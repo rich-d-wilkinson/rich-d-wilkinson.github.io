@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>10.4 Multi-output Linear Model | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="10.4 Multi-output Linear Model | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -401,7 +401,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 \mathbf y_i= \mathbf B^\top \mathbf x_i +{\pmb \epsilon}_i, \qquad i=1, \ldots , n,
 \tag{10.5}
 \end{equation}\]</span>
-where <span class="math inline">\(\mathbf B\)</span> is now a <span class="math inline">\(p \times q\)</span> parameter matrix, and we have an error vector <span class="math inline">\({\pmb \epsilon}_i\in \mathbb{R}^q\)</span> are <span class="math inline">\(q \times 1\)</span>. The model <a href="10.4-multi-output-linear-model.html#eq:mlm1">(10.5)</a> may be written in matrix form as
+where <span class="math inline">\(\mathbf B\)</span> is now a <span class="math inline">\(p \times q\)</span> parameter matrix, and <span class="math inline">\({\pmb \epsilon}_i\in \mathbb{R}^q\)</span> is a <span class="math inline">\(q \times 1\)</span> error vector. The model <a href="10.4-multi-output-linear-model.html#eq:mlm1">(10.5)</a> may be written in matrix form as
 <span class="math display" id="eq:mlm2">\[\begin{equation}
 \mathbf Y= \mathbf X\mathbf B+\mathbf E,
 \tag{10.6}
@@ -409,7 +409,7 @@ where <span class="math inline">\(\mathbf B\)</span> is now a <span class="math 
 where <span class="math display">\[\mathbf Y=
 \begin{pmatrix} - &amp; \mathbf y_1^\top &amp;-\\
 &amp;\vdots&amp;\\
--&amp;\mathbf y_n^\top&amp;-\end{pmatrix}\]</span> is the <span class="math inline">\(n \times q\)</span> data matrix for the <span class="math inline">\(y\)</span>-variables, <span class="math inline">\(\mathbf X\)</span> is the <span class="math inline">\(n \times p\)</span> data matrix as defined before, and <span class="math display">\[\stackrel{n \times p}{\mathbf E}=\begin{pmatrix} - &amp; \boldsymbol \epsilon_1^\top &amp;-\\
+-&amp;\mathbf y_n^\top&amp;-\end{pmatrix}\]</span> is the <span class="math inline">\(n \times q\)</span> data matrix for the <span class="math inline">\(y\)</span>-variables, <span class="math inline">\(\mathbf X\)</span> is the <span class="math inline">\(n \times p\)</span> data matrix as defined before, and <span class="math display">\[\stackrel{n \times q}{\mathbf E}=\begin{pmatrix} - &amp; \boldsymbol \epsilon_1^\top &amp;-\\
 &amp;\vdots&amp;\\
 -&amp;\boldsymbol \epsilon_n^\top&amp;-\end{pmatrix}.\]</span></p>
 <p>How should we estimate <span class="math inline">\(\mathbf B\)</span>? One approach is to choose <span class="math inline">\(\mathbf B\)</span> to minimize the sum of squared errors:
@@ -439,7 +439,7 @@ This is a vector subspace of <span class="math inline">\(M_{n,q}\)</span>. As be
 <p>In other words, we want to find the orthogonal projection of <span class="math inline">\(\mathbf Y\)</span> onto <span class="math inline">\(\mathcal{C}_q(\mathbf X)\)</span>. Let <span class="math inline">\(\hat{\mathbf Y} = \arg \min_{\mathbf Y&#39; \in \mathcal{C}_q(\mathbf X)} ||\mathbf Y- \mathbf Y&#39;||_F^2\)</span> be the orthogonal projection, and let <span class="math inline">\(\hat{\mathbf B}\in \mathbb{R}^{p \times q}\)</span> be the matrix such that <span class="math inline">\(\hat{\mathbf Y}=\mathbf X\hat{\mathbf B}\)</span>. Then
 <span class="math display">\[\mathbf Y-\hat{\mathbf Y} \in \mathcal{C}_q(\mathbf X)^\perp\]</span>
 and so
-<span class="math display">\[\langle \mathbf Z, \mathbf Y-\hat{\mathbf Y}\rangle \quad \mbox{ for all}\quad \mathbf Z\in \mathcal{C}_q(\mathbf X).\]</span>
+<span class="math display">\[\langle \mathbf Z, \mathbf Y-\hat{\mathbf Y}\rangle_F=0 \quad \mbox{ for all}\quad \mathbf Z\in \mathcal{C}_q(\mathbf X).\]</span>
 Writing <span class="math inline">\(\mathbf Z= \mathbf X\mathbf A\)</span> for some <span class="math inline">\(\mathbf A\in M_{p,q}\)</span> we can see we must have</p>
 <p><span class="math display">\[\operatorname{tr}(\mathbf A^\top \mathbf X^\top(\mathbf Y-\mathbf X\hat{\mathbf B}))=0 \quad \mbox{ for all}\quad \mathbf A\in M_{p,q}.\]</span></p>
 <p>Setting <span class="math inline">\(\mathbf A=\mathbf e_{ij}\)</span>, the standard basis for <span class="math inline">\(M_{p,q}\)</span> (ie the <span class="math inline">\(p\times q\)</span> matrix that is all zeros except for the <span class="math inline">\(ij\)</span> entry which is <span class="math inline">\(1\)</span>), for <span class="math inline">\(i=1,\ldots, p\)</span> and <span class="math inline">\(j=1, \ldots,q\)</span> we get that

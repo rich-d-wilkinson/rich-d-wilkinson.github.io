@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>9.2 Model-based clustering | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="9.2 Model-based clustering | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -399,7 +399,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>Model-based clustering is similar to K-means clustering, in that we want to allocate each case to a cluster. The difference is that we will now assume a probability distribution for the observations within each cluster.</p>
 <p>Consider the situation where <span class="math inline">\(\mathbf x_i\)</span> comes from one of <span class="math inline">\(K\)</span> sub-populations, where the <span class="math inline">\(j\)</span>th sub-population has
 probability density function <span class="math inline">\(f(\mathbf x; \boldsymbol \theta_j)\)</span>, <span class="math inline">\(j=1,\ldots , K\)</span>. Here <span class="math inline">\(\boldsymbol \theta_j\)</span> are unknown parameters describing each sub-population.</p>
-<p>The most common choice for the density <span class="math inline">\(f\)</span> is to assume it is a multivariate normal distribution. The parameters <span class="math inline">\(\boldsymbol \theta_j\)</span> would then represent the mean and variance of the MVN density for each cluster.</p>
+<p>The most common choice for the density <span class="math inline">\(f\)</span> is to assume it is a multivariate normal distribution. The parameters <span class="math inline">\(\boldsymbol \theta_j\)</span> would then represent the mean vector and covariance matrix of the MVN density for each cluster.</p>
 <div id="maximum-likelihood-estimation" class="section level3 hasAnchor" number="9.2.1">
 <h3><span class="header-section-number">9.2.1</span> Maximum-likelihood estimation<a href="9.2-model-based-clustering.html#maximum-likelihood-estimation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>We want to estimate the optimal allocation of each case to a cluster, i.e., estimate <span class="math inline">\(\boldsymbol \delta\)</span>, as well as the (usually) unknown parameter vectors <span class="math inline">\(\boldsymbol \theta_1, \ldots , \boldsymbol \theta_K\)</span>. We can do this by maximum likelihood estimation.</p>
@@ -437,21 +437,21 @@ L(\hat{\boldsymbol \theta}_1, \ldots , \hat{\boldsymbol \theta}_K; \boldsymbol \
 L(\hat{\boldsymbol \theta}_1, \ldots , \hat{\boldsymbol \theta}_K; \boldsymbol \delta) \leq L(\hat{\boldsymbol \theta}_1, \ldots , \hat{\boldsymbol \theta}_K; \hat{\boldsymbol \delta}),
 \]</span>
 as <span class="math inline">\(\hat{\boldsymbol \delta}\)</span> maximizes the likelihood, and so we conclude that
-<span class="math display">\[f(\mathbf x; \hat{\boldsymbol \theta}_k)/f(\mathbf x; \hat{\boldsymbol \theta}_j)\leq1\]</span>
+<span class="math display">\[f(\mathbf x_i; \hat{\boldsymbol \theta}_k)/f(\mathbf x_i; \hat{\boldsymbol \theta}_j)\leq1\]</span>
 for all <span class="math inline">\(k\)</span>
 and thus Proposition <a href="9.2-model-based-clustering.html#prp:ten1">9.1</a> holds.</p>
 </div>
 <p><br></br></p>
 <p>Note the similarity to the sample ML discriminant rule considered in Section <a href="8.1-lda-ML.html#lda-ML">8.1</a>: in each case we classify <span class="math inline">\(\mathbf x\)</span> to the cluster for which the likelihood <span class="math inline">\(f(\mathbf x; \hat{\boldsymbol \theta}_k)\)</span> is greatest. The difference with LDA is that we are not given the cluster labels for the training data, and so we have to estimate <span class="math inline">\(\boldsymbol \delta\)</span> as well as the different parameter vectors, <span class="math inline">\(\boldsymbol \theta_k\)</span>, for each cluster.</p>
-<p>The computation for model-based clustering is beyond the scope of the module, but is covered in the Computational Statistics module (the section on the EM algorithm).</p>
+<p>The computation for model-based clustering is beyond the scope of the module, but is covered in the Computational Statistics module (the section on the EM algorithm). Note that the likelihood above is the <em>classification</em> likelihood. The <code>mclust</code> package used below instead fits a mixture model, with likelihood <span class="math inline">\(\prod_{i=1}^n \sum_{k=1}^K \pi_k f(\mathbf x_i; \boldsymbol \theta_k)\)</span> where the <span class="math inline">\(\pi_k\)</span> are mixing proportions, using the EM algorithm, and then allocates each case to the cluster with the largest posterior probability <span class="math inline">\(\pi_k f(\mathbf x_i; \hat{\boldsymbol \theta}_k)/\sum_{j=1}^K \pi_j f(\mathbf x_i; \hat{\boldsymbol \theta}_j)\)</span>.</p>
 </div>
 <div id="multivariate-gaussian-clusters" class="section level3 hasAnchor" number="9.2.2">
 <h3><span class="header-section-number">9.2.2</span> Multivariate Gaussian clusters<a href="9.2-model-based-clustering.html#multivariate-gaussian-clusters" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>We now consider the case where the sub-populations are multivariate Gaussian, i.e. <span class="math inline">\(f(\mathbf x; \boldsymbol \theta_j)\)</span> is the density of <span class="math inline">\(N_p({\boldsymbol{\mu}}_j, \boldsymbol{\Sigma}_j)\)</span> for <span class="math inline">\(j=1, \ldots , K\)</span>. Here, <span class="math inline">\(\boldsymbol \theta_j\)</span> consists of <span class="math inline">\({\boldsymbol{\mu}}_j\)</span> and <span class="math inline">\(\boldsymbol{\Sigma}_j\)</span> for each <span class="math inline">\(j=1, \ldots , K\)</span>.</p>
-<p>In the general case, when the mean vector and covariance matrix are different for each sub-population, we know how to maximise the likelihood when the allocation <span class="math inline">\(\boldsymbol \delta\)</span> is given (see Section <a href="8.1-lda-ML.html#sample-lda">8.1.2</a>). Conversely, given estimated parameters <span class="math inline">\(\hat{\boldsymbol \theta}_k\)</span>, we can estimate the encoder <span class="math inline">\(\boldsymbol \delta\)</span> using Proposition <a href="9.2-model-based-clustering.html#prp:ten1">9.1</a>. As for K-means, the procedure for doing model based clustering iterates between the steps</p>
+<p>In the general case, when the mean vector and covariance matrix are different for each sub-population, we know how to maximise the likelihood when the allocation <span class="math inline">\(\boldsymbol \delta\)</span> is given: the MLEs are the sample mean vector and the sample covariance matrix (with divisor <span class="math inline">\(n_k\)</span>) of the cases allocated to cluster <span class="math inline">\(k\)</span>. Conversely, given estimated parameters <span class="math inline">\(\hat{\boldsymbol \theta}_k\)</span>, we can estimate the encoder <span class="math inline">\(\boldsymbol \delta\)</span> using Proposition <a href="9.2-model-based-clustering.html#prp:ten1">9.1</a>. As for K-means, the procedure for doing model based clustering iterates between the steps</p>
 <ol style="list-style-type: decimal">
 <li><p>Estimate <span class="math inline">\(\boldsymbol \theta_k\)</span> given the current partition <span class="math inline">\(\boldsymbol \delta\)</span>.</p></li>
-<li><p>Estimate <span class="math inline">\(\boldsymbol \delta\)</span> given parameter values <span class="math inline">\(\hat{\boldsymbol \theta}_1, \ldots, \hat{\boldsymbol \theta}_k\)</span>.</p></li>
+<li><p>Estimate <span class="math inline">\(\boldsymbol \delta\)</span> given parameter values <span class="math inline">\(\hat{\boldsymbol \theta}_1, \ldots, \hat{\boldsymbol \theta}_K\)</span>.</p></li>
 </ol>
 <p>until convergence.
 <!--
@@ -491,13 +491,13 @@ is the ''within'' sum of squares and products matrix for the given allocation.  
 <h4><span class="header-section-number">9.2.2.1</span> Link to K-means clustering<a href="9.2-model-based-clustering.html#link-to-k-means-clustering" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>The case where <span class="math inline">\(\boldsymbol{\Sigma}_1=\cdots = \boldsymbol{\Sigma}_K=\sigma^2 \mathbf I_p\)</span>, i.e. the common covariance matrix is a scalar multiple of the <span class="math inline">\(p \times p\)</span> identity matrix, turns out to be equivalent to K-means clustering. To see this, note that the maximum likelihood allocation <span class="math inline">\(\hat{\boldsymbol \delta}\)</span> given estimated cluster means <span class="math inline">\(\hat{{\boldsymbol{\mu}}}_k\)</span>, is obtained by the <span class="math inline">\(\boldsymbol \delta\)</span> which maximizes
 <span class="math display">\[
-\prod_{i=1}^n\exp(-\frac{1}{2\sigma}||\mathbf x_i-\hat{{\boldsymbol{\mu}}}_{\delta(i)}||_2^2)
+\prod_{i=1}^n\exp(-\frac{1}{2\sigma^2}||\mathbf x_i-\hat{{\boldsymbol{\mu}}}_{\delta(i)}||_2^2)
 \]</span>
 which is equivalent to minimizing
 <span class="math display">\[
 \sum_{j=1}^K \sum_{\mathbf x\in \mathcal{C}_j} \vert \vert \mathbf x- \hat{{\boldsymbol{\mu}}}_j\vert \vert^2.
 \]</span>
-which in turn is equivalent to minimizing <span class="math inline">\(W(\boldsymbol \delta)\)</span>.</p>
+which in turn is equivalent to minimizing <span class="math inline">\(W(\boldsymbol \delta)\)</span> (see Equation <a href="9.1-k-means-clustering.html#eq:Wscatterk">(9.2)</a>).</p>
 <!--Although clustering based on the likelihood function has a certain intuitive appeal, in most practical situation it is not feasible to find the global maximum due to the
 computational explosion in the number of possible allocations when $n$ is even of moderate size, e.g. $n=100$.  A further problem is that there may be a large number of local maxima of the likelihood function.  However, despite these challenges, likelihood-based clustering, such as  $k$-means clustering, is widely used and can lead to useful, even if sub-optimal, solutions to the clustering problem.
 -->

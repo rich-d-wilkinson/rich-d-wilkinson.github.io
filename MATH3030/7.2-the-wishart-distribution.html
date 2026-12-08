@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>7.2 The Wishart distribution | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="7.2 The Wishart distribution | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -408,7 +408,7 @@ and refer to <span class="math inline">\(W_p(\mathbf I_p,n)\)</span> as a standa
 <p><strong>Note:</strong></p>
 <ul>
 <li><p><span class="math inline">\(W_p(\boldsymbol{\Sigma},n)\)</span> is a probability distribution on the set of <span class="math inline">\(p \times p\)</span> symmetric non-negative definite random matrices.</p></li>
-<li><p>Recall that if <span class="math inline">\(z_1, \ldots, z_n \sim N(0, 1)\)</span>, then
+<li><p>Recall that if <span class="math inline">\(z_1, \ldots, z_n\)</span> are iid <span class="math inline">\(N(0, 1)\)</span>, then
 <span class="math display">\[\sum_{i=1}^n z_i^2 \sim \chi^2_n.\]</span>
 Thus we can see that the Wishart distribution arises from the same kind of process: it is the sum of zero mean (multivariate) normal random variables squared.</p></li>
 <li><p>In particular, note that
@@ -417,8 +417,8 @@ when <span class="math inline">\(p=1\)</span>, <span class="math inline">\(W_1(1
 <span class="math display">\[\mathbf M= \mathbf X^\top \mathbf X.\]</span></p></li>
 </ul>
 <p>We can sample from the Wishart distribution in R using the <code>rWishart</code> command. For example, setting <span class="math inline">\(\boldsymbol{\Sigma}=\mathbf I_2\)</span> and using 2 degrees of freedom, we can generate 4 random samples <span class="math inline">\(\mathbf M_1, \ldots, \mathbf M_4 \sim W_2(\mathbf I_2, 2)\)</span> as follows:</p>
-<div class="sourceCode" id="cb225"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb225-1"><a href="7.2-the-wishart-distribution.html#cb225-1" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">rWishart</span>(<span class="at">n=</span><span class="dv">4</span>, <span class="at">df=</span><span class="dv">2</span>, <span class="at">Sigma=</span><span class="fu">diag</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span></code></pre></div>
-<p>Visualizing these by plotting the ellipses with <span class="math inline">\(\mathbf x^\top \mathbf M_i \mathbf x=c\)</span> for some constant <span class="math inline">\(c\)</span>, we can see the variability in these random matrices:</p>
+<div class="sourceCode" id="cb227"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb227-1"><a href="7.2-the-wishart-distribution.html#cb227-1" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">rWishart</span>(<span class="at">n=</span><span class="dv">4</span>, <span class="at">df=</span><span class="dv">2</span>, <span class="at">Sigma=</span><span class="fu">diag</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span></code></pre></div>
+<p>Visualizing these by plotting the ellipses with <span class="math inline">\(\mathbf x^\top \mathbf M_i^{-1} \mathbf x=c\)</span> for some constant <span class="math inline">\(c\)</span>, we can see the variability in these random matrices:</p>
 <p><img src="07-mvn_files/figure-html/unnamed-chunk-9-1.png" width="672" /></p>
 <div class="proposition">
 <p><span id="prp:wishartmean" class="proposition"><strong>Proposition 7.6  </strong></span>Let <span class="math inline">\(\mathbf M\sim W_p(\boldsymbol{\Sigma}, n)\)</span>. Then
@@ -482,9 +482,9 @@ then
 <div id="cochrans-theorem" class="section level3 hasAnchor" number="7.2.2">
 <h3><span class="header-section-number">7.2.2</span> Cochran’s theorem<a href="7.2-the-wishart-distribution.html#cochrans-theorem" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Our next result is known as Cochran’s theorem. We use Cochran’s theorem to show that sample covariance matrices have a scaled Wishart distribution.</p>
-<p>First though, recall the definition of projection matrices from Section <a href="2.3-linalg-innerprod.html#projection-matrix">2.3.3</a>. Namely, that <span class="math inline">\(\mathbf P\)</span> is a projection matrix if <span class="math inline">\(\mathbf P^2=\mathbf P\)</span>.</p>
+<p>First though, recall the definition of projection matrices from Section <a href="2.3-linalg-innerprod.html#projection-matrix">2.3.3</a>. Namely, that <span class="math inline">\(\mathbf P\)</span> is a projection matrix if <span class="math inline">\(\mathbf P^2=\mathbf P\)</span>. For Cochran’s theorem we need <span class="math inline">\(\mathbf P\)</span> to be an orthogonal projection matrix, i.e. also symmetric: <span class="math inline">\(\mathbf P^\top=\mathbf P\)</span>.</p>
 <div class="theorem">
-<p><span id="thm:six11" class="theorem"><strong>Theorem 7.1  </strong></span><strong>(Cochran’s Theorem)</strong> Suppose <span class="math inline">\(\stackrel{n \times n}{\mathbf P}\)</span> is a projection matrix of rank <span class="math inline">\(r\)</span>. Assume that <span class="math inline">\(\mathbf X\)</span> is an <span class="math inline">\(n \times p\)</span> data matrix with IID rows that have a common <span class="math inline">\(N_p({\mathbf 0}_p, \boldsymbol{\Sigma})\)</span> distribution, where <span class="math inline">\(\Sigma\)</span> has full rank <span class="math inline">\(p\)</span>. Note the identity
+<p><span id="thm:six11" class="theorem"><strong>Theorem 7.1  </strong></span><strong>(Cochran’s Theorem)</strong> Suppose <span class="math inline">\(\stackrel{n \times n}{\mathbf P}\)</span> is a symmetric projection matrix (<span class="math inline">\(\mathbf P^\top=\mathbf P\)</span> and <span class="math inline">\(\mathbf P^2=\mathbf P\)</span>) of rank <span class="math inline">\(r\)</span>. Assume that <span class="math inline">\(\mathbf X\)</span> is an <span class="math inline">\(n \times p\)</span> data matrix with IID rows that have a common <span class="math inline">\(N_p({\mathbf 0}_p, \boldsymbol{\Sigma})\)</span> distribution, where <span class="math inline">\(\boldsymbol{\Sigma}\)</span> has full rank <span class="math inline">\(p\)</span>. Note the identity
 <span class="math display" id="eq:Cochran1">\[\begin{equation}
 \mathbf X^\top \mathbf X= \mathbf X^\top {\mathbf P} \mathbf X+ \mathbf X^\top ({\mathbf I}_n -{\mathbf P})\mathbf X.
 \tag{7.3}
@@ -505,7 +505,7 @@ are independent.</p>
 </div>
 <div class="proof">
 <p><span id="unlabeled-div-34" class="proof"><em>Proof</em>. </span>Let <span class="math inline">\(\mathbf P= {\mathbf H}\equiv \mathbf I_n - n^{-1}{\mathbf 1}_n {\mathbf 1}_n^\top\)</span>, the <span class="math inline">\(n \times n\)</span> centering matrix, where <span class="math inline">\({\mathbf 1}_n\)</span> is the <span class="math inline">\(n \times 1\)</span> vector of ones.</p>
-<p><span class="math inline">\(\mathbf H\)</span> is a projection matrix (property 1. of <a href="2.4-centering-matrix.html#centering-matrix">2.4</a>), and clearly, <span class="math inline">\(\mathbf I_n - \mathbf P=n^{-1} {\mathbf 1}_n {\mathbf 1}_n^\top\)</span> has rank <span class="math inline">\(1\)</span>, and thus <span class="math inline">\(\mathbf H\)</span> must have rank <span class="math inline">\(n-1\)</span>. Therefore, using Cochran’s Theorem (<a href="7.2-the-wishart-distribution.html#thm:six11">7.1</a>),
+<p><span class="math inline">\(\mathbf H\)</span> is a symmetric projection matrix (property 1. of Section <a href="2.4-centering-matrix.html#centering-matrix">2.4</a>), and clearly, <span class="math inline">\(\mathbf I_n - \mathbf P=n^{-1} {\mathbf 1}_n {\mathbf 1}_n^\top\)</span> has rank <span class="math inline">\(1\)</span>, and thus <span class="math inline">\(\mathbf H\)</span> must have rank <span class="math inline">\(n-1\)</span>. Since <span class="math inline">\(\mathbf H{\mathbf 1}_n={\mathbf 0}_n\)</span>, we have <span class="math inline">\(\mathbf X^\top \mathbf H\mathbf X= (\mathbf X-{\mathbf 1}_n{\boldsymbol{\mu}}^\top)^\top \mathbf H(\mathbf X-{\mathbf 1}_n{\boldsymbol{\mu}}^\top)\)</span>, and the rows of <span class="math inline">\(\mathbf X-{\mathbf 1}_n{\boldsymbol{\mu}}^\top\)</span> are IID <span class="math inline">\(N_p({\mathbf 0}_p,\boldsymbol{\Sigma})\)</span>. Therefore, using Cochran’s Theorem (<a href="7.2-the-wishart-distribution.html#thm:six11">7.1</a>),
 <span class="math display">\[
 \mathbf X^\top \mathbf H\mathbf X\sim W_p(\boldsymbol{\Sigma}, n-1).
 \]</span>
@@ -521,7 +521,7 @@ This result will be key in the next section, as it will allow us to compute the 
 <div class="proof">
 <p><span id="unlabeled-div-35" class="proof"><em>Proof</em>. </span><strong>Non-examinable</strong></p>
 <p>We first prove the result for the case <span class="math inline">\(\boldsymbol{\Sigma}= {\mathbf I}_p\)</span>.</p>
-<p>Using the Spectral Decomposition Theorem <a href="3.2-spectraleigen-decomposition.html#prp:spectraldecomp">3.3</a> and noting that the eigenvalues of projection matrices must be either <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, we can write
+<p>Using the Spectral Decomposition Theorem <a href="3.2-spectraleigen-decomposition.html#prp:spectraldecomp">3.3</a> (which applies as <span class="math inline">\(\mathbf P\)</span> is symmetric) and noting that the eigenvalues of projection matrices must be either <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, we can write
 <span class="math display">\[
 {\mathbf P}=\sum_{j=1}^r \mathbf v_j \mathbf v_j^\top \qquad  \hbox{and} \qquad
 (\mathbf I_n-{\mathbf P})=\sum_{j=r+1}^n \mathbf v_j \mathbf v_j^\top
@@ -542,7 +542,7 @@ where <span class="math inline">\(\mathbf y_j=\mathbf X^\top \mathbf v_j\)</span
 The <span class="math inline">\(\mathbf y_j\)</span> are iid multivariate normal random variables:
 <span class="math display">\[\mathbf y_j \sim N_p({\mathbf 0}_p, \mathbf I_p).\]</span></p>
 <p>If the claim is true, then it immediately follows from the
-definition of the Wishart distribution that <a href="7.2-the-wishart-distribution.html#eq:Prep">(7.5)</a> has a Wishart <span class="math inline">\(W_p(\mathbf I_p,r)\)</span> distribution and <a href="7.2-the-wishart-distribution.html#eq:I-Prep">(7.6)</a> has a Wishart <span class="math inline">\(W_p(\mathbf I_p, n-r)\)</span> distribution. Moreover they are independent becasue the <span class="math inline">\(\mathbf y_j\)</span> are all independent.</p>
+definition of the Wishart distribution that <a href="7.2-the-wishart-distribution.html#eq:Prep">(7.5)</a> has a Wishart <span class="math inline">\(W_p(\mathbf I_p,r)\)</span> distribution and <a href="7.2-the-wishart-distribution.html#eq:I-Prep">(7.6)</a> has a Wishart <span class="math inline">\(W_p(\mathbf I_p, n-r)\)</span> distribution. Moreover they are independent because the <span class="math inline">\(\mathbf y_j\)</span> are all independent.</p>
 <p>Then to prove the general case with covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span>, note that if <span class="math inline">\(\mathbf x_i\sim N_p({\boldsymbol 0}, \boldsymbol{\Sigma})\)</span>, then we can write
 <span class="math inline">\(\mathbf x_i=\boldsymbol{\Sigma}^{1/2}\mathbf z_i\)</span> where
 <span class="math inline">\(\mathbf z_i \sim N_p({\boldsymbol 0}, \mathbf I_p)\)</span>.</p>

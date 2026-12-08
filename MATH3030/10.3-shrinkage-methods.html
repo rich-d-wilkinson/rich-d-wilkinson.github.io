@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>10.3 Shrinkage methods | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="10.3 Shrinkage methods | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -400,11 +400,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p><span class="math display">\[||\mathbf y- \mathbf X\boldsymbol \beta||^2_2+\lambda||\boldsymbol \beta||\]</span>
 where we have added a penalty term <span class="math inline">\(\lambda||\boldsymbol \beta||\)</span> to constrain the size of the parameter (<span class="math inline">\(\lambda\geq 0\)</span>). This stops estimated values of <span class="math inline">\(\boldsymbol \beta\)</span> becoming too large.
 Larger values of <span class="math inline">\(\lambda\)</span> penalise the size of <span class="math inline">\(\boldsymbol \beta\)</span> more strongly, and so have a bigger effect. As <span class="math inline">\(\lambda \rightarrow \infty\)</span> we find the optimal <span class="math inline">\(\boldsymbol \beta\)</span> tends to <span class="math inline">\({\boldsymbol 0}\)</span>.</p>
-<p><strong>Ridge regression</strong> is the name given to the estimate found when we use the <span class="math inline">\(||\cdot||_2\)</span> norm.
+<p><strong>Ridge regression</strong> is the name given to the estimate found when we use the squared <span class="math inline">\(L_2\)</span> norm, <span class="math inline">\(\lambda||\boldsymbol \beta||_2^2\)</span>, as the penalty.
 <span class="math display">\[\hat{\boldsymbol \beta}^{ridge} = \arg \min_{\boldsymbol \beta} \left\{||\mathbf y- \mathbf X\boldsymbol \beta||^2_2+\lambda||\boldsymbol \beta||_2^2 \right\}.\]</span>
 You’ll show on the example sheets that</p>
 <p><span class="math display">\[\hat{\boldsymbol \beta}^{ridge} = (\mathbf X^\top \mathbf X+ \lambda\mathbf I)^{-1}\mathbf X^\top \mathbf y\]</span></p>
-<p>We can also show that the ridge regression estimator is small than the OLS estimator
+<p>We can also show that the ridge regression estimator is smaller (in norm) than the OLS estimator
 <span class="math display">\[||\hat{\boldsymbol \beta}^{ols}||_2 \geq ||\hat{\boldsymbol \beta}^{ridge}||_2\]</span>
 We say that ridge regression <em>shrinks</em> the parameter estimates towards zero. The motivation for this is that when there are many correlated covariates, we sometimes find that the coefficients are poorly determined, and so the OLS estimator can have high variance. As <a href="https://web.stanford.edu/~hastie/Papers/ESLII.pdf">Hastie et al.</a> put it</p>
 <blockquote>
@@ -420,11 +420,11 @@ If we substitute the SVD for <span class="math inline">\(\mathbf X\)</span> we f
 &amp;=\mathbf U\boldsymbol{\Sigma}(\boldsymbol{\Sigma}^2  +\lambda\mathbf I)^{-1}\boldsymbol{\Sigma}\mathbf U^\top \mathbf y\\
 &amp;= \sum_{i=1}^p \frac{\sigma^2_i}{\sigma^2_i+\lambda} \mathbf u_i \mathbf u_i^\top \mathbf y
 \end{align*}\]</span>
-The penultimate line has assumed <span class="math inline">\(\mathbf V\)</span> is full rank here, but the argument can be made to work regardless. Since <span class="math inline">\(\lambda\geq 0\)</span>, we have that <span class="math inline">\(\frac{\sigma^2_i}{\sigma^2_i+\lambda}\leq 1\)</span>. So we can see that just like in OLS and PCR, we project the data onto the orthonormal basis <span class="math inline">\(\mathbf U\)</span>, but with ridge regression, we shrink the coefficients by the factors <span class="math inline">\(\frac{\sigma^2_i}{\sigma^2_i+\lambda}\leq 1\)</span>. A greater amount of shrinkage is applied to basis vectors with small singular values <span class="math inline">\(\sigma_i\)</span>.</p>
+The last two steps have assumed <span class="math inline">\(\mathbf V\)</span> is a <span class="math inline">\(p\times p\)</span> orthogonal matrix (<span class="math inline">\(\mathbf V\mathbf V^\top=\mathbf I\)</span>, i.e. <span class="math inline">\(\operatorname{rank}(\mathbf X)=p\)</span>), but the argument can be made to work regardless (use the full SVD). Since <span class="math inline">\(\lambda\geq 0\)</span>, we have that <span class="math inline">\(\frac{\sigma^2_i}{\sigma^2_i+\lambda}\leq 1\)</span>. So we can see that just like in OLS and PCR, we project the data onto the orthonormal basis <span class="math inline">\(\mathbf U\)</span>, but with ridge regression, we shrink the coefficients by the factors <span class="math inline">\(\frac{\sigma^2_i}{\sigma^2_i+\lambda}\leq 1\)</span>. A greater amount of shrinkage is applied to basis vectors with small singular values <span class="math inline">\(\sigma_i\)</span>.</p>
 <p>If we compare the three different expressions for the fitted values
 <span class="math display">\[\begin{align*}
 \hat{\mathbf y}^{ols}&amp;=\sum_{i=1}^p \mathbf u_i \mathbf u_i^\top \mathbf y,\\
-\hat{\mathbf y}^{ridge}&amp;=\sum_{i=1}^k \mathbf u_i \mathbf u_i^\top \mathbf y\\
+\hat{\mathbf y}^{PCR}&amp;=\sum_{i=1}^k \mathbf u_i \mathbf u_i^\top \mathbf y\\
 \hat{\mathbf y}^{ridge}&amp;=\sum_{i=1}^p \frac{\sigma^2_i}{\sigma^2_i+\lambda} \mathbf u_i \mathbf u_i^\top \mathbf y
 \end{align*}\]</span>
 we can see that PCR just works in a lower dimensional space discarding dimensions with small singular values, whereas ridge regression retains all coordinates, but reduces the importance of the coordinates with small singular values.</p>
@@ -432,7 +432,7 @@ we can see that PCR just works in a lower dimensional space discarding dimension
 <div id="ridge-regression-in-r" class="section level3 hasAnchor" number="10.3.1">
 <h3><span class="header-section-number">10.3.1</span> Ridge regression in R<a href="10.3-shrinkage-methods.html#ridge-regression-in-r" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>We’ll use the <code>glmnet</code> package to do ridge regression. The <code>glmnet</code> command solves the optimization problem
-<span class="math display">\[\arg \min_{\boldsymbol \beta} \left\{||\mathbf y- \mathbf X\boldsymbol \beta||^2_2+\lambda \left((1-\alpha)||\boldsymbol \beta||_2^2+\alpha ||\boldsymbol \beta||_1^2\right)\right\}\]</span>
+<span class="math display">\[\arg \min_{\boldsymbol \beta} \left\{\frac{1}{2n}||\mathbf y- \mathbf X\boldsymbol \beta||^2_2+\lambda \left(\frac{1-\alpha}{2}||\boldsymbol \beta||_2^2+\alpha ||\boldsymbol \beta||_1\right)\right\}\]</span>
 where we must specify the value of <span class="math inline">\(\alpha\)</span>.
 Taking <span class="math inline">\(\alpha=0\)</span> gives us ridge regression, and <span class="math inline">\(\alpha=1\)</span> gives the lasso. Values of <span class="math inline">\(\alpha \in (0,1)\)</span> balance both the <span class="math inline">\(L_1\)</span> and <span class="math inline">\(L_2\)</span> penalties (a method known as the <strong>elastic-net</strong>).</p>
 <p>We can choose to specify what values of <span class="math inline">\(\lambda\)</span> to use (if we don’t specify this, the <code>glmnet</code> package will pick some sensible values). Remember that larger values of <span class="math inline">\(\lambda\)</span> result in a bigger penalty, and greater shrinkage of the parameters.</p>
@@ -449,17 +449,17 @@ Taking <span class="math inline">\(\alpha=0\)</span> gives us ridge regression, 
 <div class="sourceCode" id="cb326"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb326-1"><a href="10.3-shrinkage-methods.html#cb326-1" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(y<span class="sc">~</span>X))</span></code></pre></div>
 <pre><code>##   (Intercept)  XSepal.Width XPetal.Length  XPetal.Width 
 ##     1.8559975     0.6508372     0.7091320    -0.5564827</code></pre>
-<p>We usually choose <span class="math inline">\(\lambda\)</span> by finding which value gives the lower prediction error (using some form of predictive test, such as cross-validation).</p>
+<p>We usually choose <span class="math inline">\(\lambda\)</span> by finding which value gives the lowest prediction error (using some form of predictive test, such as cross-validation).</p>
 <div class="sourceCode" id="cb328"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb328-1"><a href="10.3-shrinkage-methods.html#cb328-1" tabindex="-1"></a>cv_fit <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(X, y, <span class="at">alpha =</span> <span class="dv">0</span>, <span class="at">lambda =</span> lambdas)</span>
 <span id="cb328-2"><a href="10.3-shrinkage-methods.html#cb328-2" tabindex="-1"></a><span class="fu">plot</span>(cv_fit)</span></code></pre></div>
 <p><img src="08-multivarLM_files/figure-html/unnamed-chunk-9-1.png" width="672" /></p>
 <p>From this, we can see that very small values of <span class="math inline">\(\lambda\)</span> work best here, i.e., the OLS estimator is optimal. This is not a surprise as there are only three covariates in this problem. It is in larger problems that we expect shrinkage methods to be most useful.</p>
 <p>The value of lambda that minimizes the prediction error can be found by</p>
 <div class="sourceCode" id="cb329"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb329-1"><a href="10.3-shrinkage-methods.html#cb329-1" tabindex="-1"></a>cv_fit<span class="sc">$</span>lambda.min </span></code></pre></div>
-<pre><code>## [1] 0.0007943282</code></pre>
-<p>and the largest value of lambda that gives a prediction error within one standard deviation of the minimum can be found using:</p>
+<pre><code>## [1] 0.0005011872</code></pre>
+<p>and the largest value of lambda that gives a prediction error within one standard error of the minimum can be found using:</p>
 <div class="sourceCode" id="cb331"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb331-1"><a href="10.3-shrinkage-methods.html#cb331-1" tabindex="-1"></a>cv_fit<span class="sc">$</span>lambda<span class="fl">.1</span>se</span></code></pre></div>
-<pre><code>## [1] 0.01995262</code></pre>
+<pre><code>## [1] 0.02511886</code></pre>
 </div>
 </div>
             </section>

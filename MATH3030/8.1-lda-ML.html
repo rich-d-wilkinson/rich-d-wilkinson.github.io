@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>8.1 Maximum likelihood (ML) discriminant rule | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="8.1 Maximum likelihood (ML) discriminant rule | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -456,7 +456,7 @@ i.e., we allow the mean of each population to vary, but have assumed a common co
 <div class="proposition">
 <p><span id="prp:nine1" class="proposition"><strong>Proposition 8.2  </strong></span>If cases in population <span class="math inline">\(\Pi_k\)</span> have a <span class="math inline">\(N_p({\boldsymbol{\mu}}_k,\boldsymbol{\Sigma})\)</span> distribution, then the ML discriminant rule is
 <span class="math display">\[d(\mathbf x)= \arg\min_{k}(\mathbf x-{\boldsymbol{\mu}}_k)^\top \boldsymbol{\Sigma}^{-1} (\mathbf x-{\boldsymbol{\mu}}_k).\]</span></p>
-<p>Equivalently, if <span class="math inline">\(\delta_k(\mathbf x) = 2{\boldsymbol{\mu}}_k^\top \boldsymbol{\Sigma}^{-1} \mathbf x- {\boldsymbol{\mu}}_k^\top \Sigma^{-1} {\boldsymbol{\mu}}_k\)</span>. Then
+<p>Equivalently, if <span class="math inline">\(\delta_k(\mathbf x) = 2{\boldsymbol{\mu}}_k^\top \boldsymbol{\Sigma}^{-1} \mathbf x- {\boldsymbol{\mu}}_k^\top \boldsymbol{\Sigma}^{-1} {\boldsymbol{\mu}}_k\)</span>. Then
 <span class="math display">\[d(\mathbf x) = \arg \max \delta_k(\mathbf x).\]</span>
 I.e. this is a linear discriminant rule.</p>
 </div>
@@ -473,7 +473,7 @@ This is maximised when <span class="math display">\[(\mathbf x- {\boldsymbol{\mu
 \end{align*}\]</span>
 Thus,
 <span class="math display">\[\arg \min_k (\mathbf x-{\boldsymbol{\mu}}_k)^\top \boldsymbol{\Sigma}^{-1} (\mathbf x-{\boldsymbol{\mu}}_k) = \arg\max_k \delta_k(\mathbf x)\]</span>
-as <span class="math inline">\(\mathbf x^\top \boldsymbol{\Sigma}\mathbf x\)</span> does not depend on <span class="math inline">\(k\)</span>.</p>
+as <span class="math inline">\(\mathbf x^\top \boldsymbol{\Sigma}^{-1}\mathbf x\)</span> does not depend on <span class="math inline">\(k\)</span>.</p>
 </div>
 <!--Note that $\sqrt{(\bx-\by)^\top \bSigma^{-1} (\bx-\by)}$ is sometimes called the Mahalanobis-->
 </div>
@@ -484,13 +484,13 @@ as <span class="math inline">\(\mathbf x^\top \boldsymbol{\Sigma}\mathbf x\)</sp
 <p>We estimate the unknown population means by the sample mean for each population
 <span class="math display">\[\hat{{\boldsymbol{\mu}}}_k =\frac{1}{n_k} \sum_{i=1}^{n_k} \mathbf x_{i,k}.\]</span></p>
 <p>To estimate the shared covariance matrix, <span class="math inline">\(\boldsymbol{\Sigma}\)</span>, first calculate the sample covariance matrix for the <span class="math inline">\(k\)</span>th group:
-<span class="math display">\[\mathbf S_j=\frac{1}{n_j-1}\sum_{i=1}^{n_j} (\mathbf x_{i,j}-\hat{{\boldsymbol{\mu}}}_j)(\mathbf x_{i,j}-\hat{{\boldsymbol{\mu}}}_j)^\top\]</span></p>
+<span class="math display">\[\mathbf S_k=\frac{1}{n_k-1}\sum_{i=1}^{n_k} (\mathbf x_{i,k}-\hat{{\boldsymbol{\mu}}}_k)(\mathbf x_{i,k}-\hat{{\boldsymbol{\mu}}}_k)^\top\]</span></p>
 <p>Then
 <span class="math display" id="eq:ldawithin">\[\begin{equation}
-\widehat{\boldsymbol{\Sigma}} = \frac{1}{n-g} \sum_{k=1}^g n_k \mathbf S_k \tag{8.4}
+\widehat{\boldsymbol{\Sigma}} = \frac{1}{n-g} \sum_{k=1}^g (n_k-1) \mathbf S_k \tag{8.4}
 \end{equation}\]</span>
 is an unbiased estimate of <span class="math inline">\(\boldsymbol{\Sigma}\)</span> where <span class="math inline">\(n = n_1 + n_2 + \ldots + n_g\)</span>. Note that this is not the same as the total covariance matrix (i.e. ignoring the class labels).</p>
-<p>The sample ML discriminant rule is then defined by substituting these estimates into <a href="8.1-lda-ML.html#prp:nine1">8.2</a>.</p>
+<p>The sample ML discriminant rule is then defined by substituting these estimates into Proposition <a href="8.1-lda-ML.html#prp:nine1">8.2</a>.</p>
 <!--```{definition, sampleML}
 If cases in population $\Pi_k$ have a $N_p(\bmu_k,\bSigma)$ distribution, then the **sample ML discriminant rule** is 
 \begin{align*}
@@ -561,8 +561,8 @@ Note that the discriminant rule is *linear* in $\bx$.
 <p>This situation is illustrated in Figure <a href="8.1-lda-ML.html#fig:ldaidentity">8.4</a>.</p>
 <p>If we have more than <span class="math inline">\(2\)</span> populations, then for <span class="math inline">\(\boldsymbol{\Sigma}=\mathbf I\)</span>, the decision boundaries are the perpendicular bisectors between the population centroids (the <span class="math inline">\({\boldsymbol{\mu}}_i\)</span>) and we simply classify to the nearest centroid.</p>
 <p>When <span class="math inline">\(\boldsymbol{\Sigma}\not =\mathbf I\)</span>, we think of <span class="math inline">\(\boldsymbol{\Sigma}\)</span> as distorting space. Instead of measuring distance using the Euclidean distance, we instead adjust distances to account for <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. The decision boundaries are then no longer the perpendicular bisectors of the centroids.</p>
-<div id="example-2-1" class="section level5 unnumbered hasAnchor">
-<h5>Example 2<a href="8.1-lda-ML.html#example-2-1" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<div id="example-two-populations-with-identity-covariance" class="section level5 unnumbered hasAnchor">
+<h5>Example: two populations with identity covariance<a href="8.1-lda-ML.html#example-two-populations-with-identity-covariance" class="anchor-section" aria-label="Anchor link to header"></a></h5>
 <p>Consider the bivariate case (<span class="math inline">\(p=2\)</span>) with <span class="math inline">\(g=2\)</span> groups, where <span class="math inline">\(\Pi_1\)</span> is the <span class="math inline">\(N_2({\boldsymbol{\mu}}_1,\mathbf I_2)\)</span> distribution and <span class="math inline">\(\Pi_2\)</span> is the <span class="math inline">\(N_2({\boldsymbol{\mu}}_2,\mathbf I_2)\)</span> distribution. Suppose <span class="math inline">\({\boldsymbol{\mu}}_1 = \begin{pmatrix} c \\ 0 \end{pmatrix}\)</span> and <span class="math inline">\({\boldsymbol{\mu}}_2 =  \begin{pmatrix} -c \\ 0 \end{pmatrix}\)</span> for some constant <span class="math inline">\(c&gt;0\)</span>. Here, <span class="math inline">\(\mathbf a= \boldsymbol{\Sigma}^{-1} ({\boldsymbol{\mu}}_1 - {\boldsymbol{\mu}}_2) = \begin{pmatrix} 2c \\ 0 \end{pmatrix}\)</span> and <span class="math inline">\(\mathbf h= \frac{1}{2}( {\boldsymbol{\mu}}_1 + {\boldsymbol{\mu}}_2 ) = \begin{pmatrix} 0 \\ 0 \end{pmatrix}\)</span>.</p>
 <p>The ML discriminant rule allocates <span class="math inline">\(\mathbf x\)</span> to <span class="math inline">\(\Pi_1\)</span> if <span class="math inline">\(\mathbf a^\top (\mathbf x- \mathbf h) = \mathbf a^\top \mathbf x&gt; 0\)</span>. If we write <span class="math inline">\(\mathbf x= \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}\)</span> then <span class="math inline">\(\mathbf a^\top \mathbf x= 2cx_1\)</span>, which is greater than zero if <span class="math inline">\(x_1 &gt; 0\)</span>. Hence we allocate <span class="math inline">\(\mathbf x\)</span> to <span class="math inline">\(\Pi_1\)</span> if <span class="math inline">\(x_1 &gt; 0\)</span> and allocate <span class="math inline">\(\mathbf x\)</span> to <span class="math inline">\(\Pi_2\)</span> if <span class="math inline">\(x_1 \leq 0\)</span>.</p>
 <div class="figure"><span style="display:block;" id="fig:ldaidentity"></span>
@@ -576,8 +576,8 @@ Figure 8.4: LDA when the covariance matrix is the identity
 \end{center}
 -->
 </div>
-<div id="example-3-1" class="section level5 unnumbered hasAnchor">
-<h5>Example 3<a href="8.1-lda-ML.html#example-3-1" class="anchor-section" aria-label="Anchor link to header"></a></h5>
+<div id="example-two-populations-with-general-covariance" class="section level5 unnumbered hasAnchor">
+<h5>Example: two populations with general covariance<a href="8.1-lda-ML.html#example-two-populations-with-general-covariance" class="anchor-section" aria-label="Anchor link to header"></a></h5>
 <p>Let’s now generalise the previous example, making no assumptions about <span class="math inline">\(\boldsymbol{\Sigma}\)</span>, but still assuming <span class="math inline">\({\boldsymbol{\mu}}_1=-{\boldsymbol{\mu}}_2\)</span>. If we write <span class="math inline">\(\mathbf a= \begin{pmatrix} a_1 \\ a_2 \end{pmatrix}\)</span> and <span class="math inline">\(\mathbf h= \frac{1}{2}( {\boldsymbol{\mu}}_1 + {\boldsymbol{\mu}}_2 ) = {\boldsymbol 0}\)</span>. Then the ML discriminant rule allocates <span class="math inline">\(\mathbf x\)</span> to <span class="math inline">\(\Pi_1\)</span> if <span class="math inline">\(\mathbf a^\top \mathbf x&gt; 0\)</span>. If we write <span class="math inline">\(\mathbf x= \begin{pmatrix} x \\ y \end{pmatrix}\)</span> then the boundary separating <span class="math inline">\(\mathcal R_1\)</span> and <span class="math inline">\(\mathcal R_2\)</span> is given by <span class="math inline">\(\mathbf a^\top \mathbf x=  \begin{pmatrix} a_1 &amp; a_2 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = a_1 x + a_2 y = 0\)</span>, i.e. <span class="math inline">\(y = -\frac{a_1}{a_2} x\)</span>. This is a straight line through the origin with gradient <span class="math inline">\(-a_1/a_2\)</span>.</p>
 <p>For <span class="math inline">\({\boldsymbol{\mu}}_1 =\begin{pmatrix}1 \\1 \\\end{pmatrix}\)</span> and <span class="math inline">\(\boldsymbol{\Sigma}= \begin{pmatrix}1&amp;-0.9 \\-0.9&amp;1 \\\end{pmatrix}\)</span> we find <span class="math inline">\(\mathbf a= \begin{pmatrix}20 \\20 \\\end{pmatrix}\)</span>, which gives the line <span class="math inline">\(y = -1 x\)</span>.</p>
 <p><img src="09-lda_files/figure-html/unnamed-chunk-2-1.png" width="672" /></p>

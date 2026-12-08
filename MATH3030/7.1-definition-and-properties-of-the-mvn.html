@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>7.1 Definition and Properties of the MVN | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="7.1 Definition and Properties of the MVN | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -399,7 +399,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="basics" class="section level3 hasAnchor" number="7.1.1">
 <h3><span class="header-section-number">7.1.1</span> Basics<a href="7.1-definition-and-properties-of-the-mvn.html#basics" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div class="definition">
-<p><span id="def:mvn" class="definition"><strong>Definition 7.1  </strong></span>A random vector <span class="math inline">\(\mathbf x=(x_1, \ldots , x_p)^\top\)</span> has a <span class="math inline">\(p\)</span>-dimensional MVN distribution if and only if <span class="math inline">\(\mathbf a^\top \mathbf x\)</span> is a univariate normal random variable for all constant vectors <span class="math inline">\(\mathbf a\in \mathbb{R}^p\)</span>.</p>
+<p><span id="def:mvn" class="definition"><strong>Definition 7.1  </strong></span>A random vector <span class="math inline">\(\mathbf x=(x_1, \ldots , x_p)^\top\)</span> has a <span class="math inline">\(p\)</span>-dimensional MVN distribution if and only if <span class="math inline">\(\mathbf a^\top \mathbf x\)</span> is a univariate normal random variable for all constant vectors <span class="math inline">\(\mathbf a\in \mathbb{R}^p\)</span> (here a constant is regarded as a degenerate normal random variable with variance zero).</p>
 </div>
 <p>In particular, note that the marginal distribution of each element of <span class="math inline">\(\mathbf x\)</span> has a uni-variate Gaussian distribution.</p>
 <p><strong>Notation</strong>: If <span class="math inline">\(\mathbf x\in \mathbb{R}^p\)</span> is MVN with mean <span class="math inline">\({\boldsymbol{\mu}}\in \mathbb{R}^p\)</span> and covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\in \mathbb{R}^{p\times p}\)</span> then we write
@@ -413,7 +413,7 @@ Here, I’ve used the notation <span class="math inline">\(|\mathbf A| = \det(\m
 </div>
 <p>If <span class="math inline">\(p=1\)</span>, so that <span class="math inline">\(\mathbf x= x\)</span>, <span class="math inline">\({\boldsymbol{\mu}}= \mu\)</span> and <span class="math inline">\(\boldsymbol{\Sigma}= \sigma^2\)</span>, say, then the pdf simplifies to
 <span class="math display">\[\begin{eqnarray*}
-f(\mathbf x) &amp;=&amp; \frac{1}{|2 \pi \sigma^2|^{1/2}} \exp \left(-\frac{1}{2}(x - \mu) (\sigma^2)^{-1} (x - \mu) \right)\\
+f(x) &amp;=&amp; \frac{1}{|2 \pi \sigma^2|^{1/2}} \exp \left(-\frac{1}{2}(x - \mu) (\sigma^2)^{-1} (x - \mu) \right)\\
 &amp;=&amp; \frac{1}{(2 \pi \sigma^2)^{1/2}} \exp \left(-\frac{1}{2 \sigma^2}(x - \mu)^2 \right)
 \end{eqnarray*}\]</span>
 which is the familiar pdf of the univariate normal distribution <span class="math inline">\(N(\mu,\sigma^2)\)</span>.</p>
@@ -425,15 +425,15 @@ f(\mathbf x) &amp;=&amp; \frac{1}{((2 \pi)^{p}\prod_{i=1}^p \sigma_i^2)^{1/2}} \
 &amp;&amp; \qquad \qquad \times \ldots \left(\frac{1}{\sqrt{2 \pi \sigma_p^2}} \exp \left(-\frac{1}{2\sigma_p^2} (x_p - \mu_p)^2 \right)\right)
 \end{eqnarray*}\]</span>
 Thus, by the factorisation theorem for probability densities, the components of <span class="math inline">\(\mathbf x\)</span> have independent univariate normal distributions: <span class="math inline">\(x_i \sim N(\mu_i, \sigma_i^2)\)</span>.</p>
-<p>If <span class="math inline">\(p=2\)</span> we can plot <span class="math inline">\(f(\mathbf x)\)</span> using contour plots. Below, I’ve generated 1000 points from four different normal distributions using mean vectors
+<p>If <span class="math inline">\(p=2\)</span> we can plot <span class="math inline">\(f(\mathbf x)\)</span> using contour plots. Below, I’ve generated 10000 points from four different normal distributions using mean vectors
 <span class="math display">\[{\boldsymbol{\mu}}_1={\boldsymbol{\mu}}_3={\boldsymbol{\mu}}_4=\begin{pmatrix}0 \\0 \\\end{pmatrix}, \quad {\boldsymbol{\mu}}_2=\begin{pmatrix}1 \\-1 \\\end{pmatrix}\]</span>
 and covariance matrices
 <span class="math display">\[\boldsymbol{\Sigma}_1=\boldsymbol{\Sigma}_2=\begin{pmatrix}1&amp;0 \\0&amp;1 \\\end{pmatrix}, \quad \boldsymbol{\Sigma}_3=\begin{pmatrix}1&amp;0 \\0&amp;0.05 \\\end{pmatrix}, \quad \boldsymbol{\Sigma}_4=\begin{pmatrix}1&amp;0.9 \\0.9&amp;1 \\\end{pmatrix}.\]</span></p>
 <p><img src="07-mvn_files/figure-html/unnamed-chunk-3-1.png" width="960" /></p>
-<p><strong>Note</strong> that the top left and bottom right plots have the <strong>same marginal distribtions</strong> for components <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>, namely
+<p><strong>Note</strong> that the top left and bottom right plots have the <strong>same marginal distributions</strong> for components <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>, namely
 <span class="math display">\[x_1 \sim N(0, 1)\quad x_2 \sim N(0, 1)\]</span></p>
 <p><img src="07-mvn_files/figure-html/unnamed-chunk-4-1.png" width="672" /><img src="07-mvn_files/figure-html/unnamed-chunk-4-2.png" width="672" /></p>
-<p>The contours on each plot are obtained by finding values of <span class="math inline">\(\mathbf x\)</span> for which <span class="math inline">\(f(\mathbf x)=c\)</span>. The constant <span class="math inline">\(c\)</span> is chosen so that the the shapes (which we’ll see below are ellipses)
+<p>The contours on each plot are obtained by finding values of <span class="math inline">\(\mathbf x\)</span> for which <span class="math inline">\(f(\mathbf x)=c\)</span>. The constant <span class="math inline">\(c\)</span> is chosen so that the shapes (which we’ll see below are ellipses)
 enclose 66% and 95% of the data.</p>
 </div>
 <div id="transformations" class="section level3 hasAnchor" number="7.1.2">
@@ -455,7 +455,7 @@ where <span class="math inline">\(\mathbf a^\top = \mathbf b^\top \mathbf A\)</s
 <p><span id="cor:csix2" class="corollary"><strong>Corollary 7.1  </strong></span>If <span class="math inline">\(\mathbf x\sim N_p({\boldsymbol 0},\mathbf I_p)\)</span> and <span class="math inline">\(\mathbf y= \boldsymbol{\Sigma}^{1/2} \mathbf x+ {\boldsymbol{\mu}}\)</span> then <span class="math display">\[\mathbf y\sim N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma}).\]</span></p>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-25" class="proof"><em>Proof</em>. </span>Apply <a href="7.1-definition-and-properties-of-the-mvn.html#prp:six2">7.1</a> with <span class="math inline">\(\mathbf A= \boldsymbol{\Sigma}^{1/2}\)</span> and <span class="math inline">\(\mathbf c= {\boldsymbol{\mu}}\)</span>. Therefore
+<p><span id="unlabeled-div-25" class="proof"><em>Proof</em>. </span>Apply Proposition <a href="7.1-definition-and-properties-of-the-mvn.html#prp:six2">7.1</a> with <span class="math inline">\(\mathbf A= \boldsymbol{\Sigma}^{1/2}\)</span> and <span class="math inline">\(\mathbf c= {\boldsymbol{\mu}}\)</span>. Therefore
 <span class="math display">\[{\mathbb{E}}(\mathbf y) = \boldsymbol{\Sigma}^{1/2} {\boldsymbol 0}_p + {\boldsymbol{\mu}}= {\boldsymbol{\mu}}\quad \mbox{and}\quad {\mathbb{V}\operatorname{ar}}(\mathbf y) = \boldsymbol{\Sigma}^{1/2} \mathbf I_p \boldsymbol{\Sigma}^{1/2} = \boldsymbol{\Sigma}.\]</span></p>
 </div>
 <p>The second corollary says that any MVN random variable can be transformed into standard form.</p>
@@ -476,20 +476,20 @@ where <span class="math inline">\(\mathbf a^\top = \mathbf b^\top \mathbf A\)</s
 <p><span id="unlabeled-div-27" class="proof"><em>Proof</em>. </span>The joint distribution of <span class="math inline">\(\mathbf x\)</span> and <span class="math inline">\(\mathbf y\)</span> can always be factorized as
 <span class="math display">\[p(\mathbf x, \mathbf y)= p(\mathbf x)p(\mathbf y|\mathbf x).\]</span>
 If the conditional distribution for <span class="math inline">\(\mathbf y\)</span> given <span class="math inline">\(\mathbf x\)</span> does not depend upon <span class="math inline">\(\mathbf x\)</span>, i.e., if <span class="math inline">\(p(\mathbf y| \mathbf x)=p(\mathbf y)\)</span>, then <span class="math inline">\(\mathbf y\)</span> and <span class="math inline">\(\mathbf x\)</span> are independent.</p>
-<p>Suppose <span class="math inline">\(\mathbf x\sim N_p({\boldsymbol{\mu}}_\mathbf x, \boldsymbol{\Sigma}_{\mathbf x,\mathbf x})\)</span> and <span class="math inline">\(\mathbf y\sim N_p({\boldsymbol{\mu}}_\mathbf y, \boldsymbol{\Sigma}_{\mathbf y,\mathbf y})\)</span> are jointly normally distributed and that they are uncorrelated. Thus we can write
+<p>Suppose <span class="math inline">\(\mathbf x\sim N_p({\boldsymbol{\mu}}_\mathbf x, \boldsymbol{\Sigma}_{\mathbf x,\mathbf x})\)</span> and <span class="math inline">\(\mathbf y\sim N_q({\boldsymbol{\mu}}_\mathbf y, \boldsymbol{\Sigma}_{\mathbf y,\mathbf y})\)</span> are jointly normally distributed and that they are uncorrelated. Thus we can write
 <span class="math display">\[\begin{pmatrix}\mathbf x\\ \mathbf y\end{pmatrix}\sim N_{p+q}\left({\boldsymbol{\mu}}, \boldsymbol{\Sigma}\right)
 \]</span>
 where
 <span class="math display">\[{\boldsymbol{\mu}}= \begin{pmatrix}{\boldsymbol{\mu}}_\mathbf x\\ {\boldsymbol{\mu}}_{\mathbf y}\end{pmatrix}\quad \boldsymbol{\Sigma}= \begin{pmatrix} \boldsymbol{\Sigma}_{\mathbf x, \mathbf x} &amp;{\boldsymbol 0}_{p,q}\\
-{\boldsymbol 0}_{q,p} &amp; \boldsymbol{\Sigma}_{\mathbf z, \mathbf z}\end{pmatrix}.\]</span></p>
+{\boldsymbol 0}_{q,p} &amp; \boldsymbol{\Sigma}_{\mathbf y, \mathbf y}\end{pmatrix}.\]</span></p>
 <p>Now
 <span class="math display">\[\begin{align*}
 p(\mathbf y|\mathbf x)&amp;=\frac{p(\mathbf x, \mathbf y)}{p(\mathbf x)}\\
-  &amp;\propto \frac{\exp\left(-\frac{1}{2}(\mathbf x-{\boldsymbol{\mu}}_\mathbf x)^\top \boldsymbol{\Sigma}_{\mathbf x,\mathbf x}(\mathbf x-{\boldsymbol{\mu}}_\mathbf x) -\frac{1}{2}(\mathbf y-{\boldsymbol{\mu}}_\mathbf y)^\top \boldsymbol{\Sigma}_{\mathbf y,\mathbf y}(\mathbf y-{\boldsymbol{\mu}}_\mathbf y)\right)}{\exp\left(-\frac{1}{2}(\mathbf x-{\boldsymbol{\mu}}_\mathbf x)^\top \boldsymbol{\Sigma}_{\mathbf x,\mathbf x}(\mathbf x-{\boldsymbol{\mu}}_\mathbf x)\right)} \\
-&amp;\propto \exp\left(-\frac{1}{2}(\mathbf y-{\boldsymbol{\mu}}_\mathbf y)^\top \boldsymbol{\Sigma}_{\mathbf y,\mathbf y}(\mathbf y-{\boldsymbol{\mu}}_\mathbf y)\right) \\
+  &amp;\propto \frac{\exp\left(-\frac{1}{2}(\mathbf x-{\boldsymbol{\mu}}_\mathbf x)^\top \boldsymbol{\Sigma}_{\mathbf x,\mathbf x}^{-1}(\mathbf x-{\boldsymbol{\mu}}_\mathbf x) -\frac{1}{2}(\mathbf y-{\boldsymbol{\mu}}_\mathbf y)^\top \boldsymbol{\Sigma}_{\mathbf y,\mathbf y}^{-1}(\mathbf y-{\boldsymbol{\mu}}_\mathbf y)\right)}{\exp\left(-\frac{1}{2}(\mathbf x-{\boldsymbol{\mu}}_\mathbf x)^\top \boldsymbol{\Sigma}_{\mathbf x,\mathbf x}^{-1}(\mathbf x-{\boldsymbol{\mu}}_\mathbf x)\right)} \\
+&amp;\propto \exp\left(-\frac{1}{2}(\mathbf y-{\boldsymbol{\mu}}_\mathbf y)^\top \boldsymbol{\Sigma}_{\mathbf y,\mathbf y}^{-1}(\mathbf y-{\boldsymbol{\mu}}_\mathbf y)\right) \\
 &amp;\propto p(\mathbf y)
 \end{align*}\]</span>
-So <span class="math inline">\(p(\mathbf y|\mathbf x)=p(\mathbf y)\)</span>, i.e. <span class="math inline">\(p(\mathbf y|\mathbf x)\)</span> is not a function of <span class="math inline">\(\mathbf x\)</span>, and thus <span class="math inline">\(\mathbf x\)</span> and <span class="math inline">\(\mathbf y\)</span> are independent.</p>
+So <span class="math inline">\(p(\mathbf y|\mathbf x)=p(\mathbf y)\)</span>, i.e. <span class="math inline">\(p(\mathbf y|\mathbf x)\)</span> is not a function of <span class="math inline">\(\mathbf x\)</span>, and thus <span class="math inline">\(\mathbf x\)</span> and <span class="math inline">\(\mathbf y\)</span> are independent. Conversely, if <span class="math inline">\(\mathbf x\)</span> and <span class="math inline">\(\mathbf y\)</span> are independent then <span class="math inline">\({\mathbb{C}\operatorname{ov}}(\mathbf x,\mathbf y)={\boldsymbol 0}_{p,q}\)</span> (this holds for any random vectors). Here we have assumed that <span class="math inline">\(\boldsymbol{\Sigma}_{\mathbf x,\mathbf x}\)</span> and <span class="math inline">\(\boldsymbol{\Sigma}_{\mathbf y,\mathbf y}\)</span> are positive definite so that the densities exist; the general case can be proved using moment generating functions.</p>
 </div>
 <p><br></br></p>
 <p>Proposition <a href="7.1-definition-and-properties-of-the-mvn.html#prp:six4">7.2</a> means that zero correlation implies independence for the MVN distribution. This is not true in general for other distributions.</p>
@@ -499,7 +499,7 @@ So <span class="math inline">\(p(\mathbf y|\mathbf x)=p(\mathbf y)\)</span>, i.e
 -1 \mbox{ otherwise}
 \end{cases}
 \]</span>
-and let <span class="math inline">\(y=zx\)</span>. Then clearly <span class="math inline">\(y\)</span> is also a normal random variable: <span class="math inline">\(y \sim N(0,1)\)</span>. In addition, note that
+with <span class="math inline">\(z\)</span> independent of <span class="math inline">\(x\)</span>, and let <span class="math inline">\(y=zx\)</span>. Then clearly <span class="math inline">\(y\)</span> is also a normal random variable: <span class="math inline">\(y \sim N(0,1)\)</span>. In addition, note that
 <span class="math display">\[{\mathbb{C}\operatorname{ov}}(x,y)= {\mathbb{E}}(xy)= {\mathbb{E}}(x^2){\mathbb{E}}(z)=0\]</span>
 so that <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are uncorrelated.</p>
 <p>However, <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are clearly not independent: if you tell me <span class="math inline">\(x\)</span>, then I know <span class="math inline">\(y=x\)</span> or <span class="math inline">\(y=-x\)</span>.</p>
@@ -512,8 +512,8 @@ $$
 M(\bt)=\BE[e^{\bt^\top \bx}],
 $$
 and is defined for all $\bt \in \mathbb{R}^p$ for which $M(\bt)$ is finite.
-
 :::
+
 ::: {.proposition #six3}
  The moment generating function of $\bx \sim N_p(\bmu , \bSigma)$ is given by
 \begin{equation}
@@ -604,7 +604,7 @@ $\bt_1$ and $\bt_2$, which is the case if and only if $\bSigma_{\bx \by}={\mathb
 <div id="confidence-ellipses" class="section level3 hasAnchor" number="7.1.4">
 <h3><span class="header-section-number">7.1.4</span> Confidence ellipses<a href="7.1-definition-and-properties-of-the-mvn.html#confidence-ellipses" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The contours in the plots of the bivariate normal samples shown above are ellipses.
-They were defined to lines of consant density, i.e., by <span class="math inline">\(f(\mathbf x)=c\)</span>, which implies</p>
+They were defined to be lines of constant density, i.e., by <span class="math inline">\(f(\mathbf x)=c\)</span>, which implies</p>
 <p><span class="math display" id="eq:mvnellipse">\[\begin{equation}
 (\mathbf x- {\boldsymbol{\mu}})^\top \boldsymbol{\Sigma}^{-1} (\mathbf x- {\boldsymbol{\mu}})=c&#39; \tag{7.1}
 \end{equation}\]</span>
@@ -624,9 +624,9 @@ a^2&amp;0\\
 \end{array}
 \right)\)</span> and write <span class="math inline">\({\mathbf x}=\binom{x}{y}\)</span>,
 then Equation <a href="7.1-definition-and-properties-of-the-mvn.html#eq:ellipse">(7.2)</a> can be written in the form
-<span class="math display">\[ \mathbf x^\top {\mathbf A}^{-1}\mathbf x=c&#39;. \]</span>
+<span class="math display">\[ \mathbf x^\top {\mathbf A}^{-1}\mathbf x=1. \]</span>
 To shift the centre of the ellipse from the origin to the point <span class="math inline">\({\boldsymbol{\mu}}\)</span> we modify the equation to be
-<span class="math display">\[ (\mathbf x-{\boldsymbol{\mu}})^\top {\mathbf A}^{-1}(\mathbf x-{\boldsymbol{\mu}}) =c&#39;.\]</span></p>
+<span class="math display">\[ (\mathbf x-{\boldsymbol{\mu}})^\top {\mathbf A}^{-1}(\mathbf x-{\boldsymbol{\mu}}) =1.\]</span></p>
 <p>What if instead of using a diagonal matrix <span class="math inline">\(\mathbf A\)</span>, we use a non-diagonal matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span> as in Equation <a href="7.1-definition-and-properties-of-the-mvn.html#eq:mvnellipse">(7.1)</a>? If <span class="math inline">\(\boldsymbol{\Sigma}\)</span> has spectral decomposition
 <span class="math inline">\(\boldsymbol{\Sigma}= \mathbf V\boldsymbol \Lambda\mathbf V^\top\)</span>, then
 <span class="math display">\[\begin{align*}
@@ -634,7 +634,7 @@ To shift the centre of the ellipse from the origin to the point <span class="mat
 &amp;= \mathbf y^\top \boldsymbol \Lambda^{-1}\mathbf y\\
 &amp;= \frac{y_1^2}{\lambda_1}+\frac{y_2^2}{\lambda_2}
 \end{align*}\]</span>
-where <span class="math inline">\(\boldsymbol \Lambda=\operatorname{diag}(\lambda_1, \lambda_2)\)</span> is a diagonal matrix of eigenvalues, and <span class="math inline">\(\mathbf y= \mathbf V^\top (\mathbf x-\mathbf u)\)</span>. Because <span class="math inline">\(\mathbf V\)</span> is an orthogonal matrix (a rotation), we can see that this is the equation of a standard ellipse when using the eigenvectors as the coordinate system. Or in other words, it is an ellipse
+where <span class="math inline">\(\boldsymbol \Lambda=\operatorname{diag}(\lambda_1, \lambda_2)\)</span> is a diagonal matrix of eigenvalues, and <span class="math inline">\(\mathbf y= \mathbf V^\top (\mathbf x-{\boldsymbol{\mu}})\)</span>. Because <span class="math inline">\(\mathbf V\)</span> is an orthogonal matrix (a rotation), we can see that this is the equation of a standard ellipse when using the eigenvectors as the coordinate system. Or in other words, it is an ellipse
 with major axis given by the first eigenvector, and minor axis given by the second eigenvector, centered around <span class="math inline">\({\boldsymbol{\mu}}\)</span>.</p>
 <p>Analogous results for ellipsoids and quadratic forms hold in three and higher dimensions.</p>
 <p>The term <span class="math inline">\((\mathbf x-{\boldsymbol{\mu}})^\top \boldsymbol{\Sigma}^{-1} (\mathbf x-{\boldsymbol{\mu}})\)</span>
@@ -675,7 +675,7 @@ generalisations of what happens in the univariate case.</p>
 &amp;=n^{-1}\boldsymbol{\Sigma}- n^{-1}\boldsymbol{\Sigma}\\
 &amp;= {\mathbf 0}_{p,p}.
 \end{align*}\]</span>
-Thus Proposition <a href="7.1-definition-and-properties-of-the-mvn.html#prp:six4">7.2</a> gives that <span class="math inline">\(\bar{\mathbf x}\)</span> and <span class="math inline">\(\mathbf y_i\)</span> are independent, and therefore <span class="math inline">\(\bar{\mathbf x}\)</span> and
+Since <span class="math inline">\(\bar{\mathbf x}, \mathbf y_1, \ldots, \mathbf y_n\)</span> are jointly multivariate normal (they are linear functions of <span class="math inline">\(\mathbf x_1, \ldots, \mathbf x_n\)</span>) and <span class="math inline">\({\mathbb{C}\operatorname{ov}}(\bar{\mathbf x},\mathbf y_i)={\mathbf 0}_{p,p}\)</span> for all <span class="math inline">\(i\)</span>, Proposition <a href="7.1-definition-and-properties-of-the-mvn.html#prp:six4">7.2</a> gives that <span class="math inline">\(\bar{\mathbf x}\)</span> and <span class="math inline">\((\mathbf y_1^\top, \ldots, \mathbf y_n^\top)^\top\)</span> are independent, and therefore <span class="math inline">\(\bar{\mathbf x}\)</span> and
 <span class="math display">\[
 \mathbf S=\frac{1}{n}\sum_{i=1}^n \mathbf y_i \mathbf y_i^\top =n^{-1}\sum_{i=1}^n (\mathbf x_i -\bar{\mathbf x})(\mathbf x_i -\bar{\mathbf x})^\top
 \]</span>

@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>9.3 Hierarchical clustering methods | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="9.3 Hierarchical clustering methods | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -396,18 +396,18 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
             <section class="normal" id="section-">
 <div id="hierarchical-clustering-methods" class="section level2 hasAnchor" number="9.3">
 <h2><span class="header-section-number">9.3</span> Hierarchical clustering methods<a href="9.3-hierarchical-clustering-methods.html#hierarchical-clustering-methods" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p><em>Hierarchical</em> clustering methods work by creating a hierarchy of clusters, in which clusters at each level of the heirarchy are formed by merging or splitting clusters from a neighbouring level of the hierarchy. A hierarchical clustering method is usually of one of two types:</p>
+<p><em>Hierarchical</em> clustering methods work by creating a hierarchy of clusters, in which clusters at each level of the hierarchy are formed by merging or splitting clusters from a neighbouring level of the hierarchy. A hierarchical clustering method is usually of one of two types:</p>
 <ol style="list-style-type: decimal">
 <li><p><strong>agglomerative</strong> clustering methods start with the finest partition (one observation per cluster) and progressively combine clusters.</p></li>
-<li><p><strong>divisive/splitting</strong> clustering methods start with a single cluster, and then progressively splits or divides clusters.</p></li>
+<li><p><strong>divisive/splitting</strong> clustering methods start with a single cluster, and then progressively split or divide clusters.</p></li>
 </ol>
 <p>We will focus on agglomerative methods.</p>
 <div id="distance-measures" class="section level3 hasAnchor" number="9.3.1">
 <h3><span class="header-section-number">9.3.1</span> Distance measures<a href="9.3-hierarchical-clustering-methods.html#distance-measures" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Agglomerative clustering methods take the <span class="math inline">\(n \times n\)</span> matrix of inter-point distances <span class="math inline">\(\mathbf D=(d_{ij})_{i,j=1}^n\)</span> of the type we considered in Chapter <a href="6-mds.html#mds">6</a>. Sometimes we will have access to the underlying data <span class="math inline">\(\mathbf x_1, \ldots, \mathbf x_n\)</span> and in that case the distances may be computed using a distance function <span class="math inline">\(d\)</span>, i.e., <span class="math inline">\(d_{ij}=d(\mathbf x_i, \mathbf x_j)\)</span>.
-As we saw previously, we can find that different distance functions <span class="math inline">\(d\)</span>, can produce different results. For example, with continuous data the Euclidean (<span class="math inline">\(L_2\)</span>) and Manhattan distance (<span class="math inline">\(L_1\)</span>) will often produce different results, with the Euclidean distance being more sensitive to outliers than the Manhattan distance:</p>
+As we saw previously, we can find that different distance functions <span class="math inline">\(d\)</span>, can produce different results. For example, with continuous data the Euclidean (<span class="math inline">\(L_2\)</span>) and Manhattan distance (<span class="math inline">\(L_1\)</span>) will often produce different results, with the (squared) Euclidean distance being more sensitive to outliers than the Manhattan distance:</p>
 <ul>
-<li>the Euclidean distance matrix for the points <span class="math inline">\(x=0, 1,4\)</span> is
+<li>the squared Euclidean distance matrix for the points <span class="math inline">\(x=0, 1,4\)</span> is
 <span class="math display">\[\begin{pmatrix}0&amp;&amp;\\1&amp;0\\
 16&amp;9&amp;0\end{pmatrix}\]</span>
 whereas the Manhattan distance matrix is
@@ -427,10 +427,11 @@ i.e., it is number of attributes shared by A and B, divided by the number of att
 <ol style="list-style-type: decimal">
 <li><p><strong>single linkage (SL)</strong> agglomerative clustering, sometimes called <strong>nearest neighbour</strong> clustering, uses the closest (least distant) pair
 <span class="math display">\[d_{SL}(\mathcal{G}, \mathcal{H}) = \min_{\substack{i\in \mathcal{G}\\ j\in \mathcal{H}}} d_{ij}\]</span></p></li>
-<li><p><strong>complete linkage (CL)</strong> agglomerative clustering, sometimes called <strong>furthest neigbour</strong> clustering, uses
+<li><p><strong>complete linkage (CL)</strong> agglomerative clustering, sometimes called <strong>furthest neighbour</strong> clustering, uses
 <span class="math display">\[d_{CL}(\mathcal{G}, \mathcal{H}) = \max_{\substack{i\in \mathcal{G}\\ j\in \mathcal{H}}} d_{ij}\]</span></p></li>
 <li><p><strong>group average (GA)</strong> clustering uses the average distance between groups:
-<span class="math display">\[d_{GA}(\mathcal{G}, \mathcal{H}) = \frac{1}{n_\mathcal{G}n_\mathcal{H}}\sum_{i\in\mathcal{G}}\sum_{j\in\mathcal{H}} d_{ij}\]</span></p></li>
+<span class="math display">\[d_{GA}(\mathcal{G}, \mathcal{H}) = \frac{1}{n_\mathcal{G}n_\mathcal{H}}\sum_{i\in\mathcal{G}}\sum_{j\in\mathcal{H}} d_{ij}\]</span>
+where <span class="math inline">\(n_\mathcal{G}\)</span> and <span class="math inline">\(n_\mathcal{H}\)</span> are the number of observations in groups <span class="math inline">\(\mathcal{G}\)</span> and <span class="math inline">\(\mathcal{H}\)</span> respectively.</p></li>
 </ol>
 <p>and many other choices are possible (see the help page of the <code>hclust</code> command in R for some details).</p>
 <p>Agglomerative clustering methods then work as follows:</p>
@@ -482,14 +483,14 @@ we get the clusters <span class="math inline">\(\{1, 2\},\{3, 5\},\{4\}\)</span>
 </ul>
 <p>The <code>hclust</code> command does agglomerative clustering: we just have to specify the method to use.</p>
 <div class="sourceCode" id="cb297"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb297-1"><a href="9.3-hierarchical-clustering-methods.html#cb297-1" tabindex="-1"></a>D.sl <span class="ot">&lt;-</span><span class="fu">hclust</span>(D, <span class="at">method=</span><span class="st">&quot;single&quot;</span>)</span></code></pre></div>
-<p>We can use the <code>cutree</code> command to specify a given number of clusters. For example, it we want just two clusters, we can use</p>
+<p>We can use the <code>cutree</code> command to specify a given number of clusters. For example, if we want just two clusters, we can use</p>
 <div class="sourceCode" id="cb298"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb298-1"><a href="9.3-hierarchical-clustering-methods.html#cb298-1" tabindex="-1"></a><span class="fu">cutree</span>(D.sl,<span class="at">k=</span><span class="dv">2</span>)</span></code></pre></div>
 <pre><code>## [1] 1 1 1 2 1</code></pre>
 <p>This tells us that observations 1,2,3 and 5 are all in one cluster, and observation 4 in another cluster.</p>
 <p>A convenient graphical way to present the output from an agglomerative clustering method is as a <strong>dendrogram</strong>. These show the arrangement of the clusters produced at each stage. The height of each node in the plot is proportional to the value of the intergroup distance between its two daughters. The <code>plot</code> command in R automatically produces dendrograms if passed output from the <code>hclust</code>.</p>
 <div class="sourceCode" id="cb300"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb300-1"><a href="9.3-hierarchical-clustering-methods.html#cb300-1" tabindex="-1"></a><span class="fu">plot</span>(D.sl)</span></code></pre></div>
 <p><img src="10-clustering_files/figure-html/unnamed-chunk-18-1.png" width="672" /></p>
-<p>An alternatively to cutting the tree according to the number of clusters required, is to specify at which height to cut the tree. For example, if we cut the tree at height <span class="math inline">\(T=4.5\)</span> we get</p>
+<p>An alternative to cutting the tree according to the number of clusters required, is to specify at which height to cut the tree. For example, if we cut the tree at height <span class="math inline">\(T=4.5\)</span> we get</p>
 <div class="sourceCode" id="cb301"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb301-1"><a href="9.3-hierarchical-clustering-methods.html#cb301-1" tabindex="-1"></a><span class="fu">cutree</span>(D.sl, <span class="at">h=</span><span class="fl">4.5</span>) <span class="co"># note we specify h= for height</span></span></code></pre></div>
 <pre><code>## [1] 1 1 2 3 2</code></pre>
 <p>showing that we have clusters <span class="math inline">\(\{1,2\}, \{3,5\}, \{4\}\)</span>.</p>
@@ -499,7 +500,7 @@ we get the clusters <span class="math inline">\(\{1, 2\},\{3, 5\},\{4\}\)</span>
 <p>Let’s now consider using complete linkage.</p>
 <ul>
 <li><p>at stage 0 the clusters are <span class="math inline">\(\{1\}, \{2\},\{3\},\{4\},\{5\}\)</span></p></li>
-<li><p>stage 1 is the same for all methods and we joint the pair of observations that are closest, resulting in clusters <span class="math inline">\(\{1\, 2\},\{3\},\{4\},\{5\}\)</span>. The (complete linkage) distance matrix between clusters is</p></li>
+<li><p>stage 1 is the same for all methods and we join the pair of observations that are closest, resulting in clusters <span class="math inline">\(\{1\, 2\},\{3\},\{4\},\{5\}\)</span>. The (complete linkage) distance matrix between clusters is</p></li>
 </ul>
 <pre><code>##   12  3  4
 ## 3 11      
@@ -507,7 +508,7 @@ we get the clusters <span class="math inline">\(\{1, 2\},\{3, 5\},\{4\}\)</span>
 ## 5  7  4  8</code></pre>
 <p>which is different to what we found previously.</p>
 <ul>
-<li>at stage 2 we joint together <span class="math inline">\(\{3\}\)</span> and <span class="math inline">\(\{5\}\)</span> giving the clusters <span class="math inline">\(\{1, 2\},\{3, 5\},\{4\}\)</span>, with the distances between clusters given by</li>
+<li>at stage 2 we join together <span class="math inline">\(\{3\}\)</span> and <span class="math inline">\(\{5\}\)</span> giving the clusters <span class="math inline">\(\{1, 2\},\{3, 5\},\{4\}\)</span>, with the distances between clusters given by</li>
 </ul>
 <pre><code>##    12 35
 ## 35 11   
@@ -540,10 +541,10 @@ we get the clusters <span class="math inline">\(\{1, 2\},\{3, 5\},\{4\}\)</span>
 <div id="comparison-of-methods" class="section level3 hasAnchor" number="9.3.3">
 <h3><span class="header-section-number">9.3.3</span> Comparison of methods<a href="9.3-hierarchical-clustering-methods.html#comparison-of-methods" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>In the case where the distances <span class="math inline">\(\mathbf D\)</span> clearly split into distinct <em>compact</em> clusters (<em>compact</em> in the sense that all observations within a cluster are relatively close compared to observations in different clusters), all three methods will produce similar results.</p>
-<p>In cases where the clustering is less obvious, we may find differences between the methods. Single linkage will join two clusters <span class="math inline">\(\mathcal{G}\)</span> and <span class="math inline">\(\mathcal{H}\)</span> if there is a pair of observations <span class="math inline">\(i\in \mathcal{G}\)</span> and <span class="math inline">\(j \in \mathcal{H}\)</span> that is small. We therefore get a chaining effect, where observations linked by a chain of close intermediate observations get clustered together. The consequence of this is that the clusters produced can end up not being <em>compact</em>. If we look at the largest distance between members in a cluster, sometimes called the diameter,
+<p>In cases where the clustering is less obvious, we may find differences between the methods. Single linkage will join two clusters <span class="math inline">\(\mathcal{G}\)</span> and <span class="math inline">\(\mathcal{H}\)</span> if there is a pair of observations <span class="math inline">\(i\in \mathcal{G}\)</span> and <span class="math inline">\(j \in \mathcal{H}\)</span> whose distance <span class="math inline">\(d_{ij}\)</span> is small. We therefore get a chaining effect, where observations linked by a chain of close intermediate observations get clustered together. The consequence of this is that the clusters produced can end up not being <em>compact</em>. If we look at the largest distance between members in a cluster, sometimes called the diameter,
 <span class="math display">\[D_\mathcal{G}= \max_{i,j \in \mathcal{G}} d_{ij}\]</span>
 then the single linkage method can produce clusters with very large diameters.</p>
-<p>In constrast, complete linkage is the other extereme. Two clusters are only considered close if all pairs of obsevations are close. Consequently, it tends to produce clusters with small diameters. A downside is that observations assigned to a cluster can be much closer to members of other clusters than they are to some members of their own cluster.</p>
+<p>In contrast, complete linkage is the other extreme. Two clusters are only considered close if all pairs of observations are close. Consequently, it tends to produce clusters with small diameters. A downside is that observations assigned to a cluster can be much closer to members of other clusters than they are to some members of their own cluster.</p>
 <p>Group averaging is a compromise between these two extremes. It aims to find compact clusters that are relatively far apart. However, the method is not invariant to monotone transformations of the distances, unlike single and complete linkage methods.</p>
 <!-- We now explain in more detail how these methods are applied.  First, we consider single linkage.  It is assumed that the set of distances is ordered, so that
  \begin{equation}

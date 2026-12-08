@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 8 Discriminant analysis | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 8 Discriminant analysis | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -415,7 +415,7 @@ https://rstudio-pubs-static.s3.amazonaws.com/298913_9bd76dd24a9241cfa112d19a5e50
 -->
 <p>We consider the situation in which there are <span class="math inline">\(g\)</span> populations/classes <span class="math inline">\(\Pi_1, \ldots , \Pi_g\)</span>. Each subject/case belongs to precisely one population. For example</p>
 <ul>
-<li><p>for the iris data the populations are the 3 species {Setosa, Versicolor, Viriginica}. Each iris has a single species label.</p></li>
+<li><p>for the iris data the populations are the 3 species {Setosa, Versicolor, Virginica}. Each iris has a single species label.</p></li>
 <li><p>for the MNIST data, the populations are the digits 0 to 9. Each image represents a single digit.</p></li>
 </ul>
 <p>Suppose we are given measurements <span class="math inline">\(\mathbf x_i\)</span> on each subject, and population/class label <span class="math inline">\(y_i\)</span>.
@@ -484,7 +484,7 @@ END FIX FIX
 \mathcal{H}(\mathbf n, \mathbf x_0) =\{\mathbf x\in \mathbb{R}^p:\, \mathbf n^\top (\mathbf x-\mathbf x_0)  =0\}
 \]</span></p>
 <p>The orthogonal distance from the origin to the plane is
-<span class="math display">\[\frac{1}{||\mathbf n||}\mathbf x_0^\top \mathbf n.\]</span></p>
+<span class="math display">\[\frac{|\mathbf x_0^\top \mathbf n|}{||\mathbf n||}.\]</span></p>
 <!-- FIGURE?? -->
 <p>Affine discriminant functions <a href="8-lda.html#eq:ldadiscrim">(8.1)</a> divide <span class="math inline">\(\mathbb{R}^p\)</span> into regions using <span class="math inline">\((p-1)\)</span>-dimensional hyperplanes, which results in decision regions that have linear boundaries.</p>
 <p>To see this, consider the cases where there are just two populations (<span class="math inline">\(g=2\)</span>). We classify a point <span class="math inline">\(\mathbf x\)</span> as population 1 if <span class="math inline">\(\delta_1(\mathbf x) &gt; \delta_2(\mathbf x)\)</span>, and the decision boundary is at
@@ -514,14 +514,14 @@ which has orthogonal distance <span class="math inline">\(\frac{1}{\sqrt{2}}\)</
 <p>If we plot these, then you can see that this results in the decision regions shown in Figure <a href="8-lda.html#fig:ldaeg1">8.1</a>.</p>
 </div>
 <div class="figure"><span style="display:block;" id="fig:ldaeg1"></span>
-<img src="09-lda_files/figure-html/ldaeg1-1.png" alt="Discriminant regions for Example 1." width="960" />
+<img src="09-lda_files/figure-html/ldaeg1-1.png" alt="Discriminant regions for Example \@ref(exm:ldaex1)." width="960" />
 <p class="caption">
-Figure 8.1: Discriminant regions for Example 1.
+Figure 8.1: Discriminant regions for Example <a href="8-lda.html#exm:ldaex1">8.1</a>.
 </p>
 </div>
 <p>In the following sections we consider several different approaches to deciding upon a suitable choice of <span class="math inline">\(\mathbf v_j\)</span> and <span class="math inline">\(c_j\)</span> in Equation <a href="8-lda.html#eq:ldadiscrim">(8.1)</a>.</p>
 <ol style="list-style-type: decimal">
-<li><p>By assuming the populations have a multivariate normal distribution. This is the focus of section <a href="8.1-lda-ML.html#lda-ML">8.1</a>, where we assume each population is equally likely. We generalise this approach in Section <a href="8.2-lda-Bayes.html#lda-Bayes">8.2</a> to consider the situation where observations are more likely to be some from populations than from others.</p></li>
+<li><p>By assuming the populations have a multivariate normal distribution. This is the focus of section <a href="8.1-lda-ML.html#lda-ML">8.1</a>, where we assume each population is equally likely. We generalise this approach in Section <a href="8.2-lda-Bayes.html#lda-Bayes">8.2</a> to consider the situation where observations are more likely to come from some populations than from others.</p></li>
 <li><p>By looking for linear projections of the data that maximize the spread between the different populations, i.e., that are best for distinguishing between different populations. This leads to <strong>Fisher’s discriminant rule</strong> which we cover in Section <a href="8.3-FLDA.html#FLDA">8.3</a>, and it does not require us to make assumptions about the distribution of the underlying populations.</p></li>
 </ol>
 </div>

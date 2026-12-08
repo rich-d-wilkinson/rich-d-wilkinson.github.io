@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>7.3 Hotelling’s \(T^2\) distribution | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="7.3 Hotelling’s \(T^2\) distribution | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -399,21 +399,21 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>Recall that in univariate statistics, Student’s <span class="math inline">\(t\)</span>-distribution appears as the sampling distribution of <span class="math inline">\(\frac{\bar{x}-\mu}{s/\sqrt{n}}\)</span>, which is used for hypothesis tests and constructing confidence intervals.</p>
 <p>Hotelling’s <span class="math inline">\(T^2\)</span> distribution is the multivariate analogue of Student’s <span class="math inline">\(t\)</span>-distribution. It plays an important role in multivariate hypothesis testing and confidence region construction, just as the Student <span class="math inline">\(t\)</span>-distribution does in the univariate setting.</p>
 <div class="definition">
-<p><span id="def:Hotelling" class="definition"><strong>Definition 7.4  </strong></span>Suppose <span class="math inline">\(\mathbf x\sim N_p({\boldsymbol 0},\mathbf I_p)\)</span> and <span class="math inline">\(\mathbf M\sim W_p(\mathbf I_p,n)\)</span> are independent, then the quantity
+<p><span id="def:Hotelling" class="definition"><strong>Definition 7.4  </strong></span>Suppose <span class="math inline">\(\mathbf x\sim N_p({\boldsymbol 0},\mathbf I_p)\)</span> and <span class="math inline">\(\mathbf M\sim W_p(\mathbf I_p,n)\)</span> are independent, where <span class="math inline">\(n \geq p\)</span>, then the quantity
 <span class="math display">\[\tau ^2 = n \mathbf x^\top \mathbf M^{-1} \mathbf x\]</span>
 is said to have <strong>Hotelling’s <span class="math inline">\(T^2\)</span> distribution</strong> with parameters <span class="math inline">\(p\)</span> and <span class="math inline">\(n\)</span>. We write this as <span class="math display">\[\tau^2 \sim T^2(p,n).\]</span></p>
 </div>
 <p>This is reminiscent of the definition of the Student <span class="math inline">\(t\)</span>-distribution: if <span class="math inline">\(x \sim N(0,1)\)</span> and <span class="math inline">\(v\sim \chi^2_n\)</span>, then
 <span class="math display">\[T = \frac{x}{\sqrt{v/n}} \sim t_n.\]</span>
-Hotelling’s <span class="math inline">\(T^2\)</span> distribution looks similar (albeit working with the square):a MVN random variable ‘divided’ by a Wishart r.v. divided by the degrees of freedom.</p>
+Hotelling’s <span class="math inline">\(T^2\)</span> distribution looks similar (albeit working with the square): a MVN random variable ‘divided’ by a Wishart r.v. divided by the degrees of freedom.</p>
 <p>We can generalise the definition with the following result.</p>
 <div class="proposition">
 <p><span id="prp:six13" class="proposition"><strong>Proposition 7.11  </strong></span>Suppose <span class="math inline">\(\mathbf x\sim N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\)</span> and <span class="math inline">\(\mathbf M\sim W_p(\boldsymbol{\Sigma},n)\)</span> are independent and
-<span class="math inline">\(\boldsymbol{\Sigma}\)</span> has full rank <span class="math inline">\(p\)</span>. Then
+<span class="math inline">\(\boldsymbol{\Sigma}\)</span> has full rank <span class="math inline">\(p\)</span>, and <span class="math inline">\(n \geq p\)</span>. Then
 <span class="math display">\[ n (\mathbf x-{\boldsymbol{\mu}})^\top \mathbf M^{-1} (\mathbf x-{\boldsymbol{\mu}}) \sim T^2(p,n). \]</span></p>
 </div>
 <div class="proof">
-<p><span id="unlabeled-div-36" class="proof"><em>Proof</em>. </span>Define <span class="math inline">\(\mathbf y= \boldsymbol{\Sigma}^{-1/2}(\mathbf x-{\boldsymbol{\mu}})\)</span>. Then, by Corollary <a href="7.1-definition-and-properties-of-the-mvn.html#cor:csix3">7.2</a>, <span class="math inline">\(\mathbf y\sim N_p({\boldsymbol 0},\mathbf I_p)\)</span>. Further, let <span class="math inline">\(\mathbf Z= \boldsymbol{\Sigma}^{-1/2} \mathbf M\boldsymbol{\Sigma}^{-1/2}\)</span> then <span class="math inline">\(\mathbf Z\sim W_p(\mathbf I_p,n)\)</span> by applying <a href="7.2-the-wishart-distribution.html#prp:six8">7.7</a> with <span class="math inline">\(\mathbf A= \boldsymbol{\Sigma}^{-1/2}\)</span>. From the definition, <span class="math inline">\(n \mathbf y^\top \mathbf Z^{-1} \mathbf y\sim T^2(p,n)\)</span> and
+<p><span id="unlabeled-div-36" class="proof"><em>Proof</em>. </span>Define <span class="math inline">\(\mathbf y= \boldsymbol{\Sigma}^{-1/2}(\mathbf x-{\boldsymbol{\mu}})\)</span>. Then, by Corollary <a href="7.1-definition-and-properties-of-the-mvn.html#cor:csix3">7.2</a>, <span class="math inline">\(\mathbf y\sim N_p({\boldsymbol 0},\mathbf I_p)\)</span>. Further, let <span class="math inline">\(\mathbf Z= \boldsymbol{\Sigma}^{-1/2} \mathbf M\boldsymbol{\Sigma}^{-1/2}\)</span> then <span class="math inline">\(\mathbf Z\sim W_p(\mathbf I_p,n)\)</span> by applying Proposition <a href="7.2-the-wishart-distribution.html#prp:six8">7.7</a> with <span class="math inline">\(\mathbf A= \boldsymbol{\Sigma}^{-1/2}\)</span>. From the definition, <span class="math inline">\(n \mathbf y^\top \mathbf Z^{-1} \mathbf y\sim T^2(p,n)\)</span> and
 <span class="math display">\[\begin{eqnarray*}
 n \mathbf y^\top \mathbf Z^{-1} \mathbf y&amp;=&amp; n (\mathbf x-{\boldsymbol{\mu}})^\top \boldsymbol{\Sigma}^{-1/2} \boldsymbol{\Sigma}^{1/2} \mathbf M^{-1} \boldsymbol{\Sigma}^{1/2} \boldsymbol{\Sigma}^{-1/2} (\mathbf x-{\boldsymbol{\mu}}) \\
 &amp;=&amp; n(\mathbf x-{\boldsymbol{\mu}})^\top \mathbf M^{-1}(\mathbf x-{\boldsymbol{\mu}})
@@ -422,14 +422,14 @@ so the result is proved.</p>
 </div>
 <p>This result gives rise to an important corollary used in hypothesis testing when <span class="math inline">\(\boldsymbol{\Sigma}\)</span> is unknown.</p>
 <div class="corollary">
-<p><span id="cor:csix5" class="corollary"><strong>Corollary 7.3  </strong></span>If <span class="math inline">\(\bar{\mathbf x}\)</span> and <span class="math inline">\(\mathbf S\)</span> are the mean and covariance matrix based on a sample of size <span class="math inline">\(n\)</span> from <span class="math inline">\(N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\)</span> then
+<p><span id="cor:csix5" class="corollary"><strong>Corollary 7.3  </strong></span>If <span class="math inline">\(\bar{\mathbf x}\)</span> and <span class="math inline">\(\mathbf S\)</span> are the mean and covariance matrix based on a sample of size <span class="math inline">\(n &gt; p\)</span> from <span class="math inline">\(N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\)</span> then
 <span class="math display">\[ (n-1)(\bar{\mathbf x}-{\boldsymbol{\mu}})^\top \mathbf S^{-1} (\bar{\mathbf x}-{\boldsymbol{\mu}}) \sim T^2(p,n-1).\]</span></p>
 </div>
 <div class="proof">
 <p><span id="unlabeled-div-37" class="proof"><em>Proof</em>. </span>We have seen earlier that <span class="math inline">\(\bar{\mathbf x} \sim N_p({\boldsymbol{\mu}},\frac{1}{n}\boldsymbol{\Sigma})\)</span>. Let <span class="math inline">\(\mathbf x^\ast = n^{1/2} \bar{\mathbf x}\)</span> and let <span class="math inline">\({\boldsymbol{\mu}}^\ast = n^{1/2} {\boldsymbol{\mu}}\)</span>. Then <span class="math inline">\(\mathbf x^\ast=n^{1/2} \bar{\mathbf x} \sim N_p({\boldsymbol{\mu}}^\ast, \boldsymbol{\Sigma})\)</span>.</p>
-<p>From Proposition <a href="7.2-the-wishart-distribution.html#prp:six12">7.10</a> we know <span class="math inline">\(n\mathbf S\sim W_p(\boldsymbol{\Sigma},n-1)\)</span>, and from Theorem <a href="7.1-definition-and-properties-of-the-mvn.html#prp:six6">7.4</a> we know <span class="math inline">\(\bar{\mathbf x}\)</span> and <span class="math inline">\(\mathbf S\)</span> are independent. Applying Proposition <a href="7.3-hotellings-t2-distribution.html#prp:six13">7.11</a> with <span class="math inline">\(\mathbf x= \mathbf x^\ast\)</span> and <span class="math inline">\(\mathbf M= n\mathbf S\)</span> we obtain
+<p>From Proposition <a href="7.2-the-wishart-distribution.html#prp:six12">7.10</a> we know <span class="math inline">\(n\mathbf S\sim W_p(\boldsymbol{\Sigma},n-1)\)</span>, and from Proposition <a href="7.1-definition-and-properties-of-the-mvn.html#prp:six6">7.4</a> we know <span class="math inline">\(\bar{\mathbf x}\)</span> and <span class="math inline">\(\mathbf S\)</span> are independent. Applying Proposition <a href="7.3-hotellings-t2-distribution.html#prp:six13">7.11</a> with <span class="math inline">\(\mathbf x= \mathbf x^\ast\)</span> and <span class="math inline">\(\mathbf M= n\mathbf S\)</span> we obtain
 <span class="math display">\[ (n-1)(\mathbf x^\ast - {\boldsymbol{\mu}}^\ast)^\top (n\mathbf S)^{-1} (\mathbf x^\ast - {\boldsymbol{\mu}}^\ast) \sim T^2(p,n-1),\]</span>
-and given <span class="math inline">\(\mathbf x^\ast - {\boldsymbol{\mu}}^\ast = n^{1/2} (\mathbf x-{\boldsymbol{\mu}})\)</span> then
+and given <span class="math inline">\(\mathbf x^\ast - {\boldsymbol{\mu}}^\ast = n^{1/2} (\bar{\mathbf x}-{\boldsymbol{\mu}})\)</span> then
 <span class="math display">\[\begin{align*}
 &amp;(n-1)(\mathbf x^\ast - {\boldsymbol{\mu}}^\ast)^\top (n\mathbf S)^{-1} (\mathbf x^\ast - {\boldsymbol{\mu}}^\ast)\\
 &amp; \qquad \qquad = (n-1)n^{1/2}(\bar{\mathbf x}-{\boldsymbol{\mu}})^\top n^{-1} \mathbf S^{-1} n^{1/2}(\bar{\mathbf x}-{\boldsymbol{\mu}}) \\
@@ -439,7 +439,7 @@ and given <span class="math inline">\(\mathbf x^\ast - {\boldsymbol{\mu}}^\ast =
 <p><br></br></p>
 <p>Hotelling’s <span class="math inline">\(T^2\)</span> distribution is not often included in statistical tables but the next result tells us that Hotelling’s <span class="math inline">\(T^2\)</span> is a scale transformation of an <span class="math inline">\(F\)</span> distribution.</p>
 <div class="proposition">
-<p><span id="prp:six14" class="proposition"><strong>Proposition 7.12  </strong></span>If <span class="math inline">\(\tau^2 \sim T^2(p,n-1)\)</span> then
+<p><span id="prp:six14" class="proposition"><strong>Proposition 7.12  </strong></span>If <span class="math inline">\(\tau^2 \sim T^2(p,n-1)\)</span> with <span class="math inline">\(n &gt; p\)</span> then
 <span class="math display">\[\gamma^2 = \frac{n-p}{(n-1)p} \tau^2 \sim F_{p,n-p}.\]</span></p>
 </div>
 <div class="proof">

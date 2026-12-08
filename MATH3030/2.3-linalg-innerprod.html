@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>2.3 Inner product spaces | Multivariate Statistics</title>
   <meta name="description" content="The lecture notes for MATH3030/4068: Multivariate Analysis / Applied Multivariate Statistics" />
-  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="2.3 Inner product spaces | Multivariate Statistics" />
   <meta property="og:type" content="book" />
@@ -403,7 +403,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p><span id="def:innerprod" class="definition"><strong>Definition 2.7  </strong></span>A real <strong>inner product space</strong> <span class="math inline">\((V, \langle\cdot,\cdot\rangle)\)</span> is a real vector space <span class="math inline">\(V\)</span> equipped with a map
 <span class="math display">\[ \langle\cdot,\cdot\rangle : V \times V \rightarrow \mathbb{R}\]</span>
 such that</p>
-</div>
 <ol style="list-style-type: decimal">
 <li><span class="math inline">\(\langle\cdot,\cdot\rangle\)</span> is a linear map in both arguments:
 <span class="math display">\[\langle \alpha \mathbf v_1+\beta \mathbf v_2, \mathbf u\rangle = \alpha \langle \mathbf v_1, \mathbf u\rangle + \beta \langle \mathbf v_2, \mathbf u\rangle\]</span>
@@ -411,9 +410,10 @@ for all <span class="math inline">\(\mathbf v_1, \mathbf v_2, \mathbf u\in V\)</
 <li><span class="math inline">\(\langle\cdot,\cdot\rangle\)</span> is symmetric in its arguments: <span class="math inline">\(\langle \mathbf v, \mathbf u\rangle = \langle \mathbf u, \mathbf v\rangle\)</span> for all <span class="math inline">\(\mathbf u,\mathbf v\in V\)</span></li>
 <li><span class="math inline">\(\langle\cdot,\cdot\rangle\)</span> is positive definite: <span class="math inline">\(\langle \mathbf v, \mathbf v\rangle \geq 0\)</span> for all <span class="math inline">\(\mathbf v\in V\)</span> with equality if and only if <span class="math inline">\(\mathbf v={\mathbf 0}\)</span>.</li>
 </ol>
+</div>
 <p>An inner product provides a vector space with the concepts of</p>
 <ul>
-<li><p><strong>distance</strong>: for all <span class="math inline">\(v\in V\)</span> define the <strong>norm</strong> of <span class="math inline">\(v\)</span> to be <span class="math display">\[||\mathbf v|| = \langle \mathbf v, \mathbf v\rangle ^{\frac{1}{2}}\]</span>
+<li><p><strong>distance</strong>: for all <span class="math inline">\(\mathbf v\in V\)</span> define the <strong>norm</strong> of <span class="math inline">\(\mathbf v\)</span> to be <span class="math display">\[||\mathbf v|| = \langle \mathbf v, \mathbf v\rangle ^{\frac{1}{2}}\]</span>
 Thus any inner-product space <span class="math inline">\((V, \langle\cdot,\cdot\rangle)\)</span> is also a normed space <span class="math inline">\((V, ||\cdot||)\)</span>, and a metric space <span class="math inline">\((V, d(\mathbf x,\mathbf y)=||\mathbf x-\mathbf y||)\)</span>.</p></li>
 <li><p><strong>angle</strong>: for <span class="math inline">\(\mathbf u, \mathbf v\in V\)</span> we define the angle between <span class="math inline">\(\mathbf u\)</span> and <span class="math inline">\(\mathbf v\)</span> to be <span class="math inline">\(\theta\)</span> where
 <span class="math display">\[\begin{align*}
@@ -428,9 +428,9 @@ i.e., the <em>angle</em> between them is <span class="math inline">\(\frac{\pi}{
 <div class="example">
 <p><span id="exm:Rp3" class="example"><strong>Example 2.11  </strong></span>We will mostly be working with the Euclidean vector spaces <span class="math inline">\(V=\mathbb{R}^n\)</span>, in which we use the <em>Euclidean</em> inner product
 <span class="math display">\[\langle \mathbf u, \mathbf v\rangle = \mathbf u^\top \mathbf v\]</span>
-sometimes called the <strong>scalar</strong> or <strong>dot product</strong> of <span class="math inline">\(\mathbf u\)</span> and <span class="math inline">\(\mathbf v\)</span>. Sometimes this gets weighted by a matrix so that
+sometimes called the <strong>scalar</strong> or <strong>dot product</strong> of <span class="math inline">\(\mathbf u\)</span> and <span class="math inline">\(\mathbf v\)</span>. Sometimes this gets weighted by a symmetric positive-definite matrix <span class="math inline">\(\mathbf Q\)</span> so that
 <span class="math display">\[\langle \mathbf u, \mathbf v\rangle_Q = \mathbf u^\top \mathbf Q\mathbf v.\]</span></p>
-<p>The norm associated with the dot product is the square root of the sum of squared errors, denoted by <span class="math inline">\(|| \cdot ||_2\)</span>.
+<p>The norm associated with the dot product is the square root of the sum of squared elements, denoted by <span class="math inline">\(|| \cdot ||_2\)</span>.
 The <strong>length</strong> of <span class="math inline">\(\mathbf u\)</span> is then
 <span class="math display">\[||\mathbf u||_2=\sqrt{\mathbf u^\top \mathbf u} =\left( \sum_{i=1}^n u_i^2\right)^\frac{1}{2}\geq 0.\]</span>
 Note that <span class="math inline">\(||\mathbf u||_2=0\)</span> if and only if <span class="math inline">\(\mathbf u={\mathbf 0}_n\)</span> where <span class="math inline">\(\stackrel{n\times 1}{\mathbf 0}_n=(0,0,\dots ,0)^\top\)</span>.</p>
@@ -442,7 +442,7 @@ then
 We will write <span class="math inline">\(\mathbf u\perp \mathbf v\)</span> if <span class="math inline">\(\mathbf u\)</span> is orthogonal to <span class="math inline">\(\mathbf v\)</span>.</p>
 </div>
 <div class="definition">
-<p><span id="def:pnorms" class="definition"><strong>Definition 2.8  </strong></span><strong>p-norm:</strong> The subscript <span class="math inline">\(2\)</span> hints at a wider family of norms. We define the <span class="math inline">\(L_p\)</span> norm to be
+<p><span id="def:pnorms" class="definition"><strong>Definition 2.8  </strong></span><strong>p-norm:</strong> The subscript <span class="math inline">\(2\)</span> hints at a wider family of norms. We define the <span class="math inline">\(L_p\)</span> norm (for <span class="math inline">\(p\geq 1\)</span>) to be
 <span class="math display">\[|| \mathbf v||_p = \left(\sum_{i=1}^n |v_i|^p\right)^\frac{1}{p}.\]</span></p>
 </div>
 <!-- OKAY TO HERE-->
@@ -463,7 +463,7 @@ We will write <span class="math inline">\(\mathbf u\perp \mathbf v\)</span> if <
 </div>
 <p><br></p>
 <div class="lemma">
-<p><span id="lem:lemorthog" class="lemma"><strong>Lemma 2.2  </strong></span>Let <span class="math inline">\(\mathbf Q\)</span> be a <span class="math inline">\(n\times p\)</span> matrix and suppose <span class="math inline">\(\mathbf Q^\top \mathbf Q=\mathbf I_p\)</span>, where <span class="math inline">\(\mathbf I_p\)</span> is the <span class="math inline">\(p \times p\)</span> identity matrix. If <span class="math inline">\(\mathbf Q\)</span> is a square matrix (<span class="math inline">\(n=p\)</span>), then <span class="math inline">\(\mathbf Q\mathbf Q^\top = \mathbf I_p\)</span>. If <span class="math inline">\(\mathbf Q\)</span> is not square (<span class="math inline">\(n\not =p\)</span>), then <span class="math inline">\(\mathbf Q\mathbf Q^\top \not = I_n\)</span>.</p>
+<p><span id="lem:lemorthog" class="lemma"><strong>Lemma 2.2  </strong></span>Let <span class="math inline">\(\mathbf Q\)</span> be an <span class="math inline">\(n\times p\)</span> matrix and suppose <span class="math inline">\(\mathbf Q^\top \mathbf Q=\mathbf I_p\)</span>, where <span class="math inline">\(\mathbf I_p\)</span> is the <span class="math inline">\(p \times p\)</span> identity matrix. If <span class="math inline">\(\mathbf Q\)</span> is a square matrix (<span class="math inline">\(n=p\)</span>), then <span class="math inline">\(\mathbf Q\mathbf Q^\top = \mathbf I_p\)</span>. If <span class="math inline">\(\mathbf Q\)</span> is not square (<span class="math inline">\(n\not =p\)</span>), then <span class="math inline">\(\mathbf Q\mathbf Q^\top \not = \mathbf I_n\)</span>.</p>
 </div>
 <div class="proof">
 <p><span id="unlabeled-div-2" class="proof"><em>Proof</em>. </span>Suppose <span class="math inline">\(n=p\)</span>, and think of <span class="math inline">\(\mathbf Q\)</span> as a linear map
@@ -553,12 +553,12 @@ a projection matrix.</p>
 <span class="math display">\[||\mathbf w-\mathbf u||.\]</span></p>
 </div>
 <p>In other words, the orthogonal projection of <span class="math inline">\(\mathbf w\)</span> onto <span class="math inline">\(U\)</span> is the <em>best possible approximation</em> of <span class="math inline">\(\mathbf w\)</span> in <span class="math inline">\(U\)</span>.</p>
-<p>As above, we can split <span class="math inline">\(W\)</span> into <span class="math inline">\(U\)</span> and its orthogonal compliment
-<span class="math display">\[U^\perp = \{\mathbf x\in W: \langle \mathbf x,\mathbf u\rangle = 0\}\]</span>
+<p>As above, we can split <span class="math inline">\(W\)</span> into <span class="math inline">\(U\)</span> and its orthogonal complement
+<span class="math display">\[U^\perp = \{\mathbf x\in W: \langle \mathbf x,\mathbf u\rangle = 0 \mbox{ for all } \mathbf u\in U\}\]</span>
 i.e., <span class="math inline">\(W=U \oplus U^\perp\)</span> so that any <span class="math inline">\(\mathbf w\in W\)</span> can be uniquely written as
-<span class="math inline">\(\mathbf w=\mathbf u+\mathbf v\)</span> with <span class="math inline">\(\mathbf u\in U\)</span> and <span class="math inline">\(\mathbf v\in U^\perp\)</span>. This makes clear why we call <span class="math inline">\(\mathbf u= \arg \min_{\mathbf u\in \mathbf U} ||\mathbf w-\mathbf u||\)</span> the <em>orthogonal</em> projection of <span class="math inline">\(\mathbf w\)</span>, it is because it splits <span class="math inline">\(\mathbf w\)</span> into two orthogonal components: <span class="math inline">\(\mathbf w= \mathbf u+\mathbf v\)</span> with <span class="math inline">\(\langle \mathbf u, \mathbf v\rangle=0\)</span>.</p>
+<span class="math inline">\(\mathbf w=\mathbf u+\mathbf v\)</span> with <span class="math inline">\(\mathbf u\in U\)</span> and <span class="math inline">\(\mathbf v\in U^\perp\)</span>. This makes clear why we call <span class="math inline">\(\mathbf u= \arg \min_{\mathbf u\in U} ||\mathbf w-\mathbf u||\)</span> the <em>orthogonal</em> projection of <span class="math inline">\(\mathbf w\)</span>, it is because it splits <span class="math inline">\(\mathbf w\)</span> into two orthogonal components: <span class="math inline">\(\mathbf w= \mathbf u+\mathbf v\)</span> with <span class="math inline">\(\langle \mathbf u, \mathbf v\rangle=0\)</span>.</p>
 <div class="proposition">
-<p><span id="prp:orthogprojection" class="proposition"><strong>Proposition 2.5  </strong></span>If <span class="math inline">\(\{\mathbf u_1, \ldots, \mathbf u_k\}\)</span> is a basis for <span class="math inline">\(U\)</span>, then the orthogonal projection matrix (i.e., the matrix that projects <span class="math inline">\(\mathbf w\in W\)</span> onto <span class="math inline">\(U\)</span>) is
+<p><span id="prp:orthogprojection" class="proposition"><strong>Proposition 2.5  </strong></span>If <span class="math inline">\(W=\mathbb{R}^n\)</span> with the Euclidean inner product, and <span class="math inline">\(\{\mathbf u_1, \ldots, \mathbf u_k\}\)</span> is a basis for <span class="math inline">\(U\)</span>, then the orthogonal projection matrix (i.e., the matrix that projects <span class="math inline">\(\mathbf w\in W\)</span> onto <span class="math inline">\(U\)</span>) is
 <span class="math display">\[\mathbf P_U = \mathbf A(\mathbf A^\top \mathbf A)^{-1}\mathbf A^\top\]</span> where
 <span class="math inline">\(\mathbf A=[\mathbf u_1\; \ldots\; \mathbf u_k]\)</span> is the matrix with columns given by the basis vectors.</p>
 </div>
@@ -585,30 +585,30 @@ and the projection matrix is
 <span class="math display">\[\mathbf P_U\mathbf w= \sum_i (\mathbf u_i^\top \mathbf w) \mathbf u_i\]</span>
 and
 <span class="math display">\[\mathbf P_U = \sum_{i=1}^k \mathbf u_i\mathbf u_i^\top.\]</span>
-Note that if <span class="math inline">\(U=W\)</span> (so that <span class="math inline">\(\mathbf P_U\)</span> is a projection from <span class="math inline">\(W\)</span> onto <span class="math inline">\(W\)</span>, i.e., the identity), then <span class="math inline">\(\mathbf A\)</span> is a square matrix (<span class="math inline">\(n\times n\)</span>) and thus <span class="math inline">\(\mathbf A^\top\mathbf A=\mathbf I_n \implies \mathbf A\mathbf A^\top\)</span> and thus <span class="math inline">\(\mathbf P_U=\mathbf I_n\)</span> as required. The coordinates (with respect to the orthonormal basis <span class="math inline">\(\{\mathbf u_1, \ldots, \mathbf u_k\}\)</span>) of a point <span class="math inline">\(\mathbf w\)</span> projected onto <span class="math inline">\(U\)</span> are <span class="math inline">\(\mathbf A^\top \mathbf w\)</span>.</p></li>
+Note that if <span class="math inline">\(U=W\)</span> (so that <span class="math inline">\(\mathbf P_U\)</span> is a projection from <span class="math inline">\(W\)</span> onto <span class="math inline">\(W\)</span>, i.e., the identity), then <span class="math inline">\(\mathbf A\)</span> is a square matrix (<span class="math inline">\(n\times n\)</span>) and thus <span class="math inline">\(\mathbf A^\top\mathbf A=\mathbf I_n \implies \mathbf A\mathbf A^\top=\mathbf I_n\)</span> (by Lemma <a href="2.3-linalg-innerprod.html#lem:lemorthog">2.2</a>) and thus <span class="math inline">\(\mathbf P_U=\mathbf I_n\)</span> as required. The coordinates (with respect to the orthonormal basis <span class="math inline">\(\{\mathbf u_1, \ldots, \mathbf u_k\}\)</span>) of a point <span class="math inline">\(\mathbf w\)</span> projected onto <span class="math inline">\(U\)</span> are <span class="math inline">\(\mathbf A^\top \mathbf w\)</span>.</p></li>
 <li><p><span class="math inline">\(\mathbf P_U^2=\mathbf P_U\)</span>, so <span class="math inline">\(\mathbf P_U\)</span> is a projection matrix in the sense of definition <a href="2.3-linalg-innerprod.html#def:projection">2.10</a>.</p></li>
 <li><p><span class="math inline">\(\mathbf P_U\)</span> is symmetric (<span class="math inline">\(\mathbf P_U^\top=\mathbf P_U\)</span>). This is true for orthogonal projection matrices, but not in general for projection matrices.</p></li>
 </ol>
 <div class="example">
 <p><span id="exm:proj2" class="example"><strong>Example 2.12  </strong></span>Consider the vector space <span class="math inline">\(\mathbb{R}^2\)</span> and let <span class="math inline">\(\mathbf u=\frac{1}{\sqrt{2}}\left(\begin{array}{c}1\\1\end{array}\right)\)</span>. The projection of <span class="math inline">\(\mathbf v\in \mathbb{R}^2\)</span> onto <span class="math inline">\(\mathbf u\)</span> is given by <span class="math inline">\((\mathbf v^\top \mathbf u) \mathbf u\)</span>. So for example, if <span class="math inline">\(\mathbf v= (2, \; 1)^\top\)</span>, then its projection onto <span class="math inline">\(\mathbf u\)</span> is
-<span class="math display">\[\mathbf P_U \mathbf v= \frac{3}{\sqrt{2}}\left(\begin{array}{c}1\\1\end{array}\right).\]</span>
-Alternatively, if we treat <span class="math inline">\(\mathbf u\)</span> as a basis for <span class="math inline">\(U\)</span>, then the coordinate of <span class="math inline">\(\mathbf P_U \mathbf v\)</span> with respect to the basis is <span class="math inline">\(3\)</span>.
+<span class="math display">\[\mathbf P_U \mathbf v= \frac{3}{2}\left(\begin{array}{c}1\\1\end{array}\right).\]</span>
+Alternatively, if we treat <span class="math inline">\(\mathbf u\)</span> as a basis for <span class="math inline">\(U\)</span>, then the coordinate of <span class="math inline">\(\mathbf P_U \mathbf v\)</span> with respect to the basis is <span class="math inline">\(3/\sqrt{2}\)</span>.
 To check this, draw a picture!</p>
 </div>
 <!-- OKAY TO HERE -->
 </div>
 <div id="ch2linreg" class="section level4 hasAnchor" number="2.3.3.2">
-<h4><span class="header-section-number">2.3.3.2</span> Geometric interpretation of linear regresssion<a href="2.3-linalg-innerprod.html#ch2linreg" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<h4><span class="header-section-number">2.3.3.2</span> Geometric interpretation of linear regression<a href="2.3-linalg-innerprod.html#ch2linreg" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>Consider the linear regression model
 <span class="math display">\[\mathbf y= \mathbf X\boldsymbol \beta+\mathbf e\]</span>
-where <span class="math inline">\(\mathbf y\in\mathbb{R}^n\)</span> is the vector of observations, <span class="math inline">\(\mathbf X\)</span> is the <span class="math inline">\(n\times p\)</span> design matrix, <span class="math inline">\(\boldsymbol \beta\)</span> is the <span class="math inline">\(p\times 1\)</span> vector of parameters that we wish to estimate, and <span class="math inline">\(\mathbf e\)</span> is a <span class="math inline">\(n\times 1\)</span> vector of zero-mean errors.</p>
+where <span class="math inline">\(\mathbf y\in\mathbb{R}^n\)</span> is the vector of observations, <span class="math inline">\(\mathbf X\)</span> is the <span class="math inline">\(n\times p\)</span> design matrix, <span class="math inline">\(\boldsymbol \beta\)</span> is the <span class="math inline">\(p\times 1\)</span> vector of parameters that we wish to estimate, and <span class="math inline">\(\mathbf e\)</span> is an <span class="math inline">\(n\times 1\)</span> vector of zero-mean errors.</p>
 <p>Least-squares regression tries to find the value of <span class="math inline">\(\boldsymbol \beta\in \mathbb{R}^p\)</span> that minimizes the sum of squared errors, i.e., we try to find <span class="math inline">\(\boldsymbol \beta\)</span> to minimize
 <span class="math display">\[||\mathbf y- \mathbf X\boldsymbol \beta||_2^2\]</span></p>
-<p>We know that <span class="math inline">\(\mathbf X\boldsymbol \beta\)</span> is in the column space of <span class="math inline">\(\mathbf X\)</span>, and so we can see that linear regression aims to find the <em>orthogonal projection</em> onto <span class="math inline">\(\mathcal{C}(X)\)</span>.
-<span class="math display">\[\mathbf P_U\mathbf y=\arg \min_{\mathbf y&#39;: \mathbf y&#39; \in \mathcal{C}(X)} ||\mathbf y-\mathbf y&#39;||_2.\]</span></p>
-<p>By Proposition <a href="2.3-linalg-innerprod.html#prp:orthogprojection">2.5</a> this is
+<p>We know that <span class="math inline">\(\mathbf X\boldsymbol \beta\)</span> is in the column space of <span class="math inline">\(\mathbf X\)</span>, and so we can see that linear regression aims to find the <em>orthogonal projection</em> onto <span class="math inline">\(\mathcal{C}(\mathbf X)\)</span>.
+<span class="math display">\[\mathbf P_U\mathbf y=\arg \min_{\mathbf y&#39;: \mathbf y&#39; \in \mathcal{C}(\mathbf X)} ||\mathbf y-\mathbf y&#39;||_2.\]</span></p>
+<p>Assuming <span class="math inline">\(\mathbf X\)</span> has full column rank <span class="math inline">\(p\)</span> (so that its columns form a basis for <span class="math inline">\(\mathcal{C}(\mathbf X)\)</span>), by Proposition <a href="2.3-linalg-innerprod.html#prp:orthogprojection">2.5</a> this is
 <span class="math display">\[\mathbf P_U\mathbf y= \mathbf X(\mathbf X^\top \mathbf X)^{-1}\mathbf X^\top \mathbf y=\hat{\mathbf y}\]</span>
-which equals the usual prediction obtained in linear regression (<span class="math inline">\(\hat{\mathbf y}\)</span> are often called the fitted values). We can also see that the choice of <span class="math inline">\(\boldsymbol \beta\)</span> that specifies this point in <span class="math inline">\(\mathcal{C}(X)\)</span> is
+which equals the usual prediction obtained in linear regression (<span class="math inline">\(\hat{\mathbf y}\)</span> are often called the fitted values). We can also see that the choice of <span class="math inline">\(\boldsymbol \beta\)</span> that specifies this point in <span class="math inline">\(\mathcal{C}(\mathbf X)\)</span> is
 <span class="math display">\[\hat{\boldsymbol \beta}=(\mathbf X^\top \mathbf X)^{-1}\mathbf X^\top \mathbf y\]</span>
 which is the usual least-squares estimator.</p>
 </div>
