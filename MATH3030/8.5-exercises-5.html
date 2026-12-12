@@ -650,6 +650,106 @@ img[src*="nfographic"] { cursor: zoom-in; }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
 })();
 </script>
+<!-- Collapsible proofs: each proof is folded behind a "Proof" toggle. A button at the
+     first proof on each page opens or closes all of them. Printing shows every proof. -->
+<script>
+(function () {
+  function wrap() {
+    var proofs = document.querySelectorAll('section.normal div.proof:not([data-wrapped])');
+    proofs.forEach(function (p, k) {
+      p.setAttribute('data-wrapped', '1');
+      var label = p.querySelector('span.proof');
+      if (label) label.style.display = 'none';
+      var d = document.createElement('details');
+      d.className = 'proof-toggle';
+      var s = document.createElement('summary');
+      s.innerHTML = 'Proof <span class="proof-hint">(click to show)</span>';
+      var body = document.createElement('div');
+      while (p.firstChild) body.appendChild(p.firstChild);
+      d.appendChild(s); d.appendChild(body); p.appendChild(d);
+      d.addEventListener('toggle', function () {
+        s.querySelector('.proof-hint').textContent = d.open ? '(click to hide)' : '(click to show)';
+      });
+    });
+    var all = document.querySelectorAll('section.normal details.proof-toggle');
+    if (all.length > 1 && !document.querySelector('.proof-all')) {
+      var b = document.createElement('button');
+      b.className = 'proof-all'; b.type = 'button'; b.textContent = 'Show all proofs';
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        var open = b.textContent.indexOf('Show') === 0;
+        document.querySelectorAll('section.normal details.proof-toggle').forEach(function (d) { d.open = open; });
+        b.textContent = open ? 'Hide all proofs' : 'Show all proofs';
+      });
+      var first = all[0]; first.parentNode.insertBefore(b, first);
+    }
+  }
+  // let MathJax typeset while the proofs are still visible, then fold them
+  function run() {
+    if (window.MathJax && MathJax.Hub && MathJax.Hub.Queue) MathJax.Hub.Queue(wrap); else wrap();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', run);
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('details.proof-toggle').forEach(function (d) { d.open = true; });
+  });
+})();
+</script>
+<!-- Turns each list of Mediaspace lecture-video links (and the sentence introducing it)
+     into a compact, collapsible "Lecture videos" panel. -->
+<script>
+(function () {
+  function isVideoList(ul) {
+    var a = ul.querySelectorAll('a');
+    if (!a.length) return false;
+    for (var i = 0; i < a.length; i++) if (!/mediaspace\.nottingham\.ac\.uk/.test(a[i].href)) return false;
+    return true;
+  }
+  function tidy() {
+    document.querySelectorAll('section.normal ul').forEach(function (ul) {
+      if (ul.dataset.videos || !isVideoList(ul)) return;
+      ul.dataset.videos = '1';
+      var p = ul.previousElementSibling, note = '';
+      if (p && p.tagName === 'P' && /video/i.test(p.textContent)) {
+        if (/recommend/i.test(p.textContent)) note = 'Listed in the order I recommend you watch them.';
+        else if (/not all/i.test(p.textContent)) note = 'These cover some, but not all, of the topics in this chapter.';
+      } else p = null;
+      var items = ul.querySelectorAll('li');
+      var d = document.createElement('details');
+      d.className = 'video-panel'; d.open = true;
+      var s = document.createElement('summary');
+      s.innerHTML = '<span class="vp-icon">&#9654;</span> Lecture videos <span class="vp-count">' + items.length + '</span>';
+      d.appendChild(s);
+      if (note) { var n = document.createElement('p'); n.className = 'vp-note'; n.textContent = note; d.appendChild(n); }
+      var list = document.createElement('ol');
+      items.forEach(function (li) {
+        var a = li.querySelector('a'); if (!a) return;
+        var item = document.createElement('li');
+        var link = document.createElement('a');
+        link.href = a.href; link.target = '_blank'; link.rel = 'noopener';
+        var play = document.createElement('span'); play.className = 'vp-play'; play.innerHTML = '&#9654;';
+        link.appendChild(play);
+        var first = a.firstChild;
+        if (first && first.nodeType === 3) {
+          var m = first.nodeValue.match(/^\s*([0-9]+(?:\.[0-9]+)*):?\s*/);
+          if (m) {
+            var num = document.createElement('span'); num.className = 'vp-num'; num.textContent = m[1];
+            link.appendChild(num); first.nodeValue = first.nodeValue.slice(m[0].length);
+          }
+        }
+        var title = document.createElement('span'); title.className = 'vp-title';
+        while (a.firstChild) title.appendChild(a.firstChild);   // keeps any maths in the title
+        link.appendChild(title); item.appendChild(link); list.appendChild(item);
+      });
+      d.appendChild(list);
+      ul.parentNode.insertBefore(d, ul);
+      ul.remove(); if (p) p.remove();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy); else tidy();
+  if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', tidy);
+})();
+</script>
             </section>
 
           </div>

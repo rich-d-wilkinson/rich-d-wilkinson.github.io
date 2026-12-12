@@ -12,3 +12,147 @@ pre {
 pre code {
   white-space: inherit;
 }
+
+/* ======================================================================
+   House style (Dec 2026): colours and fonts to match the chapter
+   infographics, and boxed theorem-type environments.
+   ====================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fira+Mono&display=swap');
+
+:root {
+  --navy: #10263B;  --blue: #2a6fdb;  --green: #0f8a6c;  --orange: #e07a1f;
+  --ink: #1d2733;   --muted: #5b6673; --line: #d9dee5;
+  --def-bg: #f0f5ff; --thm-bg: #f2f5f9; --ex-bg: #eef8f4;
+}
+
+/* ---- fonts and headings ---- */
+.book .book-body .page-wrapper .page-inner section.normal,
+.book .book-summary {
+  font-family: "Fira Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.book .book-body .page-wrapper .page-inner section.normal { color: var(--ink); line-height: 1.6; }
+.book .book-body .page-wrapper .page-inner section.normal h1,
+.book .book-body .page-wrapper .page-inner section.normal h2,
+.book .book-body .page-wrapper .page-inner section.normal h3,
+.book .book-body .page-wrapper .page-inner section.normal h4 { color: var(--navy); font-weight: 600; }
+.book .book-body .page-wrapper .page-inner section.normal h1 { border-bottom: 3px solid var(--navy); padding-bottom: .25em; }
+.book .book-body .page-wrapper .page-inner section.normal a { color: var(--blue); }
+.book .book-summary ul.summary li a,
+.book .book-summary ul.summary li span { color: var(--ink); }
+.book .book-summary ul.summary li.active > a { color: var(--blue); font-weight: 600; }
+
+/* ---- theorem-type environments ---- */
+div.definition, div.proposition, div.theorem, div.lemma, div.corollary, div.example, div.exercise {
+  border-left: 4px solid var(--navy);
+  background: var(--thm-bg);
+  border-radius: 0 8px 8px 0;
+  padding: .7em 1.1em;
+  margin: 1.3em 0;
+  overflow-x: auto;              /* wide display maths scrolls inside the box */
+}
+div.definition { border-left-color: var(--blue);  background: var(--def-bg); }
+div.example, div.exercise { border-left-color: var(--green); background: var(--ex-bg); }
+div.definition > p:last-child, div.proposition > p:last-child, div.theorem > p:last-child,
+div.lemma > p:last-child, div.corollary > p:last-child, div.example > p:last-child { margin-bottom: 0; }
+span.definition strong { color: var(--blue); }
+span.proposition strong, span.theorem strong, span.lemma strong, span.corollary strong { color: var(--navy); }
+span.example strong, span.exercise strong { color: var(--green); }
+div.theorem { border-left-width: 6px; }
+
+/* ---- proofs: plain, indented, with an end-of-proof mark ---- */
+div.proof { margin: .4em 0 1.4em; padding: .1em 0 .1em 1.1em; border-left: 2px solid var(--line); }
+/* bookdown already adds an end-of-proof box; hide it while the proof is folded */
+details.proof-toggle:not([open])::after { content: none !important; }
+span.proof em { color: var(--muted); font-style: italic; }
+
+/* collapsible proofs (added by proofs.html) */
+details.proof-toggle > summary {
+  cursor: pointer; color: var(--muted); font-style: italic; list-style: none;
+  display: inline-flex; align-items: center; gap: .4em; user-select: none;
+}
+details.proof-toggle > summary::-webkit-details-marker { display: none; }
+details.proof-toggle > summary::before {
+  content: "\25B8"; font-style: normal; color: var(--blue); transition: transform .15s;
+}
+details.proof-toggle[open] > summary::before { transform: rotate(90deg); }
+details.proof-toggle > summary:hover { color: var(--blue); }
+details.proof-toggle > summary .proof-hint { font-style: normal; font-size: .85em; }
+details.proof-toggle > div { margin-top: .4em; }
+.proof-all { float: right; font-size: .85em; color: var(--blue); cursor: pointer; background: none;
+  border: 1px solid var(--line); border-radius: 14px; padding: .15em .8em; margin-left: .6em; }
+.proof-all:hover { background: var(--def-bg); }
+
+/* ---- night (color-theme-2) and sepia (color-theme-1) themes ---- */
+.book.color-theme-2 {
+  --ink: #d6dde6; --navy: #cfe0ff; --muted: #9aa7b6; --line: #3a4656;
+  --def-bg: #1d2a3d; --thm-bg: #222b36; --ex-bg: #1b2f2a; --blue: #7fb0ff; --green: #5fd0a8;
+}
+.book.color-theme-1 { --def-bg: #efe6d2; --thm-bg: #f1e9d8; --ex-bg: #e9ecd6; }
+
+/* ---- printing: always show proofs ---- */
+@media print {
+  details.proof-toggle > summary { display: none; }
+  div.definition, div.proposition, div.theorem, div.lemma, div.corollary, div.example { break-inside: avoid; }
+}
+
+/* ---- lecture video panel (built by videos.html) ---- */
+details.video-panel { border: 1px solid var(--line); border-radius: 10px; margin: 1.2em 0 1.6em; background: #fff; }
+details.video-panel > summary { cursor: pointer; list-style: none; padding: .6em 1em; font-weight: 600; color: var(--navy);
+  display: flex; align-items: center; gap: .55em; }
+details.video-panel > summary::-webkit-details-marker { display: none; }
+details.video-panel > summary::after { content: "\25BE"; margin-left: auto; color: var(--muted); transition: transform .15s; }
+details.video-panel:not([open]) > summary::after { transform: rotate(-90deg); }
+.vp-icon { display: inline-flex; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--navy); color: #fff;
+  font-size: .75em; align-items: center; justify-content: center; padding-left: .12em; }
+.vp-count { background: var(--def-bg); color: var(--blue); font-size: .8em; border-radius: 10px; padding: 0 .55em; }
+details.video-panel ol { list-style: none; margin: 0 !important; padding: .2em .6em .7em !important;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .35em .8em; }
+details.video-panel li { margin: 0 !important; }
+details.video-panel li a { display: flex; align-items: baseline; gap: .5em; padding: .35em .5em; border-radius: 6px;
+  text-decoration: none !important; color: var(--ink) !important; }
+details.video-panel li a:hover { background: var(--def-bg); }
+.vp-play { color: var(--blue); font-size: .75em; }
+.vp-num { color: var(--blue); font-weight: 600; font-variant-numeric: tabular-nums; }
+.book.color-theme-2 details.video-panel { background: transparent; }
+
+/* ---- R code and output ---- */
+.book .book-body .page-wrapper .page-inner section.normal div.sourceCode pre,
+.book .book-body .page-wrapper .page-inner section.normal pre.sourceCode {
+  background: #f4f6fa; border: 1px solid #e3e7ec; border-left: 3px solid var(--blue); border-radius: 8px;
+}
+.book .book-body .page-wrapper .page-inner section.normal pre:not(.sourceCode) {
+  background: #fff; border: 1px dashed #cfd6df; border-radius: 8px;     /* printed R output */
+}
+.book .book-body .page-wrapper .page-inner section.normal pre:not(.sourceCode) code { color: #3d4753; }
+.book .book-body .page-wrapper .page-inner section.normal code {
+  font-family: "Fira Mono", "SFMono-Regular", Menlo, Consolas, monospace; font-size: .88em;
+}
+.book .book-body .page-wrapper .page-inner section.normal pre,
+.book .book-body .page-wrapper .page-inner section.normal pre code { line-height: 1.45 !important;
+}
+code span.fu { color: #1f5fc4; }               /* functions */
+code span.st { color: #0f7a5f; }               /* strings */
+code span.co { color: #7a8594; font-style: italic; }  /* comments */
+code span.ot, code span.op { color: #b5600f; } /* operators, assignment */
+code span.dv, code span.fl, code span.cn { color: #7a3fc0; } /* numbers and constants */
+code span.at { color: #10263B; }               /* argument names */
+.book.color-theme-2 .book-body .page-wrapper .page-inner section.normal div.sourceCode pre,
+.book.color-theme-2 .book-body .page-wrapper .page-inner section.normal pre:not(.sourceCode) { background: #1c232d; border-color: #3a4656; }
+.book.color-theme-2 code span.fu { color: #7fb0ff; } .book.color-theme-2 code span.st { color: #5fd0a8; }
+.book.color-theme-2 code span.ot, .book.color-theme-2 code span.op { color: #f0a060; }
+.book.color-theme-2 code span.dv, .book.color-theme-2 code span.fl, .book.color-theme-2 code span.cn { color: #c9a2ff; }
+.book.color-theme-2 code span.at { color: #d6dde6; }
+
+/* ---- tables (kable and markdown) ---- */
+.book .book-body .page-wrapper .page-inner section.normal table {
+  border-collapse: collapse; font-size: .92em; font-variant-numeric: tabular-nums;
+  border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy);
+}
+.book .book-body .page-wrapper .page-inner section.normal table th {
+  background: transparent; color: var(--navy); font-weight: 600; border: 0; border-bottom: 1px solid var(--navy); padding: 6px 12px;
+}
+.book .book-body .page-wrapper .page-inner section.normal table td { border: 0; padding: 5px 12px; }
+.book .book-body .page-wrapper .page-inner section.normal table tr { background: transparent; border: 0; }
+.book .book-body .page-wrapper .page-inner section.normal table tbody tr:nth-child(2n) { background: #f4f6fa; }
+.book.color-theme-2 .book-body .page-wrapper .page-inner section.normal table tbody tr:nth-child(2n) { background: #222b36; }
+.vp-note { margin: -.2em 1em .3em !important; font-size: .88em; color: var(--muted); }
