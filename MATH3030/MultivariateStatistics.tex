@@ -868,15 +868,6 @@ Work with the \texttt{mtcars2} dataframe when you use \texttt{ggplot2}.
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{library}\NormalTok{(mvtnorm)}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-## Warning: package 'mvtnorm' was built under R version 4.5.2
-\end{verbatim}
-
-\begin{Shaded}
-\begin{Highlighting}[]
 \NormalTok{mu }\OtherTok{=} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{0}\NormalTok{)}
 \NormalTok{Sigma}\OtherTok{=}\FunctionTok{matrix}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{,}\DecValTok{1}\NormalTok{,}\DecValTok{1}\NormalTok{,}\DecValTok{2}\NormalTok{), }\AttributeTok{nr=}\DecValTok{2}\NormalTok{)}
 \NormalTok{X }\OtherTok{\textless{}{-}} \FunctionTok{rmvnorm}\NormalTok{(}\AttributeTok{n=}\DecValTok{100}\NormalTok{, }\AttributeTok{mean=}\NormalTok{mu, }\AttributeTok{sigma=}\NormalTok{Sigma)}
@@ -1006,20 +997,15 @@ I've created a function to help you plot these images.
   \[\boldsymbol{\Sigma}= {\mathbb{E}}[(\mathbf x- {\boldsymbol{\mu}}) (\mathbf x- {\boldsymbol{\mu}})^\top ] = {\mathbb{E}}[ \mathbf x\mathbf x^\top ] - {\boldsymbol{\mu}}{\boldsymbol{\mu}}^\top.\]
 \item
   Let \(\mathbf x_1, \ldots, \mathbf x_n\) be a \(p\)-dimensional sample with mean \(\bar{\mathbf x}\) and sample covariance matrix \(\mathbf S\). Consider the transformation \(\mathbf y_i = \mathbf A\mathbf x_i + \mathbf c\) where \(\mathbf A\) is a fixed \(q \times p\) matrix and \(\mathbf c\) is a fixed \(q\)-dimensional vector. Let \(\mathbf T\) be the sample covariance matrix of \(\mathbf y_1, \ldots, \mathbf y_n\). Show
-\end{enumerate}
 
-\begin{itemize}
-\item
-  \(\bar{\mathbf y} = \mathbf A\bar{\mathbf x} + \mathbf c\),
-\item
-  \(\mathbf T= \mathbf A\mathbf S\mathbf A^\top\).
-\item
-  Assuming now that \(\mathbf x\) is a random vector with \({\mathbb{E}}(\mathbf x)={\boldsymbol{\mu}}\), \({\mathbb{V}\operatorname{ar}}(\mathbf x)=\boldsymbol{\Sigma}\), \(\mathbf y=\mathbf A\mathbf x+\mathbf c\) with \(\mathbf A\) and \(\mathbf c\) as before. Let \({\mathbb{E}}(\mathbf y)={\pmb \phi}\) and \({\mathbb{V}\operatorname{ar}}(\mathbf y)={\pmb \Omega}\) denote the population mean and variance of \(\mathbf y\). What are the analogous population level versions of the sample-based results above (i.e.~express \({\pmb \phi}\) and \({\pmb \Omega}\) in terms of \({\boldsymbol{\mu}}\), \(\boldsymbol{\Sigma}\), \(\mathbf A\) and \(\mathbf c\))?
-\end{itemize}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{2}
+  \begin{itemize}
+  \item
+    \(\bar{\mathbf y} = \mathbf A\bar{\mathbf x} + \mathbf c\),
+  \item
+    \(\mathbf T= \mathbf A\mathbf S\mathbf A^\top\).
+  \item
+    Assuming now that \(\mathbf x\) is a random vector with \({\mathbb{E}}(\mathbf x)={\boldsymbol{\mu}}\), \({\mathbb{V}\operatorname{ar}}(\mathbf x)=\boldsymbol{\Sigma}\), \(\mathbf y=\mathbf A\mathbf x+\mathbf c\) with \(\mathbf A\) and \(\mathbf c\) as before. Let \({\mathbb{E}}(\mathbf y)={\pmb \phi}\) and \({\mathbb{V}\operatorname{ar}}(\mathbf y)={\pmb \Omega}\) denote the population mean and variance of \(\mathbf y\). What are the analogous population level versions of the sample-based results above (i.e.~express \({\pmb \phi}\) and \({\pmb \Omega}\) in terms of \({\boldsymbol{\mu}}\), \(\boldsymbol{\Sigma}\), \(\mathbf A\) and \(\mathbf c\))?
+  \end{itemize}
 \item
   A sample of size \(n=144\) produced the following summary statistics
   \[ \sum_{i=1}^n \mathbf x_i = \begin{pmatrix} 392.2 \\ 1530.8 \end{pmatrix} \qquad \sum_{i=1}^n \mathbf x_i \mathbf x_i^\top = \begin{pmatrix} 1101.88 & 4305.17 \\ 4305.17 & 17120.88 \end{pmatrix}.\]
@@ -4533,23 +4519,6 @@ data on 27 different decathletes' performances during two different competitions
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{library}\NormalTok{(}\StringTok{"factoextra"}\NormalTok{)}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-## Loading required package: ggplot2
-\end{verbatim}
-
-\begin{verbatim}
-## Warning: package 'ggplot2' was built under R version 4.5.2
-\end{verbatim}
-
-\begin{verbatim}
-## Welcome! Want to learn more? See two factoextra-related books at https://goo.gl/ve3WBa
-\end{verbatim}
-
-\begin{Shaded}
-\begin{Highlighting}[]
 \FunctionTok{data}\NormalTok{(decathlon2)}
 \NormalTok{X }\OtherTok{\textless{}{-}}\NormalTok{ decathlon2}\SpecialCharTok{|\textgreater{}}\NormalTok{ dplyr}\SpecialCharTok{::}\FunctionTok{filter}\NormalTok{(Competition}\SpecialCharTok{==}\StringTok{\textquotesingle{}OlympicG\textquotesingle{}}\NormalTok{) }\SpecialCharTok{|\textgreater{}}\NormalTok{ dplyr}\SpecialCharTok{::}\FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{Rank, }\SpecialCharTok{{-}}\NormalTok{Points,}\SpecialCharTok{{-}}\NormalTok{Competition)}
 \end{Highlighting}
@@ -4564,40 +4533,32 @@ Plot the first two scores for the different athlete performances, labelling each
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
-\tightlist
 \item
   Consider the following data in \(\mathbb{R}^2\)
-\end{enumerate}
 
-\[\mathbf x_1 =\begin{pmatrix}1\\-1\end{pmatrix},\; \mathbf x_2 =\begin{pmatrix}-1\\1\end{pmatrix},
-\;\mathbf x_3 =\begin{pmatrix}2\\2\end{pmatrix}\]
+  \[\mathbf x_1 =\begin{pmatrix}1\\-1\end{pmatrix},\; \mathbf x_2 =\begin{pmatrix}-1\\1\end{pmatrix},
+   \;\mathbf x_3 =\begin{pmatrix}2\\2\end{pmatrix}\]
 
-\begin{itemize}
-\item
-  What is the orthogonal projection of these points onto \[\mathbf u_1 = \begin{pmatrix}1\\0\end{pmatrix}\] and onto \[\mathbf u_2 =\frac{1}{\sqrt{5}}\begin{pmatrix}1\\2\end{pmatrix}?\]
-\item
-  Compute the sample variance matrix of the data points, and compute its spectral decomposition.
-\item
-  Which unit vector \(\mathbf u\) would maximize the variance of these projections?
-\item
-  What vector \(\mathbf u\) would minimize
-  \[\sum_{i=1}^3 ||\mathbf x_i -\mathbf u\mathbf u^\top \mathbf x_i||^2_2?\]
-  This is the sum of squared errors from a rank 1 approximation to the data.
-\item
-  Plot the data points and convince yourself that your answers make intuitive sense.
-\end{itemize}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{1}
-\tightlist
+  \begin{itemize}
+  \item
+    What is the orthogonal projection of these points onto \[\mathbf u_1 = \begin{pmatrix}1\\0\end{pmatrix}\] and onto \[\mathbf u_2 =\frac{1}{\sqrt{5}}\begin{pmatrix}1\\2\end{pmatrix}?\]
+  \item
+    Compute the sample variance matrix of the data points, and compute its spectral decomposition.
+  \item
+    Which unit vector \(\mathbf u\) would maximize the variance of these projections?
+  \item
+    What vector \(\mathbf u\) would minimize
+    \[\sum_{i=1}^3 ||\mathbf x_i -\mathbf u\mathbf u^\top \mathbf x_i||^2_2?\]
+    This is the sum of squared errors from a rank 1 approximation to the data.
+  \item
+    Plot the data points and convince yourself that your answers make intuitive sense.
+  \end{itemize}
 \item
   Consider a population covariance matrix \(\boldsymbol{\Sigma}\) of the form
   \[\boldsymbol{\Sigma}=\gamma \mathbf I_p + \mathbf a\mathbf a^\top\]
   where \(\gamma>0\) is a scalar, \(\mathbf I_p\) is the \(p \times p\) identity matrix and \(\mathbf a\) is a vector of dimension \(p\).
 
   \begin{itemize}
-  \tightlist
   \item
     Show that \(\mathbf a\) is an eigenvector of \(\boldsymbol{\Sigma}\).
   \item
@@ -4606,37 +4567,32 @@ Plot the first two scores for the different athlete performances, labelling each
     Obtain all the eigenvalues of \(\boldsymbol{\Sigma}\).
   \item
     Determine expressions for the proportion of variability `explained' by:
-  \end{itemize}
 
-  \begin{enumerate}
-  \def\labelenumii{\roman{enumii}.}
-  \tightlist
-  \item
-    the largest (population) principal component of \(\boldsymbol{\Sigma}\);
-  \item
-    the \(r\) largest (population) principal components of \(\boldsymbol{\Sigma}\), where \(1 < r \leq p\).
-  \end{enumerate}
+    \begin{enumerate}
+    \def\labelenumii{\roman{enumii}.}
+    \tightlist
+    \item
+      the largest (population) principal component of \(\boldsymbol{\Sigma}\);
+    \item
+      the \(r\) largest (population) principal components of \(\boldsymbol{\Sigma}\), where \(1 < r \leq p\).
+    \end{enumerate}
+  \end{itemize}
 \item
   A covariance matrix has the following eigenvalues:
-\end{enumerate}
 
 \begin{verbatim}
 ##  [1] 4.22 2.38 1.88 1.11 0.91 0.82 0.58 0.44 0.35 0.19 0.05 0.04 0.04
 \end{verbatim}
 
-\begin{itemize}
-\tightlist
-\item
-  Sketch a scree plot.
-\item
-  Determine the minimum number of principal components needed to explain 90\% of the total variation.
-\item
-  Determine the number of principal components whose eigenvalues are above average.
-\end{itemize}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{3}
+  \begin{itemize}
+  \tightlist
+  \item
+    Sketch a scree plot.
+  \item
+    Determine the minimum number of principal components needed to explain 90\% of the total variation.
+  \item
+    Determine the number of principal components whose eigenvalues are above average.
+  \end{itemize}
 \item
   Measurements are taken on \(p=3\) variables \(x_1\), \(x_2\) and \(x_3\), with sample correlation matrix
   \[
@@ -5074,15 +5030,6 @@ A scatter plot of the two canonical correlation variables shows the strong corre
 \begin{Highlighting}[]
 \NormalTok{cca.out }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{Team=}\NormalTok{table}\SpecialCharTok{$}\NormalTok{Team, }\AttributeTok{eta=}\NormalTok{eta, }\AttributeTok{psi=}\NormalTok{psi)}
 \FunctionTok{library}\NormalTok{(ggplot2)}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-## Warning: package 'ggplot2' was built under R version 4.5.2
-\end{verbatim}
-
-\begin{Shaded}
-\begin{Highlighting}[]
 \FunctionTok{ggplot}\NormalTok{(cca.out, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{ eta, }\AttributeTok{y=}\NormalTok{ psi, }\AttributeTok{label=}\NormalTok{Team))}\SpecialCharTok{+}   \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+}
 \FunctionTok{geom\_text}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{label=}\NormalTok{Team),}\AttributeTok{hjust=}\DecValTok{0}\NormalTok{, }\AttributeTok{vjust=}\DecValTok{0}\NormalTok{, }\AttributeTok{size=}\DecValTok{4}\NormalTok{)}
 \end{Highlighting}
@@ -10570,8 +10517,8 @@ To choose the number of components to retain, we can use cross-validation. This 
 ## VALIDATION: RMSEP
 ## Cross-validated using 10 random segments.
 ##        (Intercept)  1 comps  2 comps  3 comps
-## CV          0.8308   0.5428   0.3903   0.3163
-## adjCV       0.8308   0.5425   0.3899   0.3160
+## CV          0.8308   0.5421   0.3900   0.3204
+## adjCV       0.8308   0.5418   0.3896   0.3199
 ## 
 ## TRAINING: % variance explained
 ##               1 comps  2 comps  3 comps
@@ -10694,7 +10641,7 @@ The value of lambda that minimizes the prediction error can be found by
 \end{Shaded}
 
 \begin{verbatim}
-## [1] 0.001584893
+## [1] 0.001
 \end{verbatim}
 
 and the largest value of lambda that gives a prediction error within one standard error of the minimum can be found using:

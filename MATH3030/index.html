@@ -689,6 +689,94 @@ img[src*="nfographic"] { cursor: zoom-in; }
   if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', tidy);
 })();
 </script>
+<!-- ==================================================================================
+     LINKS TO THE SOLUTIONS ON MOODLE
+     Put the Moodle link for each chapter's exercise solutions and computer-task solutions
+     below (copy the link of the Moodle file resource). Leave a link as "" until it exists:
+     the button then says the solutions will be posted later. Set "Restrict access" dates
+     on the Moodle resources so students can only open them once you release them.
+     Chapter numbers are as they appear in the notes (8 = discriminant analysis,
+     9 = clustering, 10 = linear models).
+     ================================================================================== -->
+<script>
+window.SOLUTION_LINKS = {
+  1:  { exercises: "", tasks: "" },
+  2:  { exercises: "", tasks: "" },
+  3:  { exercises: "", tasks: "" },
+  4:  { exercises: "", tasks: "" },
+  5:  { exercises: "", tasks: "" },
+  6:  { exercises: "", tasks: "" },
+  7:  { exercises: "", tasks: "" },
+  8:  { exercises: "", tasks: "" },
+  9:  { exercises: "", tasks: "" },
+  10: { exercises: "", tasks: "" }
+};
+</script>
+<!-- Styles the "Exercises" and "Computer tasks" sections: each numbered question becomes a
+     card with a number badge, bulleted sub-questions become numbered parts (i), (ii), ...,
+     and the empty <br> spacer paragraphs are removed. -->
+<script>
+(function () {
+  function style() {
+    document.querySelectorAll('section.normal .section.level2, section.normal div.section').forEach(function (sec) {
+      if (sec.dataset.ex) return;
+      var h = sec.querySelector(':scope > h2, :scope > h1');
+      if (!h) return;
+      var t = h.textContent.replace(/^[\s0-9.]+/, '').trim().toLowerCase();
+      var type = /^exercises?$/.test(t) ? 'ex-exercises' : /^computer tasks?$/.test(t) ? 'ex-tasks' : null;
+      if (!type) return;
+      sec.dataset.ex = '1';
+      sec.classList.add('ex-section', type);
+      if (type === 'ex-exercises') gather(sec);
+      addSolutionButton(sec, h, type);
+      sec.querySelectorAll(':scope > ol').forEach(function (ol) {
+        var n = ol.hasAttribute('start') ? parseInt(ol.getAttribute('start'), 10) : 1;
+        Array.prototype.forEach.call(ol.children, function (li) { if (li.tagName === 'LI') li.dataset.n = n++; });
+      });
+      sec.querySelectorAll('p').forEach(function (p) {       // drop <br></br> spacers
+        if (!p.textContent.trim() && p.querySelector('br') && !p.querySelector('img, span, a')) p.remove();
+      });
+    });
+  }
+  // Anything between question n and question n+1 that is not indented in the source (text,
+  // code, figures, sub-part lists i., ii.) ends up outside the list; move it back into question n
+  // so it sits inside that question's card. Bullet lists moved this way stay as plain bullets.
+  function isQuestionList(el) {
+    if (el.tagName !== 'OL') return false;
+    var t = (el.getAttribute('type') || '') + ' ' + (el.getAttribute('style') || '');
+    return !/(^|\s)(i|I|a|A)(\s|$)|roman|alpha/.test(t);
+  }
+  function gather(sec) {
+    var last = null, kids = Array.prototype.slice.call(sec.children);
+    kids.forEach(function (el) {
+      if (/^H[1-6]$/.test(el.tagName)) { last = null; return; }
+      if (isQuestionList(el)) { last = el.lastElementChild; return; }
+      if (!last) return;
+      if (el.tagName === 'UL') el.classList.add('plain-list');
+      last.appendChild(el);
+    });
+  }
+  function addSolutionButton(sec, h, type) {
+    var ch = (h.textContent.match(/^\s*(\d+)/) || [])[1];
+    var links = (window.SOLUTION_LINKS || {})[ch] || {};
+    var url = type === 'ex-tasks' ? links.tasks : links.exercises;
+    var what = type === 'ex-tasks' ? 'computer task solutions' : 'exercise solutions';
+    var box = document.createElement('div');
+    box.className = 'sol-link';
+    if (url) {
+      box.innerHTML = '<a class="sol-btn" target="_blank" rel="noopener"></a>' +
+        '<span class="sol-note">Opens on Moodle; available once we have covered this topic.</span>';
+      var a = box.querySelector('a'); a.href = url; a.textContent = 'Chapter ' + ch + ' ' + what;
+    } else {
+      box.innerHTML = '<span class="sol-btn sol-off">Chapter ' + ch + ' ' + what + '</span>' +
+        '<span class="sol-note">Will be posted on Moodle after we cover this topic.</span>';
+    }
+    h.parentNode.insertBefore(box, h.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', style); else style();
+  if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', style);
+})();
+</script>
             </section>
 
           </div>

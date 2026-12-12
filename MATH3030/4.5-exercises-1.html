@@ -397,8 +397,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="exercises-1" class="section level2 hasAnchor" number="4.5">
 <h2><span class="header-section-number">4.5</span> Exercises<a href="4.5-exercises-1.html#exercises-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <ol style="list-style-type: decimal">
-<li>Consider the following data in <span class="math inline">\(\mathbb{R}^2\)</span></li>
-</ol>
+<li><p>Consider the following data in <span class="math inline">\(\mathbb{R}^2\)</span></p>
 <p><span class="math display">\[\mathbf x_1 =\begin{pmatrix}1\\-1\end{pmatrix},\; \mathbf x_2 =\begin{pmatrix}-1\\1\end{pmatrix},
 \;\mathbf x_3 =\begin{pmatrix}2\\2\end{pmatrix}\]</span></p>
 <ul>
@@ -409,30 +408,27 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span class="math display">\[\sum_{i=1}^3 ||\mathbf x_i -\mathbf u\mathbf u^\top \mathbf x_i||^2_2?\]</span>
 This is the sum of squared errors from a rank 1 approximation to the data.</p></li>
 <li><p>Plot the data points and convince yourself that your answers make intuitive sense.</p></li>
-</ul>
-<ol start="2" style="list-style-type: decimal">
-<li>Consider a population covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span> of the form
+</ul></li>
+<li><p>Consider a population covariance matrix <span class="math inline">\(\boldsymbol{\Sigma}\)</span> of the form
 <span class="math display">\[\boldsymbol{\Sigma}=\gamma \mathbf I_p + \mathbf a\mathbf a^\top\]</span>
-where <span class="math inline">\(\gamma&gt;0\)</span> is a scalar, <span class="math inline">\(\mathbf I_p\)</span> is the <span class="math inline">\(p \times p\)</span> identity matrix and <span class="math inline">\(\mathbf a\)</span> is a vector of dimension <span class="math inline">\(p\)</span>.
+where <span class="math inline">\(\gamma&gt;0\)</span> is a scalar, <span class="math inline">\(\mathbf I_p\)</span> is the <span class="math inline">\(p \times p\)</span> identity matrix and <span class="math inline">\(\mathbf a\)</span> is a vector of dimension <span class="math inline">\(p\)</span>.</p>
 <ul>
-<li>Show that <span class="math inline">\(\mathbf a\)</span> is an eigenvector of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>.</li>
-<li>Show that if <span class="math inline">\(\mathbf b\)</span> is any vector such that <span class="math inline">\(\mathbf a^\top \mathbf b=0\)</span>, then <span class="math inline">\(\mathbf b\)</span> is also an eigenvector of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. What is the eigenvalue corresponding to <span class="math inline">\(\mathbf b\)</span>?</li>
-<li>Obtain all the eigenvalues of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>.</li>
-<li>Determine expressions for the proportion of variability ‘explained’ by:</li>
-</ul>
+<li><p>Show that <span class="math inline">\(\mathbf a\)</span> is an eigenvector of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>.</p></li>
+<li><p>Show that if <span class="math inline">\(\mathbf b\)</span> is any vector such that <span class="math inline">\(\mathbf a^\top \mathbf b=0\)</span>, then <span class="math inline">\(\mathbf b\)</span> is also an eigenvector of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>. What is the eigenvalue corresponding to <span class="math inline">\(\mathbf b\)</span>?</p></li>
+<li><p>Obtain all the eigenvalues of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>.</p></li>
+<li><p>Determine expressions for the proportion of variability ‘explained’ by:</p>
 <ol style="list-style-type: lower-roman">
 <li>the largest (population) principal component of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>;</li>
 <li>the <span class="math inline">\(r\)</span> largest (population) principal components of <span class="math inline">\(\boldsymbol{\Sigma}\)</span>, where <span class="math inline">\(1 &lt; r \leq p\)</span>.</li>
 </ol></li>
-<li>A covariance matrix has the following eigenvalues:</li>
-</ol>
+</ul></li>
+<li><p>A covariance matrix has the following eigenvalues:</p>
 <pre><code>##  [1] 4.22 2.38 1.88 1.11 0.91 0.82 0.58 0.44 0.35 0.19 0.05 0.04 0.04</code></pre>
 <ul>
 <li>Sketch a scree plot.</li>
 <li>Determine the minimum number of principal components needed to explain 90% of the total variation.</li>
 <li>Determine the number of principal components whose eigenvalues are above average.</li>
-</ul>
-<ol start="4" style="list-style-type: decimal">
+</ul></li>
 <li><p>Measurements are taken on <span class="math inline">\(p=3\)</span> variables <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span> and <span class="math inline">\(x_3\)</span>, with sample correlation matrix
 <span class="math display">\[
 \mathbf R= \begin{pmatrix} 1 &amp; 0.5792 &amp; 0.2414 \\ 0.5792 &amp; 1 &amp; 0.5816 \\ 0.2414 &amp; 0.5816 &amp; 1 \end{pmatrix}.
@@ -723,6 +719,94 @@ img[src*="nfographic"] { cursor: zoom-in; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy); else tidy();
   if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', tidy);
+})();
+</script>
+<!-- ==================================================================================
+     LINKS TO THE SOLUTIONS ON MOODLE
+     Put the Moodle link for each chapter's exercise solutions and computer-task solutions
+     below (copy the link of the Moodle file resource). Leave a link as "" until it exists:
+     the button then says the solutions will be posted later. Set "Restrict access" dates
+     on the Moodle resources so students can only open them once you release them.
+     Chapter numbers are as they appear in the notes (8 = discriminant analysis,
+     9 = clustering, 10 = linear models).
+     ================================================================================== -->
+<script>
+window.SOLUTION_LINKS = {
+  1:  { exercises: "", tasks: "" },
+  2:  { exercises: "", tasks: "" },
+  3:  { exercises: "", tasks: "" },
+  4:  { exercises: "", tasks: "" },
+  5:  { exercises: "", tasks: "" },
+  6:  { exercises: "", tasks: "" },
+  7:  { exercises: "", tasks: "" },
+  8:  { exercises: "", tasks: "" },
+  9:  { exercises: "", tasks: "" },
+  10: { exercises: "", tasks: "" }
+};
+</script>
+<!-- Styles the "Exercises" and "Computer tasks" sections: each numbered question becomes a
+     card with a number badge, bulleted sub-questions become numbered parts (i), (ii), ...,
+     and the empty <br> spacer paragraphs are removed. -->
+<script>
+(function () {
+  function style() {
+    document.querySelectorAll('section.normal .section.level2, section.normal div.section').forEach(function (sec) {
+      if (sec.dataset.ex) return;
+      var h = sec.querySelector(':scope > h2, :scope > h1');
+      if (!h) return;
+      var t = h.textContent.replace(/^[\s0-9.]+/, '').trim().toLowerCase();
+      var type = /^exercises?$/.test(t) ? 'ex-exercises' : /^computer tasks?$/.test(t) ? 'ex-tasks' : null;
+      if (!type) return;
+      sec.dataset.ex = '1';
+      sec.classList.add('ex-section', type);
+      if (type === 'ex-exercises') gather(sec);
+      addSolutionButton(sec, h, type);
+      sec.querySelectorAll(':scope > ol').forEach(function (ol) {
+        var n = ol.hasAttribute('start') ? parseInt(ol.getAttribute('start'), 10) : 1;
+        Array.prototype.forEach.call(ol.children, function (li) { if (li.tagName === 'LI') li.dataset.n = n++; });
+      });
+      sec.querySelectorAll('p').forEach(function (p) {       // drop <br></br> spacers
+        if (!p.textContent.trim() && p.querySelector('br') && !p.querySelector('img, span, a')) p.remove();
+      });
+    });
+  }
+  // Anything between question n and question n+1 that is not indented in the source (text,
+  // code, figures, sub-part lists i., ii.) ends up outside the list; move it back into question n
+  // so it sits inside that question's card. Bullet lists moved this way stay as plain bullets.
+  function isQuestionList(el) {
+    if (el.tagName !== 'OL') return false;
+    var t = (el.getAttribute('type') || '') + ' ' + (el.getAttribute('style') || '');
+    return !/(^|\s)(i|I|a|A)(\s|$)|roman|alpha/.test(t);
+  }
+  function gather(sec) {
+    var last = null, kids = Array.prototype.slice.call(sec.children);
+    kids.forEach(function (el) {
+      if (/^H[1-6]$/.test(el.tagName)) { last = null; return; }
+      if (isQuestionList(el)) { last = el.lastElementChild; return; }
+      if (!last) return;
+      if (el.tagName === 'UL') el.classList.add('plain-list');
+      last.appendChild(el);
+    });
+  }
+  function addSolutionButton(sec, h, type) {
+    var ch = (h.textContent.match(/^\s*(\d+)/) || [])[1];
+    var links = (window.SOLUTION_LINKS || {})[ch] || {};
+    var url = type === 'ex-tasks' ? links.tasks : links.exercises;
+    var what = type === 'ex-tasks' ? 'computer task solutions' : 'exercise solutions';
+    var box = document.createElement('div');
+    box.className = 'sol-link';
+    if (url) {
+      box.innerHTML = '<a class="sol-btn" target="_blank" rel="noopener"></a>' +
+        '<span class="sol-note">Opens on Moodle; available once we have covered this topic.</span>';
+      var a = box.querySelector('a'); a.href = url; a.textContent = 'Chapter ' + ch + ' ' + what;
+    } else {
+      box.innerHTML = '<span class="sol-btn sol-off">Chapter ' + ch + ' ' + what + '</span>' +
+        '<span class="sol-note">Will be posted on Moodle after we cover this topic.</span>';
+    }
+    h.parentNode.insertBefore(box, h.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', style); else style();
+  if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', style);
 })();
 </script>
             </section>

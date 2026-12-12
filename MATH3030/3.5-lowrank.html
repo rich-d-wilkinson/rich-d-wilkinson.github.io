@@ -484,37 +484,37 @@ as required</p>
 <div id="example-image-compression" class="section level3 hasAnchor" number="3.5.3">
 <h3><span class="header-section-number">3.5.3</span> Example: image compression<a href="3.5-lowrank.html#example-image-compression" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>As an example, lets consider the image of some peppers from the <a href="http://sipi.usc.edu/database/">USC-SIPI image database</a>.</p>
-<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="3.5-lowrank.html#cb54-1" tabindex="-1"></a><span class="fu">library</span>(tiff)</span>
-<span id="cb54-2"><a href="3.5-lowrank.html#cb54-2" tabindex="-1"></a><span class="fu">library</span>(rasterImage)</span>
-<span id="cb54-3"><a href="3.5-lowrank.html#cb54-3" tabindex="-1"></a>peppers<span class="ot">&lt;-</span><span class="fu">readTIFF</span>(<span class="st">&quot;figs/Peppers.tiff&quot;</span>)</span>
-<span id="cb54-4"><a href="3.5-lowrank.html#cb54-4" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">as.raster</span>(peppers))</span></code></pre></div>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="3.5-lowrank.html#cb52-1" tabindex="-1"></a><span class="fu">library</span>(tiff)</span>
+<span id="cb52-2"><a href="3.5-lowrank.html#cb52-2" tabindex="-1"></a><span class="fu">library</span>(rasterImage)</span>
+<span id="cb52-3"><a href="3.5-lowrank.html#cb52-3" tabindex="-1"></a>peppers<span class="ot">&lt;-</span><span class="fu">readTIFF</span>(<span class="st">&quot;figs/Peppers.tiff&quot;</span>)</span>
+<span id="cb52-4"><a href="3.5-lowrank.html#cb52-4" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">as.raster</span>(peppers))</span></code></pre></div>
 <p><img src="03-matrix-decompositions_files/figure-html/unnamed-chunk-4-1.png" width="100%" /></p>
 <p>This is a <span class="math inline">\(512 \times 512\)</span> colour image, meaning that there are three matrices <span class="math inline">\(\mathbf R, \mathbf G,\mathbf B\)</span> (of dimension <span class="math inline">\(512\times 512\)</span>) giving the intensity of red, green, and blue for each pixel.
 Naively storing these matrices requires <span class="math inline">\(3\times 512^2\)</span> numbers, i.e., about 6.3Mb (at 8 bytes per number).</p>
 <p>We can compute the SVD of the three colour intensity matrices, and the view the image that results from using reduced rank versions <span class="math inline">\(\mathbf B_k, \mathbf G_k, \mathbf R_k\)</span> instead (as in Equation <a href="3.5-lowrank.html#eq:svdreduced">(3.3)</a>). The image below is formed using <span class="math inline">\(k=5, 30, 100\)</span>, and <span class="math inline">\(300\)</span> basis vectors.</p>
-<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="3.5-lowrank.html#cb55-1" tabindex="-1"></a>svd_image <span class="ot">&lt;-</span> <span class="cf">function</span>(im,k){</span>
-<span id="cb55-2"><a href="3.5-lowrank.html#cb55-2" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">svd</span>(im)</span>
-<span id="cb55-3"><a href="3.5-lowrank.html#cb55-3" tabindex="-1"></a>  Sigma_k <span class="ot">&lt;-</span> <span class="fu">diag</span>(s<span class="sc">$</span>d[<span class="dv">1</span><span class="sc">:</span>k], <span class="at">nrow =</span> k)</span>
-<span id="cb55-4"><a href="3.5-lowrank.html#cb55-4" tabindex="-1"></a>  U_k <span class="ot">&lt;-</span> s<span class="sc">$</span>u[,<span class="dv">1</span><span class="sc">:</span>k, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
-<span id="cb55-5"><a href="3.5-lowrank.html#cb55-5" tabindex="-1"></a>  V_k <span class="ot">&lt;-</span> s<span class="sc">$</span>v[,<span class="dv">1</span><span class="sc">:</span>k, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
-<span id="cb55-6"><a href="3.5-lowrank.html#cb55-6" tabindex="-1"></a>  im_k <span class="ot">&lt;-</span> U_k <span class="sc">%*%</span> Sigma_k <span class="sc">%*%</span> <span class="fu">t</span>(V_k)</span>
-<span id="cb55-7"><a href="3.5-lowrank.html#cb55-7" tabindex="-1"></a>   <span class="do">## the reduced rank SVD produces some intensities &lt;0 and &gt;1. </span></span>
-<span id="cb55-8"><a href="3.5-lowrank.html#cb55-8" tabindex="-1"></a>  <span class="co"># Let&#39;s truncate these</span></span>
-<span id="cb55-9"><a href="3.5-lowrank.html#cb55-9" tabindex="-1"></a>  im_k[im_k<span class="sc">&gt;</span><span class="dv">1</span>]<span class="ot">=</span><span class="dv">1</span></span>
-<span id="cb55-10"><a href="3.5-lowrank.html#cb55-10" tabindex="-1"></a>  im_k[im_k<span class="sc">&lt;</span><span class="dv">0</span>]<span class="ot">=</span><span class="dv">0</span></span>
-<span id="cb55-11"><a href="3.5-lowrank.html#cb55-11" tabindex="-1"></a>  <span class="fu">return</span>(im_k)</span>
-<span id="cb55-12"><a href="3.5-lowrank.html#cb55-12" tabindex="-1"></a>}</span>
-<span id="cb55-13"><a href="3.5-lowrank.html#cb55-13" tabindex="-1"></a></span>
-<span id="cb55-14"><a href="3.5-lowrank.html#cb55-14" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>), <span class="at">mar=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>))</span>
-<span id="cb55-15"><a href="3.5-lowrank.html#cb55-15" tabindex="-1"></a></span>
-<span id="cb55-16"><a href="3.5-lowrank.html#cb55-16" tabindex="-1"></a>pepprssvd<span class="ot">&lt;-</span> peppers</span>
-<span id="cb55-17"><a href="3.5-lowrank.html#cb55-17" tabindex="-1"></a><span class="cf">for</span>(k <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">30</span>,<span class="dv">100</span>,<span class="dv">300</span>)){</span>
-<span id="cb55-18"><a href="3.5-lowrank.html#cb55-18" tabindex="-1"></a>  svds<span class="ot">&lt;-</span><span class="fu">list</span>()</span>
-<span id="cb55-19"><a href="3.5-lowrank.html#cb55-19" tabindex="-1"></a>  <span class="cf">for</span>(ii <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) {</span>
-<span id="cb55-20"><a href="3.5-lowrank.html#cb55-20" tabindex="-1"></a>    pepprssvd[,,ii]<span class="ot">&lt;-</span><span class="fu">svd_image</span>(peppers[,,ii],k)</span>
-<span id="cb55-21"><a href="3.5-lowrank.html#cb55-21" tabindex="-1"></a>  }</span>
-<span id="cb55-22"><a href="3.5-lowrank.html#cb55-22" tabindex="-1"></a>  <span class="fu">plot</span>(<span class="fu">as.raster</span>(pepprssvd))</span>
-<span id="cb55-23"><a href="3.5-lowrank.html#cb55-23" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="3.5-lowrank.html#cb53-1" tabindex="-1"></a>svd_image <span class="ot">&lt;-</span> <span class="cf">function</span>(im,k){</span>
+<span id="cb53-2"><a href="3.5-lowrank.html#cb53-2" tabindex="-1"></a>  s <span class="ot">&lt;-</span> <span class="fu">svd</span>(im)</span>
+<span id="cb53-3"><a href="3.5-lowrank.html#cb53-3" tabindex="-1"></a>  Sigma_k <span class="ot">&lt;-</span> <span class="fu">diag</span>(s<span class="sc">$</span>d[<span class="dv">1</span><span class="sc">:</span>k], <span class="at">nrow =</span> k)</span>
+<span id="cb53-4"><a href="3.5-lowrank.html#cb53-4" tabindex="-1"></a>  U_k <span class="ot">&lt;-</span> s<span class="sc">$</span>u[,<span class="dv">1</span><span class="sc">:</span>k, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb53-5"><a href="3.5-lowrank.html#cb53-5" tabindex="-1"></a>  V_k <span class="ot">&lt;-</span> s<span class="sc">$</span>v[,<span class="dv">1</span><span class="sc">:</span>k, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb53-6"><a href="3.5-lowrank.html#cb53-6" tabindex="-1"></a>  im_k <span class="ot">&lt;-</span> U_k <span class="sc">%*%</span> Sigma_k <span class="sc">%*%</span> <span class="fu">t</span>(V_k)</span>
+<span id="cb53-7"><a href="3.5-lowrank.html#cb53-7" tabindex="-1"></a>   <span class="do">## the reduced rank SVD produces some intensities &lt;0 and &gt;1. </span></span>
+<span id="cb53-8"><a href="3.5-lowrank.html#cb53-8" tabindex="-1"></a>  <span class="co"># Let&#39;s truncate these</span></span>
+<span id="cb53-9"><a href="3.5-lowrank.html#cb53-9" tabindex="-1"></a>  im_k[im_k<span class="sc">&gt;</span><span class="dv">1</span>]<span class="ot">=</span><span class="dv">1</span></span>
+<span id="cb53-10"><a href="3.5-lowrank.html#cb53-10" tabindex="-1"></a>  im_k[im_k<span class="sc">&lt;</span><span class="dv">0</span>]<span class="ot">=</span><span class="dv">0</span></span>
+<span id="cb53-11"><a href="3.5-lowrank.html#cb53-11" tabindex="-1"></a>  <span class="fu">return</span>(im_k)</span>
+<span id="cb53-12"><a href="3.5-lowrank.html#cb53-12" tabindex="-1"></a>}</span>
+<span id="cb53-13"><a href="3.5-lowrank.html#cb53-13" tabindex="-1"></a></span>
+<span id="cb53-14"><a href="3.5-lowrank.html#cb53-14" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>), <span class="at">mar=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>))</span>
+<span id="cb53-15"><a href="3.5-lowrank.html#cb53-15" tabindex="-1"></a></span>
+<span id="cb53-16"><a href="3.5-lowrank.html#cb53-16" tabindex="-1"></a>pepprssvd<span class="ot">&lt;-</span> peppers</span>
+<span id="cb53-17"><a href="3.5-lowrank.html#cb53-17" tabindex="-1"></a><span class="cf">for</span>(k <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">30</span>,<span class="dv">100</span>,<span class="dv">300</span>)){</span>
+<span id="cb53-18"><a href="3.5-lowrank.html#cb53-18" tabindex="-1"></a>  svds<span class="ot">&lt;-</span><span class="fu">list</span>()</span>
+<span id="cb53-19"><a href="3.5-lowrank.html#cb53-19" tabindex="-1"></a>  <span class="cf">for</span>(ii <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) {</span>
+<span id="cb53-20"><a href="3.5-lowrank.html#cb53-20" tabindex="-1"></a>    pepprssvd[,,ii]<span class="ot">&lt;-</span><span class="fu">svd_image</span>(peppers[,,ii],k)</span>
+<span id="cb53-21"><a href="3.5-lowrank.html#cb53-21" tabindex="-1"></a>  }</span>
+<span id="cb53-22"><a href="3.5-lowrank.html#cb53-22" tabindex="-1"></a>  <span class="fu">plot</span>(<span class="fu">as.raster</span>(pepprssvd))</span>
+<span id="cb53-23"><a href="3.5-lowrank.html#cb53-23" tabindex="-1"></a>}</span></code></pre></div>
 <p><img src="03-matrix-decompositions_files/figure-html/unnamed-chunk-5-1.png" width="100%" /></p>
 <p>You can see that for <span class="math inline">\(k=30\)</span> we have a reasonable approximation, but with some errors. With <span class="math inline">\(k=100\)</span> it is hard to spot the difference with the original. Storing a rank-<span class="math inline">\(k\)</span> approximation requires <span class="math inline">\(3k(512+512+1)\)</span> numbers (<span class="math inline">\(\mathbf U_k\)</span>, <span class="math inline">\(\mathbf V_k\)</span> and the <span class="math inline">\(k\)</span> singular values for each colour channel), so the sizes of the four compressed images are approximately 123Kb, 738Kb, 2.5Mb and 7.4Mb. Note that the rank-300 approximation requires more storage than the original image (6.3Mb): the rank-<span class="math inline">\(k\)</span> approximation only saves space when <span class="math inline">\(k(512+512+1)&lt;512^2\)</span>, i.e., for <span class="math inline">\(k\leq 255\)</span>.</p>
 <p>You can see further demonstrations of image compression with the SVD <a href="http://timbaumann.info/svd-image-compression-demo/">here</a>.</p>
@@ -789,6 +789,94 @@ img[src*="nfographic"] { cursor: zoom-in; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy); else tidy();
   if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', tidy);
+})();
+</script>
+<!-- ==================================================================================
+     LINKS TO THE SOLUTIONS ON MOODLE
+     Put the Moodle link for each chapter's exercise solutions and computer-task solutions
+     below (copy the link of the Moodle file resource). Leave a link as "" until it exists:
+     the button then says the solutions will be posted later. Set "Restrict access" dates
+     on the Moodle resources so students can only open them once you release them.
+     Chapter numbers are as they appear in the notes (8 = discriminant analysis,
+     9 = clustering, 10 = linear models).
+     ================================================================================== -->
+<script>
+window.SOLUTION_LINKS = {
+  1:  { exercises: "", tasks: "" },
+  2:  { exercises: "", tasks: "" },
+  3:  { exercises: "", tasks: "" },
+  4:  { exercises: "", tasks: "" },
+  5:  { exercises: "", tasks: "" },
+  6:  { exercises: "", tasks: "" },
+  7:  { exercises: "", tasks: "" },
+  8:  { exercises: "", tasks: "" },
+  9:  { exercises: "", tasks: "" },
+  10: { exercises: "", tasks: "" }
+};
+</script>
+<!-- Styles the "Exercises" and "Computer tasks" sections: each numbered question becomes a
+     card with a number badge, bulleted sub-questions become numbered parts (i), (ii), ...,
+     and the empty <br> spacer paragraphs are removed. -->
+<script>
+(function () {
+  function style() {
+    document.querySelectorAll('section.normal .section.level2, section.normal div.section').forEach(function (sec) {
+      if (sec.dataset.ex) return;
+      var h = sec.querySelector(':scope > h2, :scope > h1');
+      if (!h) return;
+      var t = h.textContent.replace(/^[\s0-9.]+/, '').trim().toLowerCase();
+      var type = /^exercises?$/.test(t) ? 'ex-exercises' : /^computer tasks?$/.test(t) ? 'ex-tasks' : null;
+      if (!type) return;
+      sec.dataset.ex = '1';
+      sec.classList.add('ex-section', type);
+      if (type === 'ex-exercises') gather(sec);
+      addSolutionButton(sec, h, type);
+      sec.querySelectorAll(':scope > ol').forEach(function (ol) {
+        var n = ol.hasAttribute('start') ? parseInt(ol.getAttribute('start'), 10) : 1;
+        Array.prototype.forEach.call(ol.children, function (li) { if (li.tagName === 'LI') li.dataset.n = n++; });
+      });
+      sec.querySelectorAll('p').forEach(function (p) {       // drop <br></br> spacers
+        if (!p.textContent.trim() && p.querySelector('br') && !p.querySelector('img, span, a')) p.remove();
+      });
+    });
+  }
+  // Anything between question n and question n+1 that is not indented in the source (text,
+  // code, figures, sub-part lists i., ii.) ends up outside the list; move it back into question n
+  // so it sits inside that question's card. Bullet lists moved this way stay as plain bullets.
+  function isQuestionList(el) {
+    if (el.tagName !== 'OL') return false;
+    var t = (el.getAttribute('type') || '') + ' ' + (el.getAttribute('style') || '');
+    return !/(^|\s)(i|I|a|A)(\s|$)|roman|alpha/.test(t);
+  }
+  function gather(sec) {
+    var last = null, kids = Array.prototype.slice.call(sec.children);
+    kids.forEach(function (el) {
+      if (/^H[1-6]$/.test(el.tagName)) { last = null; return; }
+      if (isQuestionList(el)) { last = el.lastElementChild; return; }
+      if (!last) return;
+      if (el.tagName === 'UL') el.classList.add('plain-list');
+      last.appendChild(el);
+    });
+  }
+  function addSolutionButton(sec, h, type) {
+    var ch = (h.textContent.match(/^\s*(\d+)/) || [])[1];
+    var links = (window.SOLUTION_LINKS || {})[ch] || {};
+    var url = type === 'ex-tasks' ? links.tasks : links.exercises;
+    var what = type === 'ex-tasks' ? 'computer task solutions' : 'exercise solutions';
+    var box = document.createElement('div');
+    box.className = 'sol-link';
+    if (url) {
+      box.innerHTML = '<a class="sol-btn" target="_blank" rel="noopener"></a>' +
+        '<span class="sol-note">Opens on Moodle; available once we have covered this topic.</span>';
+      var a = box.querySelector('a'); a.href = url; a.textContent = 'Chapter ' + ch + ' ' + what;
+    } else {
+      box.innerHTML = '<span class="sol-btn sol-off">Chapter ' + ch + ' ' + what + '</span>' +
+        '<span class="sol-note">Will be posted on Moodle after we cover this topic.</span>';
+    }
+    h.parentNode.insertBefore(box, h.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', style); else style();
+  if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', style);
 })();
 </script>
             </section>

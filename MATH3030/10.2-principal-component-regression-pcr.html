@@ -426,10 +426,10 @@ as <span class="math inline">\(\mathbf Z\boldsymbol \alpha= \mathbf X\mathbf V_k
 <div id="pcr-in-r" class="section level3 hasAnchor" number="10.2.1">
 <h3><span class="header-section-number">10.2.1</span> PCR in R<a href="10.2-principal-component-regression-pcr.html#pcr-in-r" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>PCR is easy to implement yourself in R. For example, using the iris regression problem from the previous section, we can do PCR using just the first 2 principal components as follows:</p>
-<div class="sourceCode" id="cb315"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb315-1"><a href="10.2-principal-component-regression-pcr.html#cb315-1" tabindex="-1"></a>iris.pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(iris[,<span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>],<span class="at">scale=</span><span class="cn">TRUE</span>)</span>
-<span id="cb315-2"><a href="10.2-principal-component-regression-pcr.html#cb315-2" tabindex="-1"></a>Z <span class="ot">=</span> iris.pca<span class="sc">$</span>x[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>] <span class="co"># select the first two PCs</span></span>
-<span id="cb315-3"><a href="10.2-principal-component-regression-pcr.html#cb315-3" tabindex="-1"></a>iris.lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(iris<span class="sc">$</span>Sepal.Length<span class="sc">~</span>Z)</span>
-<span id="cb315-4"><a href="10.2-principal-component-regression-pcr.html#cb315-4" tabindex="-1"></a>iris.lm</span></code></pre></div>
+<div class="sourceCode" id="cb307"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb307-1"><a href="10.2-principal-component-regression-pcr.html#cb307-1" tabindex="-1"></a>iris.pca <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(iris[,<span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>],<span class="at">scale=</span><span class="cn">TRUE</span>)</span>
+<span id="cb307-2"><a href="10.2-principal-component-regression-pcr.html#cb307-2" tabindex="-1"></a>Z <span class="ot">=</span> iris.pca<span class="sc">$</span>x[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>] <span class="co"># select the first two PCs</span></span>
+<span id="cb307-3"><a href="10.2-principal-component-regression-pcr.html#cb307-3" tabindex="-1"></a>iris.lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(iris<span class="sc">$</span>Sepal.Length<span class="sc">~</span>Z)</span>
+<span id="cb307-4"><a href="10.2-principal-component-regression-pcr.html#cb307-4" tabindex="-1"></a>iris.lm</span></code></pre></div>
 <pre><code>## 
 ## Call:
 ## lm(formula = iris$Sepal.Length ~ Z)
@@ -439,17 +439,17 @@ as <span class="math inline">\(\mathbf Z\boldsymbol \alpha= \mathbf X\mathbf V_k
 ##      5.8433       0.4230      -0.4348</code></pre>
 <p>Note that we didn’t centre <span class="math inline">\(y\)</span> here (<code>prcomp</code> centres and scales <span class="math inline">\(\mathbf X\)</span>), and so we have estimated a non-zero intercept as well as the coefficients of the standardised <span class="math inline">\(\mathbf x\)</span> variables.</p>
 <p>To convert from PCR coefficients to coefficients of the standardised <span class="math inline">\(\mathbf x\)</span> variables we can multiply by <span class="math inline">\(\mathbf V_k\)</span> (divide by the column standard deviations to get coefficients on the original scale)</p>
-<div class="sourceCode" id="cb317"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb317-1"><a href="10.2-principal-component-regression-pcr.html#cb317-1" tabindex="-1"></a>iris.pca<span class="sc">$</span>rotation[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>] <span class="sc">%*%</span> <span class="fu">coef</span>(iris.lm)[<span class="sc">-</span><span class="dv">1</span>]</span></code></pre></div>
+<div class="sourceCode" id="cb309"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb309-1"><a href="10.2-principal-component-regression-pcr.html#cb309-1" tabindex="-1"></a>iris.pca<span class="sc">$</span>rotation[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>] <span class="sc">%*%</span> <span class="fu">coef</span>(iris.lm)[<span class="sc">-</span><span class="dv">1</span>]</span></code></pre></div>
 <pre><code>##                   [,1]
 ## Sepal.Width  0.2173767
 ## Petal.Length 0.3853085
 ## Petal.Width  0.4150270</code></pre>
 <p>In practice we do not need to do PCR ourselves in this way, as it has been implemented in the <code>pls</code> R package.</p>
-<div class="sourceCode" id="cb319"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb319-1"><a href="10.2-principal-component-regression-pcr.html#cb319-1" tabindex="-1"></a><span class="fu">library</span>(pls)</span>
-<span id="cb319-2"><a href="10.2-principal-component-regression-pcr.html#cb319-2" tabindex="-1"></a>iris.pcr <span class="ot">&lt;-</span> <span class="fu">pcr</span>(Sepal.Length<span class="sc">~</span> Sepal.Width<span class="sc">+</span>Petal.Length<span class="sc">+</span></span>
-<span id="cb319-3"><a href="10.2-principal-component-regression-pcr.html#cb319-3" tabindex="-1"></a>                  Petal.Width, <span class="dv">2</span>, <span class="co"># number of components,</span></span>
-<span id="cb319-4"><a href="10.2-principal-component-regression-pcr.html#cb319-4" tabindex="-1"></a>                <span class="at">scale=</span><span class="cn">TRUE</span>, <span class="at">data=</span>iris)</span>
-<span id="cb319-5"><a href="10.2-principal-component-regression-pcr.html#cb319-5" tabindex="-1"></a><span class="fu">coef</span>(iris.pcr)</span></code></pre></div>
+<div class="sourceCode" id="cb311"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb311-1"><a href="10.2-principal-component-regression-pcr.html#cb311-1" tabindex="-1"></a><span class="fu">library</span>(pls)</span>
+<span id="cb311-2"><a href="10.2-principal-component-regression-pcr.html#cb311-2" tabindex="-1"></a>iris.pcr <span class="ot">&lt;-</span> <span class="fu">pcr</span>(Sepal.Length<span class="sc">~</span> Sepal.Width<span class="sc">+</span>Petal.Length<span class="sc">+</span></span>
+<span id="cb311-3"><a href="10.2-principal-component-regression-pcr.html#cb311-3" tabindex="-1"></a>                  Petal.Width, <span class="dv">2</span>, <span class="co"># number of components,</span></span>
+<span id="cb311-4"><a href="10.2-principal-component-regression-pcr.html#cb311-4" tabindex="-1"></a>                <span class="at">scale=</span><span class="cn">TRUE</span>, <span class="at">data=</span>iris)</span>
+<span id="cb311-5"><a href="10.2-principal-component-regression-pcr.html#cb311-5" tabindex="-1"></a><span class="fu">coef</span>(iris.pcr)</span></code></pre></div>
 <pre><code>## , , 2 comps
 ## 
 ##              Sepal.Length
@@ -458,10 +458,10 @@ as <span class="math inline">\(\mathbf Z\boldsymbol \alpha= \mathbf X\mathbf V_k
 ## Petal.Width     0.4150270</code></pre>
 <p>Note that the coefficients found match those we computed ourselves.</p>
 <p>To choose the number of components to retain, we can use cross-validation. This is a generalization of the idea of splitting the data into training and test sets. The <code>pls</code> package reports the estimated root mean squared error of prediction (RMSEP) for each possible value of <span class="math inline">\(k\)</span>, up to the maximum specified by the user (taken to be the rank of <span class="math inline">\(\mathbf X\)</span> if we leave it unspecified).</p>
-<div class="sourceCode" id="cb321"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb321-1"><a href="10.2-principal-component-regression-pcr.html#cb321-1" tabindex="-1"></a>iris.pcr2 <span class="ot">&lt;-</span> <span class="fu">pcr</span>(Sepal.Length<span class="sc">~</span> Sepal.Width<span class="sc">+</span>Petal.Length<span class="sc">+</span></span>
-<span id="cb321-2"><a href="10.2-principal-component-regression-pcr.html#cb321-2" tabindex="-1"></a>                   Petal.Width, <span class="dv">3</span>, <span class="co"># number of components,</span></span>
-<span id="cb321-3"><a href="10.2-principal-component-regression-pcr.html#cb321-3" tabindex="-1"></a>                <span class="at">scale=</span><span class="cn">TRUE</span>, <span class="at">data=</span>iris, <span class="at">validation=</span><span class="st">&#39;CV&#39;</span>)</span>
-<span id="cb321-4"><a href="10.2-principal-component-regression-pcr.html#cb321-4" tabindex="-1"></a><span class="fu">summary</span>(iris.pcr2)</span></code></pre></div>
+<div class="sourceCode" id="cb313"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb313-1"><a href="10.2-principal-component-regression-pcr.html#cb313-1" tabindex="-1"></a>iris.pcr2 <span class="ot">&lt;-</span> <span class="fu">pcr</span>(Sepal.Length<span class="sc">~</span> Sepal.Width<span class="sc">+</span>Petal.Length<span class="sc">+</span></span>
+<span id="cb313-2"><a href="10.2-principal-component-regression-pcr.html#cb313-2" tabindex="-1"></a>                   Petal.Width, <span class="dv">3</span>, <span class="co"># number of components,</span></span>
+<span id="cb313-3"><a href="10.2-principal-component-regression-pcr.html#cb313-3" tabindex="-1"></a>                <span class="at">scale=</span><span class="cn">TRUE</span>, <span class="at">data=</span>iris, <span class="at">validation=</span><span class="st">&#39;CV&#39;</span>)</span>
+<span id="cb313-4"><a href="10.2-principal-component-regression-pcr.html#cb313-4" tabindex="-1"></a><span class="fu">summary</span>(iris.pcr2)</span></code></pre></div>
 <pre><code>## Data:    X dimension: 150 3 
 ##  Y dimension: 150 1
 ## Fit method: svdpc
@@ -470,8 +470,8 @@ as <span class="math inline">\(\mathbf Z\boldsymbol \alpha= \mathbf X\mathbf V_k
 ## VALIDATION: RMSEP
 ## Cross-validated using 10 random segments.
 ##        (Intercept)  1 comps  2 comps  3 comps
-## CV          0.8308   0.5428   0.3929   0.3174
-## adjCV       0.8308   0.5426   0.3924   0.3170
+## CV          0.8308   0.5433   0.3915   0.3238
+## adjCV       0.8308   0.5430   0.3910   0.3231
 ## 
 ## TRAINING: % variance explained
 ##               1 comps  2 comps  3 comps
@@ -746,6 +746,94 @@ img[src*="nfographic"] { cursor: zoom-in; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy); else tidy();
   if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', tidy);
+})();
+</script>
+<!-- ==================================================================================
+     LINKS TO THE SOLUTIONS ON MOODLE
+     Put the Moodle link for each chapter's exercise solutions and computer-task solutions
+     below (copy the link of the Moodle file resource). Leave a link as "" until it exists:
+     the button then says the solutions will be posted later. Set "Restrict access" dates
+     on the Moodle resources so students can only open them once you release them.
+     Chapter numbers are as they appear in the notes (8 = discriminant analysis,
+     9 = clustering, 10 = linear models).
+     ================================================================================== -->
+<script>
+window.SOLUTION_LINKS = {
+  1:  { exercises: "", tasks: "" },
+  2:  { exercises: "", tasks: "" },
+  3:  { exercises: "", tasks: "" },
+  4:  { exercises: "", tasks: "" },
+  5:  { exercises: "", tasks: "" },
+  6:  { exercises: "", tasks: "" },
+  7:  { exercises: "", tasks: "" },
+  8:  { exercises: "", tasks: "" },
+  9:  { exercises: "", tasks: "" },
+  10: { exercises: "", tasks: "" }
+};
+</script>
+<!-- Styles the "Exercises" and "Computer tasks" sections: each numbered question becomes a
+     card with a number badge, bulleted sub-questions become numbered parts (i), (ii), ...,
+     and the empty <br> spacer paragraphs are removed. -->
+<script>
+(function () {
+  function style() {
+    document.querySelectorAll('section.normal .section.level2, section.normal div.section').forEach(function (sec) {
+      if (sec.dataset.ex) return;
+      var h = sec.querySelector(':scope > h2, :scope > h1');
+      if (!h) return;
+      var t = h.textContent.replace(/^[\s0-9.]+/, '').trim().toLowerCase();
+      var type = /^exercises?$/.test(t) ? 'ex-exercises' : /^computer tasks?$/.test(t) ? 'ex-tasks' : null;
+      if (!type) return;
+      sec.dataset.ex = '1';
+      sec.classList.add('ex-section', type);
+      if (type === 'ex-exercises') gather(sec);
+      addSolutionButton(sec, h, type);
+      sec.querySelectorAll(':scope > ol').forEach(function (ol) {
+        var n = ol.hasAttribute('start') ? parseInt(ol.getAttribute('start'), 10) : 1;
+        Array.prototype.forEach.call(ol.children, function (li) { if (li.tagName === 'LI') li.dataset.n = n++; });
+      });
+      sec.querySelectorAll('p').forEach(function (p) {       // drop <br></br> spacers
+        if (!p.textContent.trim() && p.querySelector('br') && !p.querySelector('img, span, a')) p.remove();
+      });
+    });
+  }
+  // Anything between question n and question n+1 that is not indented in the source (text,
+  // code, figures, sub-part lists i., ii.) ends up outside the list; move it back into question n
+  // so it sits inside that question's card. Bullet lists moved this way stay as plain bullets.
+  function isQuestionList(el) {
+    if (el.tagName !== 'OL') return false;
+    var t = (el.getAttribute('type') || '') + ' ' + (el.getAttribute('style') || '');
+    return !/(^|\s)(i|I|a|A)(\s|$)|roman|alpha/.test(t);
+  }
+  function gather(sec) {
+    var last = null, kids = Array.prototype.slice.call(sec.children);
+    kids.forEach(function (el) {
+      if (/^H[1-6]$/.test(el.tagName)) { last = null; return; }
+      if (isQuestionList(el)) { last = el.lastElementChild; return; }
+      if (!last) return;
+      if (el.tagName === 'UL') el.classList.add('plain-list');
+      last.appendChild(el);
+    });
+  }
+  function addSolutionButton(sec, h, type) {
+    var ch = (h.textContent.match(/^\s*(\d+)/) || [])[1];
+    var links = (window.SOLUTION_LINKS || {})[ch] || {};
+    var url = type === 'ex-tasks' ? links.tasks : links.exercises;
+    var what = type === 'ex-tasks' ? 'computer task solutions' : 'exercise solutions';
+    var box = document.createElement('div');
+    box.className = 'sol-link';
+    if (url) {
+      box.innerHTML = '<a class="sol-btn" target="_blank" rel="noopener"></a>' +
+        '<span class="sol-note">Opens on Moodle; available once we have covered this topic.</span>';
+      var a = box.querySelector('a'); a.href = url; a.textContent = 'Chapter ' + ch + ' ' + what;
+    } else {
+      box.innerHTML = '<span class="sol-btn sol-off">Chapter ' + ch + ' ' + what + '</span>' +
+        '<span class="sol-note">Will be posted on Moodle after we cover this topic.</span>';
+    }
+    h.parentNode.insertBefore(box, h.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', style); else style();
+  if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', style);
 })();
 </script>
             </section>

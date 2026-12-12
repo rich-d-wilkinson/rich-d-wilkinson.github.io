@@ -399,22 +399,22 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="task-1-2" class="section level5 unnumbered hasAnchor">
 <h5>Task 1<a href="7.6-computer-tasks-3.html#task-1-2" class="anchor-section" aria-label="Anchor link to header"></a></h5>
 <p>Download the wine dataset from the <a href="https://archive.ics.uci.edu/ml/datasets/wine">UCI Machine Learning Repository</a></p>
-<div class="sourceCode" id="cb246"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb246-1"><a href="7.6-computer-tasks-3.html#cb246-1" tabindex="-1"></a><span class="fu">download.file</span>(</span>
-<span id="cb246-2"><a href="7.6-computer-tasks-3.html#cb246-2" tabindex="-1"></a>  <span class="at">url=</span><span class="st">&quot;https://archive.ics.uci.edu/ml/machine-learning-databases/wine/wine.data&quot;</span>, </span>
-<span id="cb246-3"><a href="7.6-computer-tasks-3.html#cb246-3" tabindex="-1"></a>              <span class="at">destfile=</span><span class="st">&quot;wine.data&quot;</span>)</span>
-<span id="cb246-4"><a href="7.6-computer-tasks-3.html#cb246-4" tabindex="-1"></a>wine <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;wine.data&quot;</span>, <span class="at">header=</span><span class="cn">FALSE</span>)</span>
-<span id="cb246-5"><a href="7.6-computer-tasks-3.html#cb246-5" tabindex="-1"></a><span class="fu">colnames</span>(wine) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Type&quot;</span>, <span class="st">&quot;Alcohol&quot;</span>, <span class="st">&quot;Malic&quot;</span>,</span>
-<span id="cb246-6"><a href="7.6-computer-tasks-3.html#cb246-6" tabindex="-1"></a><span class="st">&quot;Ash&quot;</span>,</span>
-<span id="cb246-7"><a href="7.6-computer-tasks-3.html#cb246-7" tabindex="-1"></a><span class="st">&quot;Alcalinity&quot;</span>,</span>
-<span id="cb246-8"><a href="7.6-computer-tasks-3.html#cb246-8" tabindex="-1"></a><span class="st">&quot;Magnesium&quot;</span>,</span>
-<span id="cb246-9"><a href="7.6-computer-tasks-3.html#cb246-9" tabindex="-1"></a><span class="st">&quot;Phenols&quot;</span>,</span>
-<span id="cb246-10"><a href="7.6-computer-tasks-3.html#cb246-10" tabindex="-1"></a><span class="st">&quot;Flavanoids&quot;</span>,</span>
-<span id="cb246-11"><a href="7.6-computer-tasks-3.html#cb246-11" tabindex="-1"></a><span class="st">&quot;Nonflavanoids&quot;</span>,</span>
-<span id="cb246-12"><a href="7.6-computer-tasks-3.html#cb246-12" tabindex="-1"></a><span class="st">&quot;Proanthocyanins&quot;</span>,</span>
-<span id="cb246-13"><a href="7.6-computer-tasks-3.html#cb246-13" tabindex="-1"></a><span class="st">&quot;Color&quot;</span>,</span>
-<span id="cb246-14"><a href="7.6-computer-tasks-3.html#cb246-14" tabindex="-1"></a><span class="st">&quot;Hue&quot;</span>,</span>
-<span id="cb246-15"><a href="7.6-computer-tasks-3.html#cb246-15" tabindex="-1"></a><span class="st">&quot;Dilution&quot;</span>,</span>
-<span id="cb246-16"><a href="7.6-computer-tasks-3.html#cb246-16" tabindex="-1"></a><span class="st">&quot;Proline&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb238"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb238-1"><a href="7.6-computer-tasks-3.html#cb238-1" tabindex="-1"></a><span class="fu">download.file</span>(</span>
+<span id="cb238-2"><a href="7.6-computer-tasks-3.html#cb238-2" tabindex="-1"></a>  <span class="at">url=</span><span class="st">&quot;https://archive.ics.uci.edu/ml/machine-learning-databases/wine/wine.data&quot;</span>, </span>
+<span id="cb238-3"><a href="7.6-computer-tasks-3.html#cb238-3" tabindex="-1"></a>              <span class="at">destfile=</span><span class="st">&quot;wine.data&quot;</span>)</span>
+<span id="cb238-4"><a href="7.6-computer-tasks-3.html#cb238-4" tabindex="-1"></a>wine <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;wine.data&quot;</span>, <span class="at">header=</span><span class="cn">FALSE</span>)</span>
+<span id="cb238-5"><a href="7.6-computer-tasks-3.html#cb238-5" tabindex="-1"></a><span class="fu">colnames</span>(wine) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Type&quot;</span>, <span class="st">&quot;Alcohol&quot;</span>, <span class="st">&quot;Malic&quot;</span>,</span>
+<span id="cb238-6"><a href="7.6-computer-tasks-3.html#cb238-6" tabindex="-1"></a><span class="st">&quot;Ash&quot;</span>,</span>
+<span id="cb238-7"><a href="7.6-computer-tasks-3.html#cb238-7" tabindex="-1"></a><span class="st">&quot;Alcalinity&quot;</span>,</span>
+<span id="cb238-8"><a href="7.6-computer-tasks-3.html#cb238-8" tabindex="-1"></a><span class="st">&quot;Magnesium&quot;</span>,</span>
+<span id="cb238-9"><a href="7.6-computer-tasks-3.html#cb238-9" tabindex="-1"></a><span class="st">&quot;Phenols&quot;</span>,</span>
+<span id="cb238-10"><a href="7.6-computer-tasks-3.html#cb238-10" tabindex="-1"></a><span class="st">&quot;Flavanoids&quot;</span>,</span>
+<span id="cb238-11"><a href="7.6-computer-tasks-3.html#cb238-11" tabindex="-1"></a><span class="st">&quot;Nonflavanoids&quot;</span>,</span>
+<span id="cb238-12"><a href="7.6-computer-tasks-3.html#cb238-12" tabindex="-1"></a><span class="st">&quot;Proanthocyanins&quot;</span>,</span>
+<span id="cb238-13"><a href="7.6-computer-tasks-3.html#cb238-13" tabindex="-1"></a><span class="st">&quot;Color&quot;</span>,</span>
+<span id="cb238-14"><a href="7.6-computer-tasks-3.html#cb238-14" tabindex="-1"></a><span class="st">&quot;Hue&quot;</span>,</span>
+<span id="cb238-15"><a href="7.6-computer-tasks-3.html#cb238-15" tabindex="-1"></a><span class="st">&quot;Dilution&quot;</span>,</span>
+<span id="cb238-16"><a href="7.6-computer-tasks-3.html#cb238-16" tabindex="-1"></a><span class="st">&quot;Proline&quot;</span>)</span></code></pre></div>
 <ol style="list-style-type: lower-roman">
 <li><p>Let’s assume this selection of wines is a random sample from the population of all possible wines. Conduct a multivariate hypothesis test to see whether the average wine has an alcohol content different from 13 and a malic acid content different from 2?</p></li>
 <li><p>Test whether the alcohol and malic acid content are significantly different between wines of type 1 and wines of type 2.</p></li>
@@ -434,9 +434,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="task-3-2" class="section level5 unnumbered hasAnchor">
 <h5>Task 3<a href="7.6-computer-tasks-3.html#task-3-2" class="anchor-section" aria-label="Anchor link to header"></a></h5>
 <p>Download the exam data from Moodle.</p>
-<div class="sourceCode" id="cb247"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb247-1"><a href="7.6-computer-tasks-3.html#cb247-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb247-2"><a href="7.6-computer-tasks-3.html#cb247-2" tabindex="-1"></a><span class="fu">load</span>(<span class="at">file=</span><span class="st">&#39;exam.rda&#39;</span>)</span>
-<span id="cb247-3"><a href="7.6-computer-tasks-3.html#cb247-3" tabindex="-1"></a>N<span class="ot">&lt;-</span><span class="fu">dim</span>(exam)[<span class="dv">1</span>]</span></code></pre></div>
+<div class="sourceCode" id="cb239"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb239-1"><a href="7.6-computer-tasks-3.html#cb239-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb239-2"><a href="7.6-computer-tasks-3.html#cb239-2" tabindex="-1"></a><span class="fu">load</span>(<span class="at">file=</span><span class="st">&#39;exam.rda&#39;</span>)</span>
+<span id="cb239-3"><a href="7.6-computer-tasks-3.html#cb239-3" tabindex="-1"></a>N<span class="ot">&lt;-</span><span class="fu">dim</span>(exam)[<span class="dv">1</span>]</span></code></pre></div>
 <p>We will now work through how to plot the confidence regions shown in the notes.</p>
 <ol style="list-style-type: lower-roman">
 <li>Firstly, let’s plot a circle with equation
@@ -445,11 +445,11 @@ or in vector form:
 <span class="math display">\[\mathbf x^\top\mathbf x=c^2.\]</span>
 Why must <span class="math inline">\(x\)</span> be in the range <span class="math inline">\((-c,c)\)</span>? Suppose <span class="math inline">\(c=10\)</span>. In this case you can plot a circle using the following commands</li>
 </ol>
-<div class="sourceCode" id="cb248"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb248-1"><a href="7.6-computer-tasks-3.html#cb248-1" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span><span class="sc">*</span>pi, <span class="fl">0.01</span>)</span>
-<span id="cb248-2"><a href="7.6-computer-tasks-3.html#cb248-2" tabindex="-1"></a>x<span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">*</span><span class="fu">cos</span>(theta)</span>
-<span id="cb248-3"><a href="7.6-computer-tasks-3.html#cb248-3" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">*</span><span class="fu">sin</span>(theta)</span>
-<span id="cb248-4"><a href="7.6-computer-tasks-3.html#cb248-4" tabindex="-1"></a><span class="fu">par</span>(<span class="at">pty=</span><span class="st">&quot;s&quot;</span>)  <span class="co"># ensures the plot window is square</span></span>
-<span id="cb248-5"><a href="7.6-computer-tasks-3.html#cb248-5" tabindex="-1"></a><span class="fu">plot</span>(x,y,<span class="at">type=</span><span class="st">&#39;l&#39;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb240"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb240-1"><a href="7.6-computer-tasks-3.html#cb240-1" tabindex="-1"></a>theta <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span><span class="sc">*</span>pi, <span class="fl">0.01</span>)</span>
+<span id="cb240-2"><a href="7.6-computer-tasks-3.html#cb240-2" tabindex="-1"></a>x<span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">*</span><span class="fu">cos</span>(theta)</span>
+<span id="cb240-3"><a href="7.6-computer-tasks-3.html#cb240-3" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">*</span><span class="fu">sin</span>(theta)</span>
+<span id="cb240-4"><a href="7.6-computer-tasks-3.html#cb240-4" tabindex="-1"></a><span class="fu">par</span>(<span class="at">pty=</span><span class="st">&quot;s&quot;</span>)  <span class="co"># ensures the plot window is square</span></span>
+<span id="cb240-5"><a href="7.6-computer-tasks-3.html#cb240-5" tabindex="-1"></a><span class="fu">plot</span>(x,y,<span class="at">type=</span><span class="st">&#39;l&#39;</span>)</span></code></pre></div>
 <p>Explain why this works. <strong>Note</strong> if your plotting window is not square, your circle will look like an ellipse!</p>
 <ol start="2" style="list-style-type: lower-roman">
 <li><p>Let’s now plot the ellipse
@@ -734,6 +734,94 @@ img[src*="nfographic"] { cursor: zoom-in; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy); else tidy();
   if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', tidy);
+})();
+</script>
+<!-- ==================================================================================
+     LINKS TO THE SOLUTIONS ON MOODLE
+     Put the Moodle link for each chapter's exercise solutions and computer-task solutions
+     below (copy the link of the Moodle file resource). Leave a link as "" until it exists:
+     the button then says the solutions will be posted later. Set "Restrict access" dates
+     on the Moodle resources so students can only open them once you release them.
+     Chapter numbers are as they appear in the notes (8 = discriminant analysis,
+     9 = clustering, 10 = linear models).
+     ================================================================================== -->
+<script>
+window.SOLUTION_LINKS = {
+  1:  { exercises: "", tasks: "" },
+  2:  { exercises: "", tasks: "" },
+  3:  { exercises: "", tasks: "" },
+  4:  { exercises: "", tasks: "" },
+  5:  { exercises: "", tasks: "" },
+  6:  { exercises: "", tasks: "" },
+  7:  { exercises: "", tasks: "" },
+  8:  { exercises: "", tasks: "" },
+  9:  { exercises: "", tasks: "" },
+  10: { exercises: "", tasks: "" }
+};
+</script>
+<!-- Styles the "Exercises" and "Computer tasks" sections: each numbered question becomes a
+     card with a number badge, bulleted sub-questions become numbered parts (i), (ii), ...,
+     and the empty <br> spacer paragraphs are removed. -->
+<script>
+(function () {
+  function style() {
+    document.querySelectorAll('section.normal .section.level2, section.normal div.section').forEach(function (sec) {
+      if (sec.dataset.ex) return;
+      var h = sec.querySelector(':scope > h2, :scope > h1');
+      if (!h) return;
+      var t = h.textContent.replace(/^[\s0-9.]+/, '').trim().toLowerCase();
+      var type = /^exercises?$/.test(t) ? 'ex-exercises' : /^computer tasks?$/.test(t) ? 'ex-tasks' : null;
+      if (!type) return;
+      sec.dataset.ex = '1';
+      sec.classList.add('ex-section', type);
+      if (type === 'ex-exercises') gather(sec);
+      addSolutionButton(sec, h, type);
+      sec.querySelectorAll(':scope > ol').forEach(function (ol) {
+        var n = ol.hasAttribute('start') ? parseInt(ol.getAttribute('start'), 10) : 1;
+        Array.prototype.forEach.call(ol.children, function (li) { if (li.tagName === 'LI') li.dataset.n = n++; });
+      });
+      sec.querySelectorAll('p').forEach(function (p) {       // drop <br></br> spacers
+        if (!p.textContent.trim() && p.querySelector('br') && !p.querySelector('img, span, a')) p.remove();
+      });
+    });
+  }
+  // Anything between question n and question n+1 that is not indented in the source (text,
+  // code, figures, sub-part lists i., ii.) ends up outside the list; move it back into question n
+  // so it sits inside that question's card. Bullet lists moved this way stay as plain bullets.
+  function isQuestionList(el) {
+    if (el.tagName !== 'OL') return false;
+    var t = (el.getAttribute('type') || '') + ' ' + (el.getAttribute('style') || '');
+    return !/(^|\s)(i|I|a|A)(\s|$)|roman|alpha/.test(t);
+  }
+  function gather(sec) {
+    var last = null, kids = Array.prototype.slice.call(sec.children);
+    kids.forEach(function (el) {
+      if (/^H[1-6]$/.test(el.tagName)) { last = null; return; }
+      if (isQuestionList(el)) { last = el.lastElementChild; return; }
+      if (!last) return;
+      if (el.tagName === 'UL') el.classList.add('plain-list');
+      last.appendChild(el);
+    });
+  }
+  function addSolutionButton(sec, h, type) {
+    var ch = (h.textContent.match(/^\s*(\d+)/) || [])[1];
+    var links = (window.SOLUTION_LINKS || {})[ch] || {};
+    var url = type === 'ex-tasks' ? links.tasks : links.exercises;
+    var what = type === 'ex-tasks' ? 'computer task solutions' : 'exercise solutions';
+    var box = document.createElement('div');
+    box.className = 'sol-link';
+    if (url) {
+      box.innerHTML = '<a class="sol-btn" target="_blank" rel="noopener"></a>' +
+        '<span class="sol-note">Opens on Moodle; available once we have covered this topic.</span>';
+      var a = box.querySelector('a'); a.href = url; a.textContent = 'Chapter ' + ch + ' ' + what;
+    } else {
+      box.innerHTML = '<span class="sol-btn sol-off">Chapter ' + ch + ' ' + what + '</span>' +
+        '<span class="sol-note">Will be posted on Moodle after we cover this topic.</span>';
+    }
+    h.parentNode.insertBefore(box, h.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', style); else style();
+  if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', style);
 })();
 </script>
             </section>

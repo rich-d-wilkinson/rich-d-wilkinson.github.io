@@ -427,10 +427,10 @@ We will focus on the 5 continuous variables, all measured in mm:</p>
 <li>BD = body depth.</li>
 </ul>
 <p>The sample size is <span class="math inline">\(200\)</span>.</p>
-<div class="sourceCode" id="cb120"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb120-1"><a href="4.4-pca-comptask.html#cb120-1" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
-<span id="cb120-2"><a href="4.4-pca-comptask.html#cb120-2" tabindex="-1"></a>?crabs <span class="co"># read the help page to find out about the dataset</span></span>
-<span id="cb120-3"><a href="4.4-pca-comptask.html#cb120-3" tabindex="-1"></a>X<span class="ot">=</span>crabs[,<span class="dv">4</span><span class="sc">:</span><span class="dv">8</span>]     </span>
-<span id="cb120-4"><a href="4.4-pca-comptask.html#cb120-4" tabindex="-1"></a><span class="co"># construct data matrix X with columns FL, RW, CL, CW, BD</span></span></code></pre></div>
+<div class="sourceCode" id="cb118"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb118-1"><a href="4.4-pca-comptask.html#cb118-1" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
+<span id="cb118-2"><a href="4.4-pca-comptask.html#cb118-2" tabindex="-1"></a>?crabs <span class="co"># read the help page to find out about the dataset</span></span>
+<span id="cb118-3"><a href="4.4-pca-comptask.html#cb118-3" tabindex="-1"></a>X<span class="ot">=</span>crabs[,<span class="dv">4</span><span class="sc">:</span><span class="dv">8</span>]     </span>
+<span id="cb118-4"><a href="4.4-pca-comptask.html#cb118-4" tabindex="-1"></a><span class="co"># construct data matrix X with columns FL, RW, CL, CW, BD</span></span></code></pre></div>
 <ul>
 <li>Carry out PCA on the data in <span class="math inline">\(X\)</span> using the correlation matrix, including obtaining a scree plot and plotting the PC scores.</li>
 </ul>
@@ -465,8 +465,8 @@ for some <span class="math inline">\(p\times p\)</span> orthogonal matrix <span 
 You can generate a random orthogonal matrix using the following commands</p></li>
 </ul></li>
 </ul>
-<div class="sourceCode" id="cb121"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb121-1"><a href="4.4-pca-comptask.html#cb121-1" tabindex="-1"></a><span class="fu">library</span>(pracma)</span>
-<span id="cb121-2"><a href="4.4-pca-comptask.html#cb121-2" tabindex="-1"></a>U <span class="ot">&lt;-</span> <span class="fu">randortho</span>(<span class="dv">5</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb119"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb119-1"><a href="4.4-pca-comptask.html#cb119-1" tabindex="-1"></a><span class="fu">library</span>(pracma)</span>
+<span id="cb119-2"><a href="4.4-pca-comptask.html#cb119-2" tabindex="-1"></a>U <span class="ot">&lt;-</span> <span class="fu">randortho</span>(<span class="dv">5</span>)</span></code></pre></div>
 <p>Check the effect of each transformation on the principal components (the loadings/eigenvectors), the principal component scores, and the variance of the principal components (the eigenvalues).</p>
 </div>
 <div id="exercise-3" class="section level5 unnumbered hasAnchor">
@@ -482,12 +482,9 @@ You can generate a random orthogonal matrix using the following commands</p></li
 <h5>Exercise 4<a href="4.4-pca-comptask.html#exercise-4" class="anchor-section" aria-label="Anchor link to header"></a></h5>
 <p>The <code>decathlon2</code> data from the <code>factoextra</code> package contains
 data on 27 different decathletes’ performances during two different competitions. Let’s start by extracting their performance in the 10 different decathlon events at the Olympics.</p>
-<div class="sourceCode" id="cb122"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb122-1"><a href="4.4-pca-comptask.html#cb122-1" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;factoextra&quot;</span>)</span></code></pre></div>
-<pre><code>## Loading required package: ggplot2</code></pre>
-<pre><code>## Warning: package &#39;ggplot2&#39; was built under R version 4.5.2</code></pre>
-<pre><code>## Welcome! Want to learn more? See two factoextra-related books at https://goo.gl/ve3WBa</code></pre>
-<div class="sourceCode" id="cb126"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb126-1"><a href="4.4-pca-comptask.html#cb126-1" tabindex="-1"></a><span class="fu">data</span>(decathlon2)</span>
-<span id="cb126-2"><a href="4.4-pca-comptask.html#cb126-2" tabindex="-1"></a>X <span class="ot">&lt;-</span> decathlon2<span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(Competition<span class="sc">==</span><span class="st">&#39;OlympicG&#39;</span>) <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span>Rank, <span class="sc">-</span>Points,<span class="sc">-</span>Competition)</span></code></pre></div>
+<div class="sourceCode" id="cb120"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb120-1"><a href="4.4-pca-comptask.html#cb120-1" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;factoextra&quot;</span>)</span>
+<span id="cb120-2"><a href="4.4-pca-comptask.html#cb120-2" tabindex="-1"></a><span class="fu">data</span>(decathlon2)</span>
+<span id="cb120-3"><a href="4.4-pca-comptask.html#cb120-3" tabindex="-1"></a>X <span class="ot">&lt;-</span> decathlon2<span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(Competition<span class="sc">==</span><span class="st">&#39;OlympicG&#39;</span>) <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span>Rank, <span class="sc">-</span>Points,<span class="sc">-</span>Competition)</span></code></pre></div>
 <p>Conduct PCA on these data, thinking about whether it is appropriate to use the correlation or covariance matrix. Give a scree plot, and determine how much information in the data is retained by the first two PCs.
 Interpret the leading PCs.</p>
 <p>Plot the first two scores for the different athlete performances, labelling each point. From these plots, comment on particular strengths/weaknesses in some performances.</p>
@@ -760,6 +757,94 @@ img[src*="nfographic"] { cursor: zoom-in; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy); else tidy();
   if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', tidy);
+})();
+</script>
+<!-- ==================================================================================
+     LINKS TO THE SOLUTIONS ON MOODLE
+     Put the Moodle link for each chapter's exercise solutions and computer-task solutions
+     below (copy the link of the Moodle file resource). Leave a link as "" until it exists:
+     the button then says the solutions will be posted later. Set "Restrict access" dates
+     on the Moodle resources so students can only open them once you release them.
+     Chapter numbers are as they appear in the notes (8 = discriminant analysis,
+     9 = clustering, 10 = linear models).
+     ================================================================================== -->
+<script>
+window.SOLUTION_LINKS = {
+  1:  { exercises: "", tasks: "" },
+  2:  { exercises: "", tasks: "" },
+  3:  { exercises: "", tasks: "" },
+  4:  { exercises: "", tasks: "" },
+  5:  { exercises: "", tasks: "" },
+  6:  { exercises: "", tasks: "" },
+  7:  { exercises: "", tasks: "" },
+  8:  { exercises: "", tasks: "" },
+  9:  { exercises: "", tasks: "" },
+  10: { exercises: "", tasks: "" }
+};
+</script>
+<!-- Styles the "Exercises" and "Computer tasks" sections: each numbered question becomes a
+     card with a number badge, bulleted sub-questions become numbered parts (i), (ii), ...,
+     and the empty <br> spacer paragraphs are removed. -->
+<script>
+(function () {
+  function style() {
+    document.querySelectorAll('section.normal .section.level2, section.normal div.section').forEach(function (sec) {
+      if (sec.dataset.ex) return;
+      var h = sec.querySelector(':scope > h2, :scope > h1');
+      if (!h) return;
+      var t = h.textContent.replace(/^[\s0-9.]+/, '').trim().toLowerCase();
+      var type = /^exercises?$/.test(t) ? 'ex-exercises' : /^computer tasks?$/.test(t) ? 'ex-tasks' : null;
+      if (!type) return;
+      sec.dataset.ex = '1';
+      sec.classList.add('ex-section', type);
+      if (type === 'ex-exercises') gather(sec);
+      addSolutionButton(sec, h, type);
+      sec.querySelectorAll(':scope > ol').forEach(function (ol) {
+        var n = ol.hasAttribute('start') ? parseInt(ol.getAttribute('start'), 10) : 1;
+        Array.prototype.forEach.call(ol.children, function (li) { if (li.tagName === 'LI') li.dataset.n = n++; });
+      });
+      sec.querySelectorAll('p').forEach(function (p) {       // drop <br></br> spacers
+        if (!p.textContent.trim() && p.querySelector('br') && !p.querySelector('img, span, a')) p.remove();
+      });
+    });
+  }
+  // Anything between question n and question n+1 that is not indented in the source (text,
+  // code, figures, sub-part lists i., ii.) ends up outside the list; move it back into question n
+  // so it sits inside that question's card. Bullet lists moved this way stay as plain bullets.
+  function isQuestionList(el) {
+    if (el.tagName !== 'OL') return false;
+    var t = (el.getAttribute('type') || '') + ' ' + (el.getAttribute('style') || '');
+    return !/(^|\s)(i|I|a|A)(\s|$)|roman|alpha/.test(t);
+  }
+  function gather(sec) {
+    var last = null, kids = Array.prototype.slice.call(sec.children);
+    kids.forEach(function (el) {
+      if (/^H[1-6]$/.test(el.tagName)) { last = null; return; }
+      if (isQuestionList(el)) { last = el.lastElementChild; return; }
+      if (!last) return;
+      if (el.tagName === 'UL') el.classList.add('plain-list');
+      last.appendChild(el);
+    });
+  }
+  function addSolutionButton(sec, h, type) {
+    var ch = (h.textContent.match(/^\s*(\d+)/) || [])[1];
+    var links = (window.SOLUTION_LINKS || {})[ch] || {};
+    var url = type === 'ex-tasks' ? links.tasks : links.exercises;
+    var what = type === 'ex-tasks' ? 'computer task solutions' : 'exercise solutions';
+    var box = document.createElement('div');
+    box.className = 'sol-link';
+    if (url) {
+      box.innerHTML = '<a class="sol-btn" target="_blank" rel="noopener"></a>' +
+        '<span class="sol-note">Opens on Moodle; available once we have covered this topic.</span>';
+      var a = box.querySelector('a'); a.href = url; a.textContent = 'Chapter ' + ch + ' ' + what;
+    } else {
+      box.innerHTML = '<span class="sol-btn sol-off">Chapter ' + ch + ' ' + what + '</span>' +
+        '<span class="sol-note">Will be posted on Moodle after we cover this topic.</span>';
+    }
+    h.parentNode.insertBefore(box, h.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', style); else style();
+  if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', style);
 })();
 </script>
             </section>

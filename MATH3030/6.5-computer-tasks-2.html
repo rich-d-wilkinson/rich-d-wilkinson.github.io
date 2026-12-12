@@ -402,9 +402,9 @@ for computing the distance matrix.
 <div id="task-1-1" class="section level5 unnumbered hasAnchor">
 <h5>Task 1<a href="6.5-computer-tasks-2.html#task-1-1" class="anchor-section" aria-label="Anchor link to header"></a></h5>
 <p>The <code>eurodist</code> dataset in R gives the road distances between 21 European cities. Note that this is stored as a <code>dist</code> type of object, as outputted by the <code>dist</code> command, i.e. as the lower triangle of the distance matrix. <code>cmdscale</code> will take this directly as input.</p>
-<div class="sourceCode" id="cb220"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb220-1"><a href="6.5-computer-tasks-2.html#cb220-1" tabindex="-1"></a><span class="fu">data</span>(eurodist)</span>
-<span id="cb220-2"><a href="6.5-computer-tasks-2.html#cb220-2" tabindex="-1"></a>eurodist</span>
-<span id="cb220-3"><a href="6.5-computer-tasks-2.html#cb220-3" tabindex="-1"></a>?eurodist</span></code></pre></div>
+<div class="sourceCode" id="cb212"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb212-1"><a href="6.5-computer-tasks-2.html#cb212-1" tabindex="-1"></a><span class="fu">data</span>(eurodist)</span>
+<span id="cb212-2"><a href="6.5-computer-tasks-2.html#cb212-2" tabindex="-1"></a>eurodist</span>
+<span id="cb212-3"><a href="6.5-computer-tasks-2.html#cb212-3" tabindex="-1"></a>?eurodist</span></code></pre></div>
 <ol style="list-style-type: lower-roman">
 <li><p>Perform multidimensional scaling on this data, and find a two-dimensional set of points which has interpoint distances approximately equal to the data.</p></li>
 <li><p>Plot these coordinates and label them with the city names. Does your plot look like the map of Europe?</p></li>
@@ -430,15 +430,15 @@ cmdscale
 <div id="task-2-1" class="section level5 unnumbered hasAnchor">
 <h5>Task 2<a href="6.5-computer-tasks-2.html#task-2-1" class="anchor-section" aria-label="Anchor link to header"></a></h5>
 <p>Consider the synthetic data of 9 binary attributes on 11 cases.</p>
-<div class="sourceCode" id="cb221"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb221-1"><a href="6.5-computer-tasks-2.html#cb221-1" tabindex="-1"></a>df<span class="ot">=</span><span class="fu">structure</span>(<span class="fu">list</span>(<span class="at">a =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">b =</span> <span class="fu">c</span>(<span class="dv">0</span>, </span>
-<span id="cb221-2"><a href="6.5-computer-tasks-2.html#cb221-2" tabindex="-1"></a><span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="at">c =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, </span>
-<span id="cb221-3"><a href="6.5-computer-tasks-2.html#cb221-3" tabindex="-1"></a><span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">d =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">e =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, </span>
-<span id="cb221-4"><a href="6.5-computer-tasks-2.html#cb221-4" tabindex="-1"></a><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="at">f =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, </span>
-<span id="cb221-5"><a href="6.5-computer-tasks-2.html#cb221-5" tabindex="-1"></a><span class="dv">0</span>, <span class="dv">1</span>), <span class="at">g =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">h =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, </span>
-<span id="cb221-6"><a href="6.5-computer-tasks-2.html#cb221-6" tabindex="-1"></a><span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">i =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, </span>
-<span id="cb221-7"><a href="6.5-computer-tasks-2.html#cb221-7" tabindex="-1"></a><span class="dv">0</span>)), <span class="at">class =</span> <span class="st">&quot;data.frame&quot;</span>, <span class="at">row.names =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="sc">-</span><span class="dv">11</span><span class="dt">L</span>), <span class="at">.Names =</span> <span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, </span>
-<span id="cb221-8"><a href="6.5-computer-tasks-2.html#cb221-8" tabindex="-1"></a><span class="st">&quot;b&quot;</span>, <span class="st">&quot;c&quot;</span>, <span class="st">&quot;d&quot;</span>, <span class="st">&quot;e&quot;</span>, <span class="st">&quot;f&quot;</span>, <span class="st">&quot;g&quot;</span>, <span class="st">&quot;h&quot;</span>, <span class="st">&quot;i&quot;</span>))</span>
-<span id="cb221-9"><a href="6.5-computer-tasks-2.html#cb221-9" tabindex="-1"></a>df</span></code></pre></div>
+<div class="sourceCode" id="cb213"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb213-1"><a href="6.5-computer-tasks-2.html#cb213-1" tabindex="-1"></a>df<span class="ot">=</span><span class="fu">structure</span>(<span class="fu">list</span>(<span class="at">a =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">b =</span> <span class="fu">c</span>(<span class="dv">0</span>, </span>
+<span id="cb213-2"><a href="6.5-computer-tasks-2.html#cb213-2" tabindex="-1"></a><span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="at">c =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, </span>
+<span id="cb213-3"><a href="6.5-computer-tasks-2.html#cb213-3" tabindex="-1"></a><span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">d =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">e =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, </span>
+<span id="cb213-4"><a href="6.5-computer-tasks-2.html#cb213-4" tabindex="-1"></a><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>), <span class="at">f =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, </span>
+<span id="cb213-5"><a href="6.5-computer-tasks-2.html#cb213-5" tabindex="-1"></a><span class="dv">0</span>, <span class="dv">1</span>), <span class="at">g =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">h =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, </span>
+<span id="cb213-6"><a href="6.5-computer-tasks-2.html#cb213-6" tabindex="-1"></a><span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">i =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, </span>
+<span id="cb213-7"><a href="6.5-computer-tasks-2.html#cb213-7" tabindex="-1"></a><span class="dv">0</span>)), <span class="at">class =</span> <span class="st">&quot;data.frame&quot;</span>, <span class="at">row.names =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="sc">-</span><span class="dv">11</span><span class="dt">L</span>), <span class="at">.Names =</span> <span class="fu">c</span>(<span class="st">&quot;a&quot;</span>, </span>
+<span id="cb213-8"><a href="6.5-computer-tasks-2.html#cb213-8" tabindex="-1"></a><span class="st">&quot;b&quot;</span>, <span class="st">&quot;c&quot;</span>, <span class="st">&quot;d&quot;</span>, <span class="st">&quot;e&quot;</span>, <span class="st">&quot;f&quot;</span>, <span class="st">&quot;g&quot;</span>, <span class="st">&quot;h&quot;</span>, <span class="st">&quot;i&quot;</span>))</span>
+<span id="cb213-9"><a href="6.5-computer-tasks-2.html#cb213-9" tabindex="-1"></a>df</span></code></pre></div>
 <pre><code>##    a b c d e f g h i
 ## 1  0 0 0 1 0 0 0 1 0
 ## 2  0 0 0 0 0 0 1 0 0
@@ -462,8 +462,8 @@ cmdscale
 <!--http://www.sthda.com/english/articles/31-principal-component-methods-in-r-practical-guide/122-multidimensional-scaling-essentials-algorithms-and-r-code/
 Visualizing a correlation matrix using Multidimensional Scaling-->
 <p>In this question we will look at data from 1888 on the fertility and socio-economic status of 47 French speaking provinces in Switzerland.</p>
-<div class="sourceCode" id="cb223"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb223-1"><a href="6.5-computer-tasks-2.html#cb223-1" tabindex="-1"></a><span class="fu">data</span>(swiss)</span>
-<span id="cb223-2"><a href="6.5-computer-tasks-2.html#cb223-2" tabindex="-1"></a><span class="fu">head</span>(swiss)</span></code></pre></div>
+<div class="sourceCode" id="cb215"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb215-1"><a href="6.5-computer-tasks-2.html#cb215-1" tabindex="-1"></a><span class="fu">data</span>(swiss)</span>
+<span id="cb215-2"><a href="6.5-computer-tasks-2.html#cb215-2" tabindex="-1"></a><span class="fu">head</span>(swiss)</span></code></pre></div>
 <pre><code>##              Fertility Agriculture Examination Education Catholic
 ## Courtelary        80.2        17.0          15        12     9.96
 ## Delemont          83.1        45.1           6         9    84.84
@@ -478,15 +478,15 @@ Visualizing a correlation matrix using Multidimensional Scaling-->
 ## Moutier                  20.3
 ## Neuveville               20.6
 ## Porrentruy               26.6</code></pre>
-<div class="sourceCode" id="cb225"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb225-1"><a href="6.5-computer-tasks-2.html#cb225-1" tabindex="-1"></a>?swiss</span></code></pre></div>
+<div class="sourceCode" id="cb217"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb217-1"><a href="6.5-computer-tasks-2.html#cb217-1" tabindex="-1"></a>?swiss</span></code></pre></div>
 <p>We will use MDS to find which provinces are similar to each other.</p>
 <ol style="list-style-type: lower-roman">
 <li><p>Compute the Euclidean distance matrix for these data.</p></li>
 <li><p>Use MDS to create a 2-dimensional representation of the data and plot these points, labelling them with the province name.</p></li>
 <li><p>Use MDS to create a 3-dimensional representation of the data. You can plot this using the <code>plot3d</code> command from the <code>rgl</code> package. See, for example, <a href="https://rpubs.com/aagarwal29/179912">here</a>.</p></li>
 </ol>
-<div class="sourceCode" id="cb226"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb226-1"><a href="6.5-computer-tasks-2.html#cb226-1" tabindex="-1"></a><span class="fu">library</span>(rgl)</span>
-<span id="cb226-2"><a href="6.5-computer-tasks-2.html#cb226-2" tabindex="-1"></a><span class="fu">plot3d</span>(mds3)</span></code></pre></div>
+<div class="sourceCode" id="cb218"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb218-1"><a href="6.5-computer-tasks-2.html#cb218-1" tabindex="-1"></a><span class="fu">library</span>(rgl)</span>
+<span id="cb218-2"><a href="6.5-computer-tasks-2.html#cb218-2" tabindex="-1"></a><span class="fu">plot3d</span>(mds3)</span></code></pre></div>
 <ol start="4" style="list-style-type: lower-roman">
 <li>MDS can be also used to reveal a hidden pattern in a correlation matrix. Find the correlation matrix, <span class="math inline">\(\mathbf R\)</span>, of the swiss data. Perform MDS using <span class="math inline">\(1-\mathbf R\)</span> as the distance matrix and plot the results. Positively correlated covariates are close together on the same side of the plot.</li>
 </ol>
@@ -767,6 +767,94 @@ img[src*="nfographic"] { cursor: zoom-in; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy); else tidy();
   if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', tidy);
+})();
+</script>
+<!-- ==================================================================================
+     LINKS TO THE SOLUTIONS ON MOODLE
+     Put the Moodle link for each chapter's exercise solutions and computer-task solutions
+     below (copy the link of the Moodle file resource). Leave a link as "" until it exists:
+     the button then says the solutions will be posted later. Set "Restrict access" dates
+     on the Moodle resources so students can only open them once you release them.
+     Chapter numbers are as they appear in the notes (8 = discriminant analysis,
+     9 = clustering, 10 = linear models).
+     ================================================================================== -->
+<script>
+window.SOLUTION_LINKS = {
+  1:  { exercises: "", tasks: "" },
+  2:  { exercises: "", tasks: "" },
+  3:  { exercises: "", tasks: "" },
+  4:  { exercises: "", tasks: "" },
+  5:  { exercises: "", tasks: "" },
+  6:  { exercises: "", tasks: "" },
+  7:  { exercises: "", tasks: "" },
+  8:  { exercises: "", tasks: "" },
+  9:  { exercises: "", tasks: "" },
+  10: { exercises: "", tasks: "" }
+};
+</script>
+<!-- Styles the "Exercises" and "Computer tasks" sections: each numbered question becomes a
+     card with a number badge, bulleted sub-questions become numbered parts (i), (ii), ...,
+     and the empty <br> spacer paragraphs are removed. -->
+<script>
+(function () {
+  function style() {
+    document.querySelectorAll('section.normal .section.level2, section.normal div.section').forEach(function (sec) {
+      if (sec.dataset.ex) return;
+      var h = sec.querySelector(':scope > h2, :scope > h1');
+      if (!h) return;
+      var t = h.textContent.replace(/^[\s0-9.]+/, '').trim().toLowerCase();
+      var type = /^exercises?$/.test(t) ? 'ex-exercises' : /^computer tasks?$/.test(t) ? 'ex-tasks' : null;
+      if (!type) return;
+      sec.dataset.ex = '1';
+      sec.classList.add('ex-section', type);
+      if (type === 'ex-exercises') gather(sec);
+      addSolutionButton(sec, h, type);
+      sec.querySelectorAll(':scope > ol').forEach(function (ol) {
+        var n = ol.hasAttribute('start') ? parseInt(ol.getAttribute('start'), 10) : 1;
+        Array.prototype.forEach.call(ol.children, function (li) { if (li.tagName === 'LI') li.dataset.n = n++; });
+      });
+      sec.querySelectorAll('p').forEach(function (p) {       // drop <br></br> spacers
+        if (!p.textContent.trim() && p.querySelector('br') && !p.querySelector('img, span, a')) p.remove();
+      });
+    });
+  }
+  // Anything between question n and question n+1 that is not indented in the source (text,
+  // code, figures, sub-part lists i., ii.) ends up outside the list; move it back into question n
+  // so it sits inside that question's card. Bullet lists moved this way stay as plain bullets.
+  function isQuestionList(el) {
+    if (el.tagName !== 'OL') return false;
+    var t = (el.getAttribute('type') || '') + ' ' + (el.getAttribute('style') || '');
+    return !/(^|\s)(i|I|a|A)(\s|$)|roman|alpha/.test(t);
+  }
+  function gather(sec) {
+    var last = null, kids = Array.prototype.slice.call(sec.children);
+    kids.forEach(function (el) {
+      if (/^H[1-6]$/.test(el.tagName)) { last = null; return; }
+      if (isQuestionList(el)) { last = el.lastElementChild; return; }
+      if (!last) return;
+      if (el.tagName === 'UL') el.classList.add('plain-list');
+      last.appendChild(el);
+    });
+  }
+  function addSolutionButton(sec, h, type) {
+    var ch = (h.textContent.match(/^\s*(\d+)/) || [])[1];
+    var links = (window.SOLUTION_LINKS || {})[ch] || {};
+    var url = type === 'ex-tasks' ? links.tasks : links.exercises;
+    var what = type === 'ex-tasks' ? 'computer task solutions' : 'exercise solutions';
+    var box = document.createElement('div');
+    box.className = 'sol-link';
+    if (url) {
+      box.innerHTML = '<a class="sol-btn" target="_blank" rel="noopener"></a>' +
+        '<span class="sol-note">Opens on Moodle; available once we have covered this topic.</span>';
+      var a = box.querySelector('a'); a.href = url; a.textContent = 'Chapter ' + ch + ' ' + what;
+    } else {
+      box.innerHTML = '<span class="sol-btn sol-off">Chapter ' + ch + ' ' + what + '</span>' +
+        '<span class="sol-note">Will be posted on Moodle after we cover this topic.</span>';
+    }
+    h.parentNode.insertBefore(box, h.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', style); else style();
+  if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', style);
 })();
 </script>
             </section>

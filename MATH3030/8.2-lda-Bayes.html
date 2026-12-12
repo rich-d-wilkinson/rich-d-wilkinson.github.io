@@ -454,23 +454,23 @@ where the <span class="math inline">\(s\)</span> subscript gives the values for 
 and
 <span class="math display">\[\hat{\mathbf a} = \widehat{\boldsymbol{\Sigma}}^{-1} (\hat{{\boldsymbol{\mu}}}_s - \hat{{\boldsymbol{\mu}}}_v) = \begin{pmatrix}5.29&amp;-4.12 \\-4.12&amp;11.3 \\\end{pmatrix} \begin{pmatrix}-1.58 \\0.454 \\\end{pmatrix} = \begin{pmatrix}-10.235 \\11.64 \\\end{pmatrix}.\]</span></p>
 <p>We can find these values in R as follows:</p>
-<div class="sourceCode" id="cb249"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb249-1"><a href="8.2-lda-Bayes.html#cb249-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb249-2"><a href="8.2-lda-Bayes.html#cb249-2" tabindex="-1"></a><span class="co"># select two measurements and two species</span></span>
-<span id="cb249-3"><a href="8.2-lda-Bayes.html#cb249-3" tabindex="-1"></a>iris3 <span class="ot">&lt;-</span> iris <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(Species <span class="sc">!=</span> <span class="st">&quot;versicolor&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb249-4"><a href="8.2-lda-Bayes.html#cb249-4" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(Sepal.Length, Sepal.Width, Species)</span>
-<span id="cb249-5"><a href="8.2-lda-Bayes.html#cb249-5" tabindex="-1"></a></span>
-<span id="cb249-6"><a href="8.2-lda-Bayes.html#cb249-6" tabindex="-1"></a>S_vir <span class="ot">=</span> iris3 <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(Species<span class="sc">==</span><span class="st">&quot;virginica&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb249-7"><a href="8.2-lda-Bayes.html#cb249-7" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(Sepal.Length, Sepal.Width) <span class="sc">%&gt;%</span> </span>
-<span id="cb249-8"><a href="8.2-lda-Bayes.html#cb249-8" tabindex="-1"></a>  cov</span>
-<span id="cb249-9"><a href="8.2-lda-Bayes.html#cb249-9" tabindex="-1"></a>S_set <span class="ot">=</span> iris3 <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(Species<span class="sc">==</span><span class="st">&quot;setosa&quot;</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb249-10"><a href="8.2-lda-Bayes.html#cb249-10" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(Sepal.Length, Sepal.Width) <span class="sc">%&gt;%</span> </span>
-<span id="cb249-11"><a href="8.2-lda-Bayes.html#cb249-11" tabindex="-1"></a>  cov</span>
-<span id="cb249-12"><a href="8.2-lda-Bayes.html#cb249-12" tabindex="-1"></a>S_u <span class="ot">=</span> (<span class="dv">49</span><span class="sc">*</span>S_vir<span class="sc">+</span><span class="dv">49</span><span class="sc">*</span>S_set)<span class="sc">/</span><span class="dv">98</span></span>
-<span id="cb249-13"><a href="8.2-lda-Bayes.html#cb249-13" tabindex="-1"></a></span>
-<span id="cb249-14"><a href="8.2-lda-Bayes.html#cb249-14" tabindex="-1"></a></span>
-<span id="cb249-15"><a href="8.2-lda-Bayes.html#cb249-15" tabindex="-1"></a><span class="co"># Or more easily using a package</span></span>
-<span id="cb249-16"><a href="8.2-lda-Bayes.html#cb249-16" tabindex="-1"></a><span class="fu">library</span>(vcvComp)</span>
-<span id="cb249-17"><a href="8.2-lda-Bayes.html#cb249-17" tabindex="-1"></a>S_u <span class="ot">=</span> <span class="fu">cov.W</span>(iris3[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], iris3[,<span class="dv">3</span>], <span class="at">weighted=</span><span class="cn">TRUE</span>) </span></code></pre></div>
+<div class="sourceCode" id="cb241"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb241-1"><a href="8.2-lda-Bayes.html#cb241-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb241-2"><a href="8.2-lda-Bayes.html#cb241-2" tabindex="-1"></a><span class="co"># select two measurements and two species</span></span>
+<span id="cb241-3"><a href="8.2-lda-Bayes.html#cb241-3" tabindex="-1"></a>iris3 <span class="ot">&lt;-</span> iris <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(Species <span class="sc">!=</span> <span class="st">&quot;versicolor&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb241-4"><a href="8.2-lda-Bayes.html#cb241-4" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(Sepal.Length, Sepal.Width, Species)</span>
+<span id="cb241-5"><a href="8.2-lda-Bayes.html#cb241-5" tabindex="-1"></a></span>
+<span id="cb241-6"><a href="8.2-lda-Bayes.html#cb241-6" tabindex="-1"></a>S_vir <span class="ot">=</span> iris3 <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(Species<span class="sc">==</span><span class="st">&quot;virginica&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb241-7"><a href="8.2-lda-Bayes.html#cb241-7" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(Sepal.Length, Sepal.Width) <span class="sc">%&gt;%</span> </span>
+<span id="cb241-8"><a href="8.2-lda-Bayes.html#cb241-8" tabindex="-1"></a>  cov</span>
+<span id="cb241-9"><a href="8.2-lda-Bayes.html#cb241-9" tabindex="-1"></a>S_set <span class="ot">=</span> iris3 <span class="sc">%&gt;%</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(Species<span class="sc">==</span><span class="st">&quot;setosa&quot;</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb241-10"><a href="8.2-lda-Bayes.html#cb241-10" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(Sepal.Length, Sepal.Width) <span class="sc">%&gt;%</span> </span>
+<span id="cb241-11"><a href="8.2-lda-Bayes.html#cb241-11" tabindex="-1"></a>  cov</span>
+<span id="cb241-12"><a href="8.2-lda-Bayes.html#cb241-12" tabindex="-1"></a>S_u <span class="ot">=</span> (<span class="dv">49</span><span class="sc">*</span>S_vir<span class="sc">+</span><span class="dv">49</span><span class="sc">*</span>S_set)<span class="sc">/</span><span class="dv">98</span></span>
+<span id="cb241-13"><a href="8.2-lda-Bayes.html#cb241-13" tabindex="-1"></a></span>
+<span id="cb241-14"><a href="8.2-lda-Bayes.html#cb241-14" tabindex="-1"></a></span>
+<span id="cb241-15"><a href="8.2-lda-Bayes.html#cb241-15" tabindex="-1"></a><span class="co"># Or more easily using a package</span></span>
+<span id="cb241-16"><a href="8.2-lda-Bayes.html#cb241-16" tabindex="-1"></a><span class="fu">library</span>(vcvComp)</span>
+<span id="cb241-17"><a href="8.2-lda-Bayes.html#cb241-17" tabindex="-1"></a>S_u <span class="ot">=</span> <span class="fu">cov.W</span>(iris3[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], iris3[,<span class="dv">3</span>], <span class="at">weighted=</span><span class="cn">TRUE</span>) </span></code></pre></div>
 <p>The sample ML discriminant rule allocates a new observation <span class="math inline">\(\mathbf x= (x_1, x_2)^\top\)</span> to <span class="math inline">\(\Pi_{\mbox{setosa}}\)</span> if and only if
 <span class="math display">\[ \hat{\mathbf a}^\top (\mathbf x- \hat{\mathbf h}) = \begin{pmatrix}-10.235&amp;11.64 \\\end{pmatrix} \begin{pmatrix} x_1 - 5.797 \\ x_2 - 3.201 \end{pmatrix} &gt; 0.\]</span></p>
 <p>If we draw on the line defined by
@@ -483,12 +483,12 @@ we can see this line clearly separates the two species of iris.</p>
 <p><span class="math display">\[ \hat{\mathbf a}^\top (\mathbf x- \hat{\mathbf h}) = \begin{pmatrix}-10.235&amp;11.64 \\\end{pmatrix} \begin{pmatrix} 5.8 - 5.797 \\ 2.5 - 3.201 \end{pmatrix} =-8.191 &lt; 0,\]</span>
 and so we would allocate this iris to the virginica population, <span class="math inline">\(\Pi_{virginica}\)</span>.</p>
 <p>As you would expect, there is an R command to do this for us: <code>lda</code> (for Linear Discriminant Analysis). This is in the <code>MASS</code> R package.</p>
-<div class="sourceCode" id="cb250"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb250-1"><a href="8.2-lda-Bayes.html#cb250-1" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
-<span id="cb250-2"><a href="8.2-lda-Bayes.html#cb250-2" tabindex="-1"></a>iris.lda1 <span class="ot">&lt;-</span> <span class="fu">lda</span>(Species <span class="sc">~</span> ., iris3)</span>
-<span id="cb250-3"><a href="8.2-lda-Bayes.html#cb250-3" tabindex="-1"></a></span>
-<span id="cb250-4"><a href="8.2-lda-Bayes.html#cb250-4" tabindex="-1"></a><span class="co"># lda(Species ~ Sepal.Length+Sepal.Width, iris3) </span></span>
-<span id="cb250-5"><a href="8.2-lda-Bayes.html#cb250-5" tabindex="-1"></a>  <span class="co">#  does the same thing</span></span>
-<span id="cb250-6"><a href="8.2-lda-Bayes.html#cb250-6" tabindex="-1"></a>iris.lda1</span></code></pre></div>
+<div class="sourceCode" id="cb242"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb242-1"><a href="8.2-lda-Bayes.html#cb242-1" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
+<span id="cb242-2"><a href="8.2-lda-Bayes.html#cb242-2" tabindex="-1"></a>iris.lda1 <span class="ot">&lt;-</span> <span class="fu">lda</span>(Species <span class="sc">~</span> ., iris3)</span>
+<span id="cb242-3"><a href="8.2-lda-Bayes.html#cb242-3" tabindex="-1"></a></span>
+<span id="cb242-4"><a href="8.2-lda-Bayes.html#cb242-4" tabindex="-1"></a><span class="co"># lda(Species ~ Sepal.Length+Sepal.Width, iris3) </span></span>
+<span id="cb242-5"><a href="8.2-lda-Bayes.html#cb242-5" tabindex="-1"></a>  <span class="co">#  does the same thing</span></span>
+<span id="cb242-6"><a href="8.2-lda-Bayes.html#cb242-6" tabindex="-1"></a>iris.lda1</span></code></pre></div>
 <pre><code>## Call:
 ## lda(Species ~ ., data = iris3)
 ## 
@@ -510,8 +510,8 @@ and so we would allocate this iris to the virginica population, <span class="mat
 <span class="math display">\[\hat{\pi}_s = \frac{1}{2}, \quad \hat{\pi}_v = \frac{1}{2}\]</span>
 as there were 50 irises from each population in the training data.</p>
 <p>We can use the <code>predict</code> command to predict the species for a new observation <span class="math inline">\(\mathbf x\)</span>. Using the example from before of an iris with a sepal length of 5.8 and a sepal width of 2.5 we find the Bayes classifier predicts this is a virginica iris.</p>
-<div class="sourceCode" id="cb252"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb252-1"><a href="8.2-lda-Bayes.html#cb252-1" tabindex="-1"></a>irisnew <span class="ot">=</span> <span class="fu">data.frame</span>(<span class="at">Sepal.Length=</span><span class="fl">5.8</span>, <span class="at">Sepal.Width=</span><span class="fl">2.5</span>)</span>
-<span id="cb252-2"><a href="8.2-lda-Bayes.html#cb252-2" tabindex="-1"></a><span class="fu">predict</span>(iris.lda1,irisnew)</span></code></pre></div>
+<div class="sourceCode" id="cb244"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb244-1"><a href="8.2-lda-Bayes.html#cb244-1" tabindex="-1"></a>irisnew <span class="ot">=</span> <span class="fu">data.frame</span>(<span class="at">Sepal.Length=</span><span class="fl">5.8</span>, <span class="at">Sepal.Width=</span><span class="fl">2.5</span>)</span>
+<span id="cb244-2"><a href="8.2-lda-Bayes.html#cb244-2" tabindex="-1"></a><span class="fu">predict</span>(iris.lda1,irisnew)</span></code></pre></div>
 <pre><code>## $class
 ## [1] virginica
 ## Levels: setosa versicolor virginica
@@ -529,8 +529,8 @@ with the parameter estimates substituted for the unknown parameters.</p>
 <div id="using-the-entire-dataset" class="section level4 unnumbered hasAnchor">
 <h4>Using the entire dataset<a href="8.2-lda-Bayes.html#using-the-entire-dataset" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>Let’s now use all 150 observations (with three populations: setosa, virginica, versicolor), and all four measurements.</p>
-<div class="sourceCode" id="cb254"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb254-1"><a href="8.2-lda-Bayes.html#cb254-1" tabindex="-1"></a>lda.iris <span class="ot">&lt;-</span> <span class="fu">lda</span>(Species <span class="sc">~</span> .,iris)</span>
-<span id="cb254-2"><a href="8.2-lda-Bayes.html#cb254-2" tabindex="-1"></a>lda.iris </span></code></pre></div>
+<div class="sourceCode" id="cb246"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb246-1"><a href="8.2-lda-Bayes.html#cb246-1" tabindex="-1"></a>lda.iris <span class="ot">&lt;-</span> <span class="fu">lda</span>(Species <span class="sc">~</span> .,iris)</span>
+<span id="cb246-2"><a href="8.2-lda-Bayes.html#cb246-2" tabindex="-1"></a>lda.iris </span></code></pre></div>
 <pre><code>## Call:
 ## lda(Species ~ ., data = iris)
 ## 
@@ -555,13 +555,13 @@ with the parameter estimates substituted for the unknown parameters.</p>
 ##    LD1    LD2 
 ## 0.9912 0.0088</code></pre>
 <p>We will delay discussion of what the reported coefficients mean, and how to visualize LDA, until after we have seen Fisher’s linear discriminant analysis in the next section. But we can use the <code>klaR</code> package to visualize a little of what LDA does. The <code>partimat</code> command provides an array of figures that show the discriminant regions based on every combination of two variables (i.e., it does LDA for each pair of variables).</p>
-<div class="sourceCode" id="cb256"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb256-1"><a href="8.2-lda-Bayes.html#cb256-1" tabindex="-1"></a><span class="fu">library</span>(klaR)</span>
-<span id="cb256-2"><a href="8.2-lda-Bayes.html#cb256-2" tabindex="-1"></a><span class="fu">library</span>(plyr)</span>
-<span id="cb256-3"><a href="8.2-lda-Bayes.html#cb256-3" tabindex="-1"></a>Species_new<span class="ot">=</span> <span class="fu">revalue</span>(iris<span class="sc">$</span>Species, <span class="fu">c</span>(<span class="st">&quot;versicolor&quot;</span><span class="ot">=</span><span class="st">&quot;color&quot;</span>))</span>
-<span id="cb256-4"><a href="8.2-lda-Bayes.html#cb256-4" tabindex="-1"></a></span>
-<span id="cb256-5"><a href="8.2-lda-Bayes.html#cb256-5" tabindex="-1"></a><span class="fu">partimat</span>(Species_new <span class="sc">~</span> Sepal.Length <span class="sc">+</span> Sepal.Width <span class="sc">+</span> Petal.Length </span>
-<span id="cb256-6"><a href="8.2-lda-Bayes.html#cb256-6" tabindex="-1"></a>         <span class="sc">+</span> Petal.Width,</span>
-<span id="cb256-7"><a href="8.2-lda-Bayes.html#cb256-7" tabindex="-1"></a>         <span class="at">data=</span>iris, <span class="at">method=</span><span class="st">&quot;lda&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb248"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb248-1"><a href="8.2-lda-Bayes.html#cb248-1" tabindex="-1"></a><span class="fu">library</span>(klaR)</span>
+<span id="cb248-2"><a href="8.2-lda-Bayes.html#cb248-2" tabindex="-1"></a><span class="fu">library</span>(plyr)</span>
+<span id="cb248-3"><a href="8.2-lda-Bayes.html#cb248-3" tabindex="-1"></a>Species_new<span class="ot">=</span> <span class="fu">revalue</span>(iris<span class="sc">$</span>Species, <span class="fu">c</span>(<span class="st">&quot;versicolor&quot;</span><span class="ot">=</span><span class="st">&quot;color&quot;</span>))</span>
+<span id="cb248-4"><a href="8.2-lda-Bayes.html#cb248-4" tabindex="-1"></a></span>
+<span id="cb248-5"><a href="8.2-lda-Bayes.html#cb248-5" tabindex="-1"></a><span class="fu">partimat</span>(Species_new <span class="sc">~</span> Sepal.Length <span class="sc">+</span> Sepal.Width <span class="sc">+</span> Petal.Length </span>
+<span id="cb248-6"><a href="8.2-lda-Bayes.html#cb248-6" tabindex="-1"></a>         <span class="sc">+</span> Petal.Width,</span>
+<span id="cb248-7"><a href="8.2-lda-Bayes.html#cb248-7" tabindex="-1"></a>         <span class="at">data=</span>iris, <span class="at">method=</span><span class="st">&quot;lda&quot;</span>)</span></code></pre></div>
 <p><img src="09-lda_files/figure-html/unnamed-chunk-15-1.png" width="672" /></p>
 <p>Note that I renamed the <em>versicolor</em> species as <em>color</em> so that the different species appear more clearly in the plots.</p>
 </div>
@@ -577,32 +577,32 @@ d(\mathbf x)=\arg\max_k \left(-\frac{1}{2} \log |\boldsymbol{\Sigma}_k| - \frac{
 <div id="iris-example-continued" class="section level4 hasAnchor" number="8.2.2.1">
 <h4><span class="header-section-number">8.2.2.1</span> Iris example continued<a href="8.2-lda-Bayes.html#iris-example-continued" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>The <code>qda</code> function in the <code>MASS</code> package implements quadratic discriminant analysis.</p>
-<div class="sourceCode" id="cb257"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb257-1"><a href="8.2-lda-Bayes.html#cb257-1" tabindex="-1"></a>qda.iris <span class="ot">&lt;-</span> <span class="fu">qda</span>(Species_new <span class="sc">~</span> Sepal.Length <span class="sc">+</span> Sepal.Width <span class="sc">+</span> Petal.Length </span>
-<span id="cb257-2"><a href="8.2-lda-Bayes.html#cb257-2" tabindex="-1"></a>                <span class="sc">+</span> Petal.Width, iris)</span></code></pre></div>
+<div class="sourceCode" id="cb249"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb249-1"><a href="8.2-lda-Bayes.html#cb249-1" tabindex="-1"></a>qda.iris <span class="ot">&lt;-</span> <span class="fu">qda</span>(Species_new <span class="sc">~</span> Sepal.Length <span class="sc">+</span> Sepal.Width <span class="sc">+</span> Petal.Length </span>
+<span id="cb249-2"><a href="8.2-lda-Bayes.html#cb249-2" tabindex="-1"></a>                <span class="sc">+</span> Petal.Width, iris)</span></code></pre></div>
 <p>We can again use the <code>partimat</code> command to look at the decision boundaries if we do QDA for each pair of variables in turn.</p>
-<div class="sourceCode" id="cb258"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb258-1"><a href="8.2-lda-Bayes.html#cb258-1" tabindex="-1"></a><span class="fu">partimat</span>(Species <span class="sc">~</span> Sepal.Length <span class="sc">+</span> Sepal.Width <span class="sc">+</span> Petal.Length <span class="sc">+</span> </span>
-<span id="cb258-2"><a href="8.2-lda-Bayes.html#cb258-2" tabindex="-1"></a>           Petal.Width,         <span class="at">data=</span>iris, <span class="at">method=</span><span class="st">&quot;qda&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb250"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb250-1"><a href="8.2-lda-Bayes.html#cb250-1" tabindex="-1"></a><span class="fu">partimat</span>(Species <span class="sc">~</span> Sepal.Length <span class="sc">+</span> Sepal.Width <span class="sc">+</span> Petal.Length <span class="sc">+</span> </span>
+<span id="cb250-2"><a href="8.2-lda-Bayes.html#cb250-2" tabindex="-1"></a>           Petal.Width,         <span class="at">data=</span>iris, <span class="at">method=</span><span class="st">&quot;qda&quot;</span>)</span></code></pre></div>
 <p><img src="09-lda_files/figure-html/qda-1.png" width="672" /></p>
 </div>
 </div>
 <div id="prediction-accuracy" class="section level3 hasAnchor" number="8.2.3">
 <h3><span class="header-section-number">8.2.3</span> Prediction accuracy<a href="8.2-lda-Bayes.html#prediction-accuracy" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>To assess the predictive accuracy of our discriminant rules, we often split the data into two parts, a <strong>training set</strong>, and a <strong>test set</strong>. Let’s do this randomly by choosing 100 of the irises to be in our training set, and use the other 50 irises in the test set. We will then train the classifiers on the training set, and predict the species labels for test dataset. We can then count how many predictions were correct.</p>
-<div class="sourceCode" id="cb259"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb259-1"><a href="8.2-lda-Bayes.html#cb259-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
-<span id="cb259-2"><a href="8.2-lda-Bayes.html#cb259-2" tabindex="-1"></a>test.ind <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">150</span>, <span class="at">size=</span><span class="dv">50</span>)</span>
-<span id="cb259-3"><a href="8.2-lda-Bayes.html#cb259-3" tabindex="-1"></a>iris.test <span class="ot">&lt;-</span> iris[test.ind,]</span>
-<span id="cb259-4"><a href="8.2-lda-Bayes.html#cb259-4" tabindex="-1"></a>iris.train <span class="ot">&lt;-</span> iris[<span class="sc">-</span>test.ind,]</span>
-<span id="cb259-5"><a href="8.2-lda-Bayes.html#cb259-5" tabindex="-1"></a></span>
-<span id="cb259-6"><a href="8.2-lda-Bayes.html#cb259-6" tabindex="-1"></a>lda1 <span class="ot">&lt;-</span> <span class="fu">lda</span>(Species<span class="sc">~</span>., iris.train)</span>
-<span id="cb259-7"><a href="8.2-lda-Bayes.html#cb259-7" tabindex="-1"></a>qda1 <span class="ot">&lt;-</span> <span class="fu">qda</span>(Species<span class="sc">~</span>., iris.train)</span>
-<span id="cb259-8"><a href="8.2-lda-Bayes.html#cb259-8" tabindex="-1"></a>test.ldapred <span class="ot">&lt;-</span> <span class="fu">predict</span>(lda1, iris.test)</span>
-<span id="cb259-9"><a href="8.2-lda-Bayes.html#cb259-9" tabindex="-1"></a>test.qdapred <span class="ot">&lt;-</span> <span class="fu">predict</span>(qda1, iris.test)</span>
-<span id="cb259-10"><a href="8.2-lda-Bayes.html#cb259-10" tabindex="-1"></a>(lda.accuracy <span class="ot">&lt;-</span> <span class="fu">sum</span>(test.ldapred<span class="sc">$</span>class<span class="sc">==</span>iris.test<span class="sc">$</span>Species)<span class="sc">/</span><span class="dv">50</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb251"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb251-1"><a href="8.2-lda-Bayes.html#cb251-1" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2</span>)</span>
+<span id="cb251-2"><a href="8.2-lda-Bayes.html#cb251-2" tabindex="-1"></a>test.ind <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">150</span>, <span class="at">size=</span><span class="dv">50</span>)</span>
+<span id="cb251-3"><a href="8.2-lda-Bayes.html#cb251-3" tabindex="-1"></a>iris.test <span class="ot">&lt;-</span> iris[test.ind,]</span>
+<span id="cb251-4"><a href="8.2-lda-Bayes.html#cb251-4" tabindex="-1"></a>iris.train <span class="ot">&lt;-</span> iris[<span class="sc">-</span>test.ind,]</span>
+<span id="cb251-5"><a href="8.2-lda-Bayes.html#cb251-5" tabindex="-1"></a></span>
+<span id="cb251-6"><a href="8.2-lda-Bayes.html#cb251-6" tabindex="-1"></a>lda1 <span class="ot">&lt;-</span> <span class="fu">lda</span>(Species<span class="sc">~</span>., iris.train)</span>
+<span id="cb251-7"><a href="8.2-lda-Bayes.html#cb251-7" tabindex="-1"></a>qda1 <span class="ot">&lt;-</span> <span class="fu">qda</span>(Species<span class="sc">~</span>., iris.train)</span>
+<span id="cb251-8"><a href="8.2-lda-Bayes.html#cb251-8" tabindex="-1"></a>test.ldapred <span class="ot">&lt;-</span> <span class="fu">predict</span>(lda1, iris.test)</span>
+<span id="cb251-9"><a href="8.2-lda-Bayes.html#cb251-9" tabindex="-1"></a>test.qdapred <span class="ot">&lt;-</span> <span class="fu">predict</span>(qda1, iris.test)</span>
+<span id="cb251-10"><a href="8.2-lda-Bayes.html#cb251-10" tabindex="-1"></a>(lda.accuracy <span class="ot">&lt;-</span> <span class="fu">sum</span>(test.ldapred<span class="sc">$</span>class<span class="sc">==</span>iris.test<span class="sc">$</span>Species)<span class="sc">/</span><span class="dv">50</span>)</span></code></pre></div>
 <pre><code>## [1] 0.98</code></pre>
-<div class="sourceCode" id="cb261"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb261-1"><a href="8.2-lda-Bayes.html#cb261-1" tabindex="-1"></a>(qda.accuracy <span class="ot">&lt;-</span> <span class="fu">sum</span>(test.qdapred<span class="sc">$</span>class<span class="sc">==</span>iris.test<span class="sc">$</span>Species)<span class="sc">/</span><span class="dv">50</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb253"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb253-1"><a href="8.2-lda-Bayes.html#cb253-1" tabindex="-1"></a>(qda.accuracy <span class="ot">&lt;-</span> <span class="fu">sum</span>(test.qdapred<span class="sc">$</span>class<span class="sc">==</span>iris.test<span class="sc">$</span>Species)<span class="sc">/</span><span class="dv">50</span>)</span></code></pre></div>
 <pre><code>## [1] 0.98</code></pre>
 <p>So in this case we find that LDA and QDA both have an accuracy of 98%, which is the result of a single wrong prediction. We can see more clearly what has gone wrong by using the <code>table</code> command.</p>
-<div class="sourceCode" id="cb263"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb263-1"><a href="8.2-lda-Bayes.html#cb263-1" tabindex="-1"></a><span class="fu">table</span>(iris.test<span class="sc">$</span>Species, test.ldapred<span class="sc">$</span>class)</span></code></pre></div>
+<div class="sourceCode" id="cb255"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb255-1"><a href="8.2-lda-Bayes.html#cb255-1" tabindex="-1"></a><span class="fu">table</span>(iris.test<span class="sc">$</span>Species, test.ldapred<span class="sc">$</span>class)</span></code></pre></div>
 <pre><code>##             
 ##              setosa versicolor virginica
 ##   setosa         17          0         0
@@ -880,6 +880,94 @@ img[src*="nfographic"] { cursor: zoom-in; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy); else tidy();
   if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', tidy);
+})();
+</script>
+<!-- ==================================================================================
+     LINKS TO THE SOLUTIONS ON MOODLE
+     Put the Moodle link for each chapter's exercise solutions and computer-task solutions
+     below (copy the link of the Moodle file resource). Leave a link as "" until it exists:
+     the button then says the solutions will be posted later. Set "Restrict access" dates
+     on the Moodle resources so students can only open them once you release them.
+     Chapter numbers are as they appear in the notes (8 = discriminant analysis,
+     9 = clustering, 10 = linear models).
+     ================================================================================== -->
+<script>
+window.SOLUTION_LINKS = {
+  1:  { exercises: "", tasks: "" },
+  2:  { exercises: "", tasks: "" },
+  3:  { exercises: "", tasks: "" },
+  4:  { exercises: "", tasks: "" },
+  5:  { exercises: "", tasks: "" },
+  6:  { exercises: "", tasks: "" },
+  7:  { exercises: "", tasks: "" },
+  8:  { exercises: "", tasks: "" },
+  9:  { exercises: "", tasks: "" },
+  10: { exercises: "", tasks: "" }
+};
+</script>
+<!-- Styles the "Exercises" and "Computer tasks" sections: each numbered question becomes a
+     card with a number badge, bulleted sub-questions become numbered parts (i), (ii), ...,
+     and the empty <br> spacer paragraphs are removed. -->
+<script>
+(function () {
+  function style() {
+    document.querySelectorAll('section.normal .section.level2, section.normal div.section').forEach(function (sec) {
+      if (sec.dataset.ex) return;
+      var h = sec.querySelector(':scope > h2, :scope > h1');
+      if (!h) return;
+      var t = h.textContent.replace(/^[\s0-9.]+/, '').trim().toLowerCase();
+      var type = /^exercises?$/.test(t) ? 'ex-exercises' : /^computer tasks?$/.test(t) ? 'ex-tasks' : null;
+      if (!type) return;
+      sec.dataset.ex = '1';
+      sec.classList.add('ex-section', type);
+      if (type === 'ex-exercises') gather(sec);
+      addSolutionButton(sec, h, type);
+      sec.querySelectorAll(':scope > ol').forEach(function (ol) {
+        var n = ol.hasAttribute('start') ? parseInt(ol.getAttribute('start'), 10) : 1;
+        Array.prototype.forEach.call(ol.children, function (li) { if (li.tagName === 'LI') li.dataset.n = n++; });
+      });
+      sec.querySelectorAll('p').forEach(function (p) {       // drop <br></br> spacers
+        if (!p.textContent.trim() && p.querySelector('br') && !p.querySelector('img, span, a')) p.remove();
+      });
+    });
+  }
+  // Anything between question n and question n+1 that is not indented in the source (text,
+  // code, figures, sub-part lists i., ii.) ends up outside the list; move it back into question n
+  // so it sits inside that question's card. Bullet lists moved this way stay as plain bullets.
+  function isQuestionList(el) {
+    if (el.tagName !== 'OL') return false;
+    var t = (el.getAttribute('type') || '') + ' ' + (el.getAttribute('style') || '');
+    return !/(^|\s)(i|I|a|A)(\s|$)|roman|alpha/.test(t);
+  }
+  function gather(sec) {
+    var last = null, kids = Array.prototype.slice.call(sec.children);
+    kids.forEach(function (el) {
+      if (/^H[1-6]$/.test(el.tagName)) { last = null; return; }
+      if (isQuestionList(el)) { last = el.lastElementChild; return; }
+      if (!last) return;
+      if (el.tagName === 'UL') el.classList.add('plain-list');
+      last.appendChild(el);
+    });
+  }
+  function addSolutionButton(sec, h, type) {
+    var ch = (h.textContent.match(/^\s*(\d+)/) || [])[1];
+    var links = (window.SOLUTION_LINKS || {})[ch] || {};
+    var url = type === 'ex-tasks' ? links.tasks : links.exercises;
+    var what = type === 'ex-tasks' ? 'computer task solutions' : 'exercise solutions';
+    var box = document.createElement('div');
+    box.className = 'sol-link';
+    if (url) {
+      box.innerHTML = '<a class="sol-btn" target="_blank" rel="noopener"></a>' +
+        '<span class="sol-note">Opens on Moodle; available once we have covered this topic.</span>';
+      var a = box.querySelector('a'); a.href = url; a.textContent = 'Chapter ' + ch + ' ' + what;
+    } else {
+      box.innerHTML = '<span class="sol-btn sol-off">Chapter ' + ch + ' ' + what + '</span>' +
+        '<span class="sol-note">Will be posted on Moodle after we cover this topic.</span>';
+    }
+    h.parentNode.insertBefore(box, h.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', style); else style();
+  if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', style);
 })();
 </script>
             </section>

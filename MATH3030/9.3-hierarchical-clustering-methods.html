@@ -445,11 +445,11 @@ where <span class="math inline">\(n_\mathcal{G}\)</span> and <span class="math i
 <div id="toy-example" class="section level3 hasAnchor" number="9.3.2">
 <h3><span class="header-section-number">9.3.2</span> Toy Example<a href="9.3-hierarchical-clustering-methods.html#toy-example" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Suppose we are given 5 observations with distance matrix</p>
-<div class="sourceCode" id="cb292"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb292-1"><a href="9.3-hierarchical-clustering-methods.html#cb292-1" tabindex="-1"></a>(D <span class="ot">&lt;-</span> <span class="fu">as.dist</span>(<span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,</span>
-<span id="cb292-2"><a href="9.3-hierarchical-clustering-methods.html#cb292-2" tabindex="-1"></a>                      <span class="dv">2</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,</span>
-<span id="cb292-3"><a href="9.3-hierarchical-clustering-methods.html#cb292-3" tabindex="-1"></a>                      <span class="dv">11</span>,<span class="dv">9</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,</span>
-<span id="cb292-4"><a href="9.3-hierarchical-clustering-methods.html#cb292-4" tabindex="-1"></a>                      <span class="dv">15</span>,<span class="dv">13</span>,<span class="dv">10</span>,<span class="dv">0</span>,<span class="dv">0</span>,</span>
-<span id="cb292-5"><a href="9.3-hierarchical-clustering-methods.html#cb292-5" tabindex="-1"></a>                      <span class="dv">7</span>,<span class="dv">5</span>,<span class="dv">4</span>,<span class="dv">8</span>,<span class="dv">0</span>), <span class="at">nr=</span><span class="dv">5</span>, <span class="at">byrow=</span>T)))</span></code></pre></div>
+<div class="sourceCode" id="cb284"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb284-1"><a href="9.3-hierarchical-clustering-methods.html#cb284-1" tabindex="-1"></a>(D <span class="ot">&lt;-</span> <span class="fu">as.dist</span>(<span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,</span>
+<span id="cb284-2"><a href="9.3-hierarchical-clustering-methods.html#cb284-2" tabindex="-1"></a>                      <span class="dv">2</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,</span>
+<span id="cb284-3"><a href="9.3-hierarchical-clustering-methods.html#cb284-3" tabindex="-1"></a>                      <span class="dv">11</span>,<span class="dv">9</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>,</span>
+<span id="cb284-4"><a href="9.3-hierarchical-clustering-methods.html#cb284-4" tabindex="-1"></a>                      <span class="dv">15</span>,<span class="dv">13</span>,<span class="dv">10</span>,<span class="dv">0</span>,<span class="dv">0</span>,</span>
+<span id="cb284-5"><a href="9.3-hierarchical-clustering-methods.html#cb284-5" tabindex="-1"></a>                      <span class="dv">7</span>,<span class="dv">5</span>,<span class="dv">4</span>,<span class="dv">8</span>,<span class="dv">0</span>), <span class="at">nr=</span><span class="dv">5</span>, <span class="at">byrow=</span>T)))</span></code></pre></div>
 <pre><code>##    1  2  3  4
 ## 2  2         
 ## 3 11  9      
@@ -482,16 +482,16 @@ we get the clusters <span class="math inline">\(\{1, 2\},\{3, 5\},\{4\}\)</span>
 <li>at stage 4 we join the final two clusters resulting in the single cluster <span class="math inline">\(\{1, 2, 3, 4, 5\}\)</span>.</li>
 </ul>
 <p>The <code>hclust</code> command does agglomerative clustering: we just have to specify the method to use.</p>
-<div class="sourceCode" id="cb297"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb297-1"><a href="9.3-hierarchical-clustering-methods.html#cb297-1" tabindex="-1"></a>D.sl <span class="ot">&lt;-</span><span class="fu">hclust</span>(D, <span class="at">method=</span><span class="st">&quot;single&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb289"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb289-1"><a href="9.3-hierarchical-clustering-methods.html#cb289-1" tabindex="-1"></a>D.sl <span class="ot">&lt;-</span><span class="fu">hclust</span>(D, <span class="at">method=</span><span class="st">&quot;single&quot;</span>)</span></code></pre></div>
 <p>We can use the <code>cutree</code> command to specify a given number of clusters. For example, if we want just two clusters, we can use</p>
-<div class="sourceCode" id="cb298"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb298-1"><a href="9.3-hierarchical-clustering-methods.html#cb298-1" tabindex="-1"></a><span class="fu">cutree</span>(D.sl,<span class="at">k=</span><span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb290"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb290-1"><a href="9.3-hierarchical-clustering-methods.html#cb290-1" tabindex="-1"></a><span class="fu">cutree</span>(D.sl,<span class="at">k=</span><span class="dv">2</span>)</span></code></pre></div>
 <pre><code>## [1] 1 1 1 2 1</code></pre>
 <p>This tells us that observations 1,2,3 and 5 are all in one cluster, and observation 4 in another cluster.</p>
 <p>A convenient graphical way to present the output from an agglomerative clustering method is as a <strong>dendrogram</strong>. These show the arrangement of the clusters produced at each stage. The height of each node in the plot is proportional to the value of the intergroup distance between its two daughters. The <code>plot</code> command in R automatically produces dendrograms if passed output from the <code>hclust</code>.</p>
-<div class="sourceCode" id="cb300"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb300-1"><a href="9.3-hierarchical-clustering-methods.html#cb300-1" tabindex="-1"></a><span class="fu">plot</span>(D.sl)</span></code></pre></div>
+<div class="sourceCode" id="cb292"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb292-1"><a href="9.3-hierarchical-clustering-methods.html#cb292-1" tabindex="-1"></a><span class="fu">plot</span>(D.sl)</span></code></pre></div>
 <p><img src="10-clustering_files/figure-html/unnamed-chunk-18-1.png" width="672" /></p>
 <p>An alternative to cutting the tree according to the number of clusters required, is to specify at which height to cut the tree. For example, if we cut the tree at height <span class="math inline">\(T=4.5\)</span> we get</p>
-<div class="sourceCode" id="cb301"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb301-1"><a href="9.3-hierarchical-clustering-methods.html#cb301-1" tabindex="-1"></a><span class="fu">cutree</span>(D.sl, <span class="at">h=</span><span class="fl">4.5</span>) <span class="co"># note we specify h= for height</span></span></code></pre></div>
+<div class="sourceCode" id="cb293"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb293-1"><a href="9.3-hierarchical-clustering-methods.html#cb293-1" tabindex="-1"></a><span class="fu">cutree</span>(D.sl, <span class="at">h=</span><span class="fl">4.5</span>) <span class="co"># note we specify h= for height</span></span></code></pre></div>
 <pre><code>## [1] 1 1 2 3 2</code></pre>
 <p>showing that we have clusters <span class="math inline">\(\{1,2\}, \{3,5\}, \{4\}\)</span>.</p>
 </div>
@@ -522,19 +522,19 @@ we get the clusters <span class="math inline">\(\{1, 2\},\{3, 5\},\{4\}\)</span>
 <li>at stage 4 there is a single cluster <span class="math inline">\(\{1, 2, 3, 4, 5\}\)</span>.</li>
 </ul>
 <p>The dendrogram for this is shown below. Note that complete linkage produces a different clustering if we require two clusters.</p>
-<div class="sourceCode" id="cb306"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb306-1"><a href="9.3-hierarchical-clustering-methods.html#cb306-1" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">hclust</span>(D, <span class="at">method=</span><span class="st">&quot;complete&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb298"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb298-1"><a href="9.3-hierarchical-clustering-methods.html#cb298-1" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">hclust</span>(D, <span class="at">method=</span><span class="st">&quot;complete&quot;</span>))</span></code></pre></div>
 <p><img src="10-clustering_files/figure-html/unnamed-chunk-23-1.png" width="672" /></p>
 </div>
 <div id="group-average" class="section level5 unnumbered hasAnchor">
 <h5>Group average<a href="9.3-hierarchical-clustering-methods.html#group-average" class="anchor-section" aria-label="Anchor link to header"></a></h5>
 <p>Group average clustering produces the same hierarchy of clusters as single linkage, but the nodes (points where clusters join) are at different heights in the dendrogram.</p>
-<div class="sourceCode" id="cb307"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb307-1"><a href="9.3-hierarchical-clustering-methods.html#cb307-1" tabindex="-1"></a>D.ga <span class="ot">&lt;-</span> <span class="fu">hclust</span>(D, <span class="at">method=</span><span class="st">&quot;average&quot;</span>)</span>
-<span id="cb307-2"><a href="9.3-hierarchical-clustering-methods.html#cb307-2" tabindex="-1"></a><span class="fu">plot</span>(D.ga)</span></code></pre></div>
+<div class="sourceCode" id="cb299"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb299-1"><a href="9.3-hierarchical-clustering-methods.html#cb299-1" tabindex="-1"></a>D.ga <span class="ot">&lt;-</span> <span class="fu">hclust</span>(D, <span class="at">method=</span><span class="st">&quot;average&quot;</span>)</span>
+<span id="cb299-2"><a href="9.3-hierarchical-clustering-methods.html#cb299-2" tabindex="-1"></a><span class="fu">plot</span>(D.ga)</span></code></pre></div>
 <p><img src="10-clustering_files/figure-html/unnamed-chunk-24-1.png" width="672" /></p>
 <p>If we were to cut the single linkage and group average dendrograms at a height of 6, then we find different clusters. The single linkage dendrogram cut at height 6 gives the clusters <span class="math inline">\(\{1,2,3,5\}, \{4\}\)</span> whereas the group average dendrogram gives the clusters <span class="math inline">\(\{1,2\}, \{3,5\}, \{4\}\)</span>, despite the two trees having the same topology.</p>
-<div class="sourceCode" id="cb308"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb308-1"><a href="9.3-hierarchical-clustering-methods.html#cb308-1" tabindex="-1"></a><span class="fu">cutree</span>(D.sl, <span class="at">h=</span><span class="dv">6</span>) <span class="co"># cut the tree at height 6</span></span></code></pre></div>
+<div class="sourceCode" id="cb300"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb300-1"><a href="9.3-hierarchical-clustering-methods.html#cb300-1" tabindex="-1"></a><span class="fu">cutree</span>(D.sl, <span class="at">h=</span><span class="dv">6</span>) <span class="co"># cut the tree at height 6</span></span></code></pre></div>
 <pre><code>## [1] 1 1 1 2 1</code></pre>
-<div class="sourceCode" id="cb310"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb310-1"><a href="9.3-hierarchical-clustering-methods.html#cb310-1" tabindex="-1"></a><span class="fu">cutree</span>(D.ga, <span class="at">h=</span><span class="dv">6</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb302"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb302-1"><a href="9.3-hierarchical-clustering-methods.html#cb302-1" tabindex="-1"></a><span class="fu">cutree</span>(D.ga, <span class="at">h=</span><span class="dv">6</span>)</span></code></pre></div>
 <pre><code>## [1] 1 1 2 3 2</code></pre>
 </div>
 </div>
@@ -907,6 +907,94 @@ img[src*="nfographic"] { cursor: zoom-in; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy); else tidy();
   if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', tidy);
+})();
+</script>
+<!-- ==================================================================================
+     LINKS TO THE SOLUTIONS ON MOODLE
+     Put the Moodle link for each chapter's exercise solutions and computer-task solutions
+     below (copy the link of the Moodle file resource). Leave a link as "" until it exists:
+     the button then says the solutions will be posted later. Set "Restrict access" dates
+     on the Moodle resources so students can only open them once you release them.
+     Chapter numbers are as they appear in the notes (8 = discriminant analysis,
+     9 = clustering, 10 = linear models).
+     ================================================================================== -->
+<script>
+window.SOLUTION_LINKS = {
+  1:  { exercises: "", tasks: "" },
+  2:  { exercises: "", tasks: "" },
+  3:  { exercises: "", tasks: "" },
+  4:  { exercises: "", tasks: "" },
+  5:  { exercises: "", tasks: "" },
+  6:  { exercises: "", tasks: "" },
+  7:  { exercises: "", tasks: "" },
+  8:  { exercises: "", tasks: "" },
+  9:  { exercises: "", tasks: "" },
+  10: { exercises: "", tasks: "" }
+};
+</script>
+<!-- Styles the "Exercises" and "Computer tasks" sections: each numbered question becomes a
+     card with a number badge, bulleted sub-questions become numbered parts (i), (ii), ...,
+     and the empty <br> spacer paragraphs are removed. -->
+<script>
+(function () {
+  function style() {
+    document.querySelectorAll('section.normal .section.level2, section.normal div.section').forEach(function (sec) {
+      if (sec.dataset.ex) return;
+      var h = sec.querySelector(':scope > h2, :scope > h1');
+      if (!h) return;
+      var t = h.textContent.replace(/^[\s0-9.]+/, '').trim().toLowerCase();
+      var type = /^exercises?$/.test(t) ? 'ex-exercises' : /^computer tasks?$/.test(t) ? 'ex-tasks' : null;
+      if (!type) return;
+      sec.dataset.ex = '1';
+      sec.classList.add('ex-section', type);
+      if (type === 'ex-exercises') gather(sec);
+      addSolutionButton(sec, h, type);
+      sec.querySelectorAll(':scope > ol').forEach(function (ol) {
+        var n = ol.hasAttribute('start') ? parseInt(ol.getAttribute('start'), 10) : 1;
+        Array.prototype.forEach.call(ol.children, function (li) { if (li.tagName === 'LI') li.dataset.n = n++; });
+      });
+      sec.querySelectorAll('p').forEach(function (p) {       // drop <br></br> spacers
+        if (!p.textContent.trim() && p.querySelector('br') && !p.querySelector('img, span, a')) p.remove();
+      });
+    });
+  }
+  // Anything between question n and question n+1 that is not indented in the source (text,
+  // code, figures, sub-part lists i., ii.) ends up outside the list; move it back into question n
+  // so it sits inside that question's card. Bullet lists moved this way stay as plain bullets.
+  function isQuestionList(el) {
+    if (el.tagName !== 'OL') return false;
+    var t = (el.getAttribute('type') || '') + ' ' + (el.getAttribute('style') || '');
+    return !/(^|\s)(i|I|a|A)(\s|$)|roman|alpha/.test(t);
+  }
+  function gather(sec) {
+    var last = null, kids = Array.prototype.slice.call(sec.children);
+    kids.forEach(function (el) {
+      if (/^H[1-6]$/.test(el.tagName)) { last = null; return; }
+      if (isQuestionList(el)) { last = el.lastElementChild; return; }
+      if (!last) return;
+      if (el.tagName === 'UL') el.classList.add('plain-list');
+      last.appendChild(el);
+    });
+  }
+  function addSolutionButton(sec, h, type) {
+    var ch = (h.textContent.match(/^\s*(\d+)/) || [])[1];
+    var links = (window.SOLUTION_LINKS || {})[ch] || {};
+    var url = type === 'ex-tasks' ? links.tasks : links.exercises;
+    var what = type === 'ex-tasks' ? 'computer task solutions' : 'exercise solutions';
+    var box = document.createElement('div');
+    box.className = 'sol-link';
+    if (url) {
+      box.innerHTML = '<a class="sol-btn" target="_blank" rel="noopener"></a>' +
+        '<span class="sol-note">Opens on Moodle; available once we have covered this topic.</span>';
+      var a = box.querySelector('a'); a.href = url; a.textContent = 'Chapter ' + ch + ' ' + what;
+    } else {
+      box.innerHTML = '<span class="sol-btn sol-off">Chapter ' + ch + ' ' + what + '</span>' +
+        '<span class="sol-note">Will be posted on Moodle after we cover this topic.</span>';
+    }
+    h.parentNode.insertBefore(box, h.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', style); else style();
+  if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', style);
 })();
 </script>
             </section>

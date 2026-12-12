@@ -466,12 +466,12 @@ is assumed known.</p>
 &amp;=5.84
 \end{align*}\]</span></p>
 <p>Under <span class="math inline">\(H_0\)</span>, <span class="math inline">\(\zeta^2\sim \chi^2_2\)</span>, and so the critical value is <span class="math inline">\(\chi^2_{2,0.05} = 5.991\)</span>.</p>
-<div class="sourceCode" id="cb228"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb228-1"><a href="7.4-inference-based-on-the-mvn.html#cb228-1" tabindex="-1"></a><span class="fu">qchisq</span>(<span class="fl">0.95</span>, <span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb220"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb220-1"><a href="7.4-inference-based-on-the-mvn.html#cb220-1" tabindex="-1"></a><span class="fu">qchisq</span>(<span class="fl">0.95</span>, <span class="dv">2</span>)</span></code></pre></div>
 <pre><code>## [1] 5.991465</code></pre>
 <p>The plot below shows the density of a <span class="math inline">\(\chi^2_2\)</span> random variable. The vertical red line shows the critical value, the vertical black line the observed value, and the shaded region shows the critical region. As <span class="math inline">\(\zeta^2 &lt; \chi^2_{p,0.05}\)</span> we can see that we do not reject the null hypothesis at the 5% level.</p>
 <p><img src="07-mvn_files/figure-html/unnamed-chunk-17-1.png" width="672" /></p>
 <p>The <span class="math inline">\(p\)</span>-value is</p>
-<div class="sourceCode" id="cb230"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb230-1"><a href="7.4-inference-based-on-the-mvn.html#cb230-1" tabindex="-1"></a><span class="dv">1</span><span class="sc">-</span><span class="fu">pchisq</span>(zeta2, <span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb222"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb222-1"><a href="7.4-inference-based-on-the-mvn.html#cb222-1" tabindex="-1"></a><span class="dv">1</span><span class="sc">-</span><span class="fu">pchisq</span>(zeta2, <span class="dv">2</span>)</span></code></pre></div>
 <pre><code>##            [,1]
 ## [1,] 0.05389049</code></pre>
 <p>which is the area of the red shaded region.</p>
@@ -512,16 +512,16 @@ We conduct a hypothesis test at the 5% level of:
 &amp;= 2.84.
 \end{align*}\]</span>
 The critical value is <span class="math inline">\(F_{2,201,0.05}\)</span></p>
-<div class="sourceCode" id="cb232"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb232-1"><a href="7.4-inference-based-on-the-mvn.html#cb232-1" tabindex="-1"></a> <span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="dv">2</span>,<span class="dv">201</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb224"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb224-1"><a href="7.4-inference-based-on-the-mvn.html#cb224-1" tabindex="-1"></a> <span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="dv">2</span>,<span class="dv">201</span>)</span></code></pre></div>
 <pre><code>## [1] 3.040828</code></pre>
 <p>so <span class="math inline">\(\gamma^2 &lt; F_{p,n-p,0.05}\)</span> and we do not reject the null hypothesis at the 5% level.</p>
 <p>The <span class="math inline">\(p\)</span>-value is</p>
-<div class="sourceCode" id="cb234"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb234-1"><a href="7.4-inference-based-on-the-mvn.html#cb234-1" tabindex="-1"></a><span class="dv">1</span><span class="sc">-</span><span class="fu">pf</span>(gamma2, <span class="dv">2</span>, <span class="dv">201</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb226"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb226-1"><a href="7.4-inference-based-on-the-mvn.html#cb226-1" tabindex="-1"></a><span class="dv">1</span><span class="sc">-</span><span class="fu">pf</span>(gamma2, <span class="dv">2</span>, <span class="dv">201</span>)</span></code></pre></div>
 <pre><code>##            [,1]
 ## [1,] 0.06051421</code></pre>
 <p>Thankfully, we don’t need to do all the computation ourselves whenever we want to do a test, as there are several R packages that will do the work for us:</p>
-<div class="sourceCode" id="cb236"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb236-1"><a href="7.4-inference-based-on-the-mvn.html#cb236-1" tabindex="-1"></a><span class="fu">library</span>(ICSNP) <span class="co"># you&#39;ll need to install this package the first time</span></span>
-<span id="cb236-2"><a href="7.4-inference-based-on-the-mvn.html#cb236-2" tabindex="-1"></a><span class="fu">HotellingsT2</span>(X,  <span class="at">mu =</span> mu)</span></code></pre></div>
+<div class="sourceCode" id="cb228"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb228-1"><a href="7.4-inference-based-on-the-mvn.html#cb228-1" tabindex="-1"></a><span class="fu">library</span>(ICSNP) <span class="co"># you&#39;ll need to install this package the first time</span></span>
+<span id="cb228-2"><a href="7.4-inference-based-on-the-mvn.html#cb228-2" tabindex="-1"></a><span class="fu">HotellingsT2</span>(X,  <span class="at">mu =</span> mu)</span></code></pre></div>
 <pre><code>## 
 ##  Hotelling&#39;s one sample T2-test
 ## 
@@ -529,7 +529,7 @@ The critical value is <span class="math inline">\(F_{2,201,0.05}\)</span></p>
 ## T.2 = 2.8444, df1 = 2, df2 = 201, p-value = 0.06051
 ## alternative hypothesis: true location is not equal to c(60,60)</code></pre>
 <p>Notice again the difference to the two univariate tests</p>
-<div class="sourceCode" id="cb238"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb238-1"><a href="7.4-inference-based-on-the-mvn.html#cb238-1" tabindex="-1"></a><span class="fu">t.test</span>(X[,<span class="dv">1</span>], <span class="at">mu=</span><span class="dv">60</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb230"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb230-1"><a href="7.4-inference-based-on-the-mvn.html#cb230-1" tabindex="-1"></a><span class="fu">t.test</span>(X[,<span class="dv">1</span>], <span class="at">mu=</span><span class="dv">60</span>)</span></code></pre></div>
 <pre><code>## 
 ##  One Sample t-test
 ## 
@@ -541,7 +541,7 @@ The critical value is <span class="math inline">\(F_{2,201,0.05}\)</span></p>
 ## sample estimates:
 ## mean of x 
 ##  62.09852</code></pre>
-<div class="sourceCode" id="cb240"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb240-1"><a href="7.4-inference-based-on-the-mvn.html#cb240-1" tabindex="-1"></a><span class="fu">t.test</span>(X[,<span class="dv">2</span>], <span class="at">mu=</span><span class="dv">60</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb232"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb232-1"><a href="7.4-inference-based-on-the-mvn.html#cb232-1" tabindex="-1"></a><span class="fu">t.test</span>(X[,<span class="dv">2</span>], <span class="at">mu=</span><span class="dv">60</span>)</span></code></pre></div>
 <pre><code>## 
 ##  One Sample t-test
 ## 
@@ -654,8 +654,8 @@ Su <- (n*S100+m*S103)/(n+m-2)
 delta2 <- (n+m-2-1)/(2*(n+m-2)) *n*m/(n+m)*t((ybar-xbar))%*% solve(Su)%*%(ybar-xbar)
 ```
 -->
-<div class="sourceCode" id="cb242"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb242-1"><a href="7.4-inference-based-on-the-mvn.html#cb242-1" tabindex="-1"></a><span class="fu">library</span>(ICSNP) <span class="co"># you&#39;ll need to install this</span></span>
-<span id="cb242-2"><a href="7.4-inference-based-on-the-mvn.html#cb242-2" tabindex="-1"></a><span class="fu">HotellingsT2</span>(G100, G103)</span></code></pre></div>
+<div class="sourceCode" id="cb234"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb234-1"><a href="7.4-inference-based-on-the-mvn.html#cb234-1" tabindex="-1"></a><span class="fu">library</span>(ICSNP) <span class="co"># you&#39;ll need to install this</span></span>
+<span id="cb234-2"><a href="7.4-inference-based-on-the-mvn.html#cb234-2" tabindex="-1"></a><span class="fu">HotellingsT2</span>(G100, G103)</span></code></pre></div>
 <pre><code>## 
 ##  Hotelling&#39;s two sample T2-test
 ## 
@@ -665,7 +665,7 @@ delta2 <- (n+m-2-1)/(2*(n+m-2)) *n*m/(n+m)*t((ybar-xbar))%*% solve(Su)%*%(ybar-x
 <p>So the test statistic was computed to be <span class="math inline">\(\delta^2 = 1.06962\)</span> and the p-value is <span class="math inline">\(p= 0.345\)</span>.</p>
 <p>The critical value for <span class="math inline">\(\alpha=0.05\)</span> is
 <span class="math display">\[F_{2,n+m-2-1,\alpha} = F_{2,200,0.05} = 3.041.\]</span></p>
-<div class="sourceCode" id="cb244"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb244-1"><a href="7.4-inference-based-on-the-mvn.html#cb244-1" tabindex="-1"></a><span class="fu">qf</span>(<span class="fl">0.95</span>,<span class="dv">2</span>, <span class="dv">200</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb236"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb236-1"><a href="7.4-inference-based-on-the-mvn.html#cb236-1" tabindex="-1"></a><span class="fu">qf</span>(<span class="fl">0.95</span>,<span class="dv">2</span>, <span class="dv">200</span>)</span></code></pre></div>
 <pre><code>## [1] 3.041056</code></pre>
 <p>Therefore <span class="math inline">\(\delta^2 &lt; F_{p,n+m-p-1}\)</span>, so we do not reject the null hypothesis at the 5% level.</p>
 
@@ -939,6 +939,94 @@ img[src*="nfographic"] { cursor: zoom-in; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy); else tidy();
   if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', tidy);
+})();
+</script>
+<!-- ==================================================================================
+     LINKS TO THE SOLUTIONS ON MOODLE
+     Put the Moodle link for each chapter's exercise solutions and computer-task solutions
+     below (copy the link of the Moodle file resource). Leave a link as "" until it exists:
+     the button then says the solutions will be posted later. Set "Restrict access" dates
+     on the Moodle resources so students can only open them once you release them.
+     Chapter numbers are as they appear in the notes (8 = discriminant analysis,
+     9 = clustering, 10 = linear models).
+     ================================================================================== -->
+<script>
+window.SOLUTION_LINKS = {
+  1:  { exercises: "", tasks: "" },
+  2:  { exercises: "", tasks: "" },
+  3:  { exercises: "", tasks: "" },
+  4:  { exercises: "", tasks: "" },
+  5:  { exercises: "", tasks: "" },
+  6:  { exercises: "", tasks: "" },
+  7:  { exercises: "", tasks: "" },
+  8:  { exercises: "", tasks: "" },
+  9:  { exercises: "", tasks: "" },
+  10: { exercises: "", tasks: "" }
+};
+</script>
+<!-- Styles the "Exercises" and "Computer tasks" sections: each numbered question becomes a
+     card with a number badge, bulleted sub-questions become numbered parts (i), (ii), ...,
+     and the empty <br> spacer paragraphs are removed. -->
+<script>
+(function () {
+  function style() {
+    document.querySelectorAll('section.normal .section.level2, section.normal div.section').forEach(function (sec) {
+      if (sec.dataset.ex) return;
+      var h = sec.querySelector(':scope > h2, :scope > h1');
+      if (!h) return;
+      var t = h.textContent.replace(/^[\s0-9.]+/, '').trim().toLowerCase();
+      var type = /^exercises?$/.test(t) ? 'ex-exercises' : /^computer tasks?$/.test(t) ? 'ex-tasks' : null;
+      if (!type) return;
+      sec.dataset.ex = '1';
+      sec.classList.add('ex-section', type);
+      if (type === 'ex-exercises') gather(sec);
+      addSolutionButton(sec, h, type);
+      sec.querySelectorAll(':scope > ol').forEach(function (ol) {
+        var n = ol.hasAttribute('start') ? parseInt(ol.getAttribute('start'), 10) : 1;
+        Array.prototype.forEach.call(ol.children, function (li) { if (li.tagName === 'LI') li.dataset.n = n++; });
+      });
+      sec.querySelectorAll('p').forEach(function (p) {       // drop <br></br> spacers
+        if (!p.textContent.trim() && p.querySelector('br') && !p.querySelector('img, span, a')) p.remove();
+      });
+    });
+  }
+  // Anything between question n and question n+1 that is not indented in the source (text,
+  // code, figures, sub-part lists i., ii.) ends up outside the list; move it back into question n
+  // so it sits inside that question's card. Bullet lists moved this way stay as plain bullets.
+  function isQuestionList(el) {
+    if (el.tagName !== 'OL') return false;
+    var t = (el.getAttribute('type') || '') + ' ' + (el.getAttribute('style') || '');
+    return !/(^|\s)(i|I|a|A)(\s|$)|roman|alpha/.test(t);
+  }
+  function gather(sec) {
+    var last = null, kids = Array.prototype.slice.call(sec.children);
+    kids.forEach(function (el) {
+      if (/^H[1-6]$/.test(el.tagName)) { last = null; return; }
+      if (isQuestionList(el)) { last = el.lastElementChild; return; }
+      if (!last) return;
+      if (el.tagName === 'UL') el.classList.add('plain-list');
+      last.appendChild(el);
+    });
+  }
+  function addSolutionButton(sec, h, type) {
+    var ch = (h.textContent.match(/^\s*(\d+)/) || [])[1];
+    var links = (window.SOLUTION_LINKS || {})[ch] || {};
+    var url = type === 'ex-tasks' ? links.tasks : links.exercises;
+    var what = type === 'ex-tasks' ? 'computer task solutions' : 'exercise solutions';
+    var box = document.createElement('div');
+    box.className = 'sol-link';
+    if (url) {
+      box.innerHTML = '<a class="sol-btn" target="_blank" rel="noopener"></a>' +
+        '<span class="sol-note">Opens on Moodle; available once we have covered this topic.</span>';
+      var a = box.querySelector('a'); a.href = url; a.textContent = 'Chapter ' + ch + ' ' + what;
+    } else {
+      box.innerHTML = '<span class="sol-btn sol-off">Chapter ' + ch + ' ' + what + '</span>' +
+        '<span class="sol-note">Will be posted on Moodle after we cover this topic.</span>';
+    }
+    h.parentNode.insertBefore(box, h.nextSibling);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', style); else style();
+  if (window.gitbook && gitbook.events) gitbook.events.bind('page.change', style);
 })();
 </script>
             </section>

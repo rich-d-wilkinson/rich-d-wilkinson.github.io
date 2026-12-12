@@ -156,3 +156,64 @@ code span.at { color: #10263B; }               /* argument names */
 .book .book-body .page-wrapper .page-inner section.normal table tbody tr:nth-child(2n) { background: #f4f6fa; }
 .book.color-theme-2 .book-body .page-wrapper .page-inner section.normal table tbody tr:nth-child(2n) { background: #222b36; }
 .vp-note { margin: -.2em 1em .3em !important; font-size: .88em; color: var(--muted); }
+
+/* ---- exercises and computer tasks (classes added by exercises.html) ---- */
+.ex-section > ol { list-style: none !important; padding-left: 0 !important; margin: 1em 0; }
+.ex-section > ol > li {
+  position: relative; background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  padding: .75em 1.1em .75em 3.3em; margin: 0 0 1em;
+}
+.ex-section > ol > li::before {
+  content: attr(data-n); position: absolute; left: .85em; top: .8em;
+  width: 1.75em; height: 1.75em; border-radius: 50%; background: var(--navy); color: #fff;
+  font-weight: 600; font-size: .9em; display: flex; align-items: center; justify-content: center;
+}
+.ex-tasks > ol > li::before { background: var(--green); }
+/* computer tasks are interrupted by code chunks, so use a divider rather than a closed card */
+.ex-tasks > ol > li { background: none; border: 0; border-top: 2px solid var(--ex-bg); border-radius: 0;
+  padding: 1em 0 .2em 3.3em; margin: 1.4em 0 .6em; }
+.ex-tasks > ol > li::before { top: 1.05em; }
+.ex-section > ol > li > p:first-child { margin-top: 0; }
+.ex-section > ol > li > :last-child { margin-bottom: 0; }
+
+/* exercise parts: bullets become (i), (ii), (iii), numbered continuously through a question
+   even when the bullet list is split by text or equations */
+.ex-exercises > ol > li { counter-reset: part; }
+.ex-exercises > ol > li > ul:not(.plain-list) { list-style: none !important; padding-left: 0 !important; margin: .5em 0 .2em; }
+.ex-exercises > ol > li > ul:not(.plain-list) > li { counter-increment: part; position: relative; padding-left: 2.4em; margin: .4em 0; }
+.ex-exercises > ol > li > ul:not(.plain-list) > li::before {
+  content: "(" counter(part, lower-roman) ")"; position: absolute; left: 0; top: 0;
+  color: var(--blue); font-weight: 600;
+}
+/* explicitly numbered sub-parts (i., ii. or a., b. in the source) keep their own numbers */
+.ex-section li > ol { list-style-type: decimal !important; padding-left: 2.4em !important; margin: .5em 0 .2em; }
+.ex-section li > ol[type="i"], .ex-section li > ol[style*="lower-roman"] { list-style-type: lower-roman !important; }
+.ex-section li > ol[type="a"], .ex-section li > ol[style*="lower-alpha"] { list-style-type: lower-alpha !important; }
+.ex-section li > ol > li { margin: .4em 0; padding-left: .3em; }
+.ex-section li > ol > li::marker { color: var(--blue); font-weight: 600; content: "(" counter(list-item) ")  "; }
+.ex-section li > ol[type="i"] > li::marker, .ex-section li > ol[style*="lower-roman"] > li::marker { content: "(" counter(list-item, lower-roman) ")  "; }
+.ex-section li > ol[type="a"] > li::marker, .ex-section li > ol[style*="lower-alpha"] > li::marker { content: "(" counter(list-item, lower-alpha) ")  "; }
+ul.plain-list { padding-left: 1.3em !important; list-style-type: disc !important; }
+/* computer tasks: steps stay as bullets */
+.ex-tasks li > ul { padding-left: 1.3em !important; list-style-type: disc !important; }
+.ex-tasks li > ul > li::marker, .ex-tasks > ul > li::marker { color: var(--green); }
+
+.book.color-theme-2 .ex-section > ol > li { background: transparent; }
+@media print { .ex-section > ol > li { break-inside: avoid; } }
+/* in computer tasks, code, output and follow-on text sit under the task they belong to */
+.ex-tasks > ol ~ :not(ol):not(h2):not(h3):not(h4):not(.video-panel) { margin-left: 3.3em !important; }
+.ex-tasks > ul { padding-left: 1.2em !important; }
+.ex-tasks > ul > li::marker { color: var(--green); }
+
+/* ---- "solutions on Moodle" button under each Exercises / Computer tasks heading ---- */
+.sol-link { display: flex; align-items: center; flex-wrap: wrap; gap: .4em .8em; margin: .2em 0 1.2em; }
+.sol-btn { display: inline-flex; align-items: center; gap: .45em; padding: .35em .95em; border-radius: 18px;
+  background: var(--navy) !important; color: #fff !important; font-weight: 600; font-size: .9em; text-decoration: none !important; }
+.sol-btn::before { content: "\2714"; font-size: .85em; }
+a.sol-btn:hover { background: #1d4a73 !important; }
+.ex-tasks .sol-btn { background: var(--green) !important; }
+.ex-tasks a.sol-btn:hover { background: #0b6b53 !important; }
+.sol-btn.sol-off { background: #e9edf2 !important; color: var(--muted) !important; font-weight: 500; }
+.sol-btn.sol-off::before { content: "\1F512"; filter: grayscale(1); }
+.sol-note { font-size: .85em; color: var(--muted); }
+@media print { .sol-link { display: none; } }
