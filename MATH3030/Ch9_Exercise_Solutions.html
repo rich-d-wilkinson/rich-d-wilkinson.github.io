@@ -2497,6 +2497,7 @@ main section.level2 { break-inside: avoid; }
   <li><a href="#question-2" id="toc-question-2" class="nav-link" data-scroll-target="#question-2">Question 2</a></li>
   <li><a href="#question-3" id="toc-question-3" class="nav-link" data-scroll-target="#question-3">Question 3</a></li>
   <li><a href="#question-4" id="toc-question-4" class="nav-link" data-scroll-target="#question-4">Question 4</a></li>
+  <li><a href="#question-5" id="toc-question-5" class="nav-link" data-scroll-target="#question-5">Question 5</a></li>
   </ul></nav>
 </div>
 <main class="content quarto-banner-title-block" id="quarto-document-content"><div class="hidden">
@@ -2871,6 +2872,91 @@ W(\boldsymbol \delta) &amp;= \sum_{k=1}^K \frac{1}{2n_k}\sum_{i: \delta(i)=k} \s
 &amp;=n\sum_{i} ||\mathbf x_i - \hat{\mu}||^2 -2\left(\sum_{i}(\mathbf x_i - \hat{\mu})\right)^\top \left(\sum_{j}(\mathbf x_j - \hat{\mu})\right) + n\sum_{j} ||\mathbf x_j - \hat{\mu}||^2\\
 &amp;=2n\sum_{i} ||\mathbf x_i - \hat{\mu}||^2
 \end{align*}\]</span> since <span class="math inline">\(\sum_{j}(\mathbf x_j - \hat{\mu})=\boldsymbol 0\)</span>. Applying this to the <span class="math inline">\(n_k\)</span> points in cluster <span class="math inline">\(k\)</span> (with <span class="math inline">\(\hat{\mu}=\hat{{\boldsymbol{\mu}}}_k\)</span>), multiplying by <span class="math inline">\(\frac{1}{2n_k}\)</span> and summing over <span class="math inline">\(k\)</span> gives the result.</p>
+</div>
+</div>
+</div>
+</section><section id="question-5" class="level2"><h2 class="anchored" data-anchor-id="question-5">Question 5</h2>
+<p>Consider the one-dimensional data <span class="math inline">\(x_1, \ldots, x_6 = 0,\ 2,\ 4,\ 10,\ 12,\ 26\)</span>, and K-means clustering with <span class="math inline">\(K=2\)</span>.</p>
+<ul>
+<li>For each of the encoders <span class="math inline">\(\boldsymbol \delta^{(1)}=(1,1,1,2,2,2)^\top\)</span>, <span class="math inline">\(\boldsymbol \delta^{(2)}=(1,1,1,1,2,2)^\top\)</span> and <span class="math inline">\(\boldsymbol \delta^{(3)}=(1,1,1,1,1,2)^\top\)</span>, compute the cluster means and the within-cluster scatter <span class="math inline">\(W(\boldsymbol \delta)\)</span>.</li>
+<li>Show that each of these encoders is a fixed point of the K-means algorithm, i.e. if the algorithm is started from it, nothing changes.</li>
+<li>Which encoder gives the smallest <span class="math inline">\(W\)</span>? Explain why, for one-dimensional data, you only need to check splits of the ordered data into two contiguous groups, and hence show that it is the global minimum.</li>
+<li>What does this tell you about how K-means should be run in practice?</li>
+<li>Now consider the points <span class="math inline">\((0,0)^\top, (0,4)^\top, (3,0)^\top, (3,4)^\top\)</span> with <span class="math inline">\(K=2\)</span>. Find the optimal clustering. Suppose the first variable is recorded in different units, so that the points become <span class="math inline">\((0,0)^\top, (0,4)^\top, (6,0)^\top, (6,4)^\top\)</span>. What is the optimal clustering now? What does this suggest you should do before applying K-means?</li>
+</ul>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Recall that for squared Euclidean distance <span class="math inline">\(W(\boldsymbol \delta)=\sum_k\sum_{i:\delta(i)=k}(x_i-\hat{\mu}_k)^2\)</span>.</p>
+<ol type="i">
+<li><ul>
+<li>
+<span class="math inline">\(\boldsymbol \delta^{(1)}\)</span>: clusters <span class="math inline">\(\{0,2,4\}\)</span> and <span class="math inline">\(\{10,12,26\}\)</span>, with means <span class="math inline">\(2\)</span> and <span class="math inline">\(16\)</span>. <span class="math inline">\(W = (4+0+4) + (36+16+100) = 8+152 = 160\)</span>.</li>
+<li>
+<span class="math inline">\(\boldsymbol \delta^{(2)}\)</span>: clusters <span class="math inline">\(\{0,2,4,10\}\)</span> and <span class="math inline">\(\{12,26\}\)</span>, with means <span class="math inline">\(4\)</span> and <span class="math inline">\(19\)</span>. <span class="math inline">\(W = (16+4+0+36) + (49+49) = 56+98 = 154\)</span>.</li>
+<li>
+<span class="math inline">\(\boldsymbol \delta^{(3)}\)</span>: clusters <span class="math inline">\(\{0,2,4,10,12\}\)</span> and <span class="math inline">\(\{26\}\)</span>, with means <span class="math inline">\(5.6\)</span> and <span class="math inline">\(26\)</span>. <span class="math inline">\(W = (31.36+12.96+2.56+19.36+40.96) + 0 = 107.2\)</span>.</li>
+</ul></li>
+<li>
+<p>One iteration of K-means re-assigns each point to its nearest cluster mean; the encoder is a fixed point if every point is already nearest to its own mean.</p>
+<ul>
+<li>
+<span class="math inline">\(\boldsymbol \delta^{(1)}\)</span> (means 2, 16): the critical points are <span class="math inline">\(4\)</span> (<span class="math inline">\(|4-2|=2&lt;|4-16|=12\)</span>) and <span class="math inline">\(10\)</span> (<span class="math inline">\(|10-2|=8&gt;|10-16|=6\)</span>), so nothing moves.</li>
+<li>
+<span class="math inline">\(\boldsymbol \delta^{(2)}\)</span> (means 4, 19): <span class="math inline">\(10\)</span> is <span class="math inline">\(6\)</span> from <span class="math inline">\(4\)</span> and <span class="math inline">\(9\)</span> from <span class="math inline">\(19\)</span>, so it stays in cluster 1; <span class="math inline">\(12\)</span> is <span class="math inline">\(8\)</span> from <span class="math inline">\(4\)</span> and <span class="math inline">\(7\)</span> from <span class="math inline">\(19\)</span>, so it stays in cluster 2.</li>
+<li>
+<span class="math inline">\(\boldsymbol \delta^{(3)}\)</span> (means 5.6, 26): <span class="math inline">\(12\)</span> is <span class="math inline">\(6.4\)</span> from <span class="math inline">\(5.6\)</span> and <span class="math inline">\(14\)</span> from <span class="math inline">\(26\)</span>, so it stays in cluster 1.</li>
+</ul>
+<p>Since no point changes cluster, the means do not change either, and the algorithm has converged in each case.</p>
+</li>
+<li>
+<p><span class="math inline">\(\boldsymbol \delta^{(3)}\)</span> has the smallest <span class="math inline">\(W\)</span>. The global minimum must be a fixed point of K-means (otherwise one more iteration would reduce <span class="math inline">\(W\)</span>), so at the optimum every point is closer to its own cluster mean than to the other one. In one dimension the points closer to <span class="math inline">\(\hat{\mu}_1\)</span> than to <span class="math inline">\(\hat{\mu}_2\)</span> form an interval (everything on one side of the midpoint <span class="math inline">\((\hat{\mu}_1+\hat{\mu}_2)/2\)</span>), so each optimal cluster is a contiguous block of the ordered data. With <span class="math inline">\(K=2\)</span> we therefore only need to check the 5 splits after the 1st, 2nd, …, 5th ordered point:</p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th>Split</th>
+<th><span class="math inline">\(W\)</span></th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\{0\}\mid\{2,4,10,12,26\}\)</span></td>
+<td><span class="math inline">\(0+356.8=356.8\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\{0,2\}\mid\{4,10,12,26\}\)</span></td>
+<td><span class="math inline">\(2+260=262\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\{0,2,4\}\mid\{10,12,26\}\)</span></td>
+<td><span class="math inline">\(160\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\{0,2,4,10\}\mid\{12,26\}\)</span></td>
+<td><span class="math inline">\(154\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\{0,2,4,10,12\}\mid\{26\}\)</span></td>
+<td><span class="math inline">\(107.2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>so <span class="math inline">\(\boldsymbol \delta^{(3)}\)</span> is the global minimum.</p>
+</li>
+<li><p>K-means is a greedy descent algorithm and can get stuck at a local minimum: here two of the three fixed points are not optimal. Starting K-means once from a random allocation in R (<code>kmeans(x, 2, nstart = 1)</code>) ends at the worst solution (<span class="math inline">\(W=160\)</span>) more than half of the time. In practice we should run K-means from many random starting points (the <code>nstart</code> argument) and keep the solution with the smallest <span class="math inline">\(W\)</span>.</p></li>
+<li>
+<p>In the original units the two candidate splits are by the second coordinate, <span class="math inline">\(\{(0,0),(3,0)\}\)</span> and <span class="math inline">\(\{(0,4),(3,4)\}\)</span>, with <span class="math inline">\(W=2\times 4.5=9\)</span>, or by the first coordinate, <span class="math inline">\(\{(0,0),(0,4)\}\)</span> and <span class="math inline">\(\{(3,0),(3,4)\}\)</span>, with <span class="math inline">\(W=2\times 8=16\)</span> (splitting into diagonal pairs is worse still, <span class="math inline">\(W=2\times 12.5=25\)</span>). So K-means splits on the second variable.</p>
+<p>After doubling the first variable, splitting on the first coordinate still gives <span class="math inline">\(W=2\times 8=16\)</span>, but splitting on the second now gives <span class="math inline">\(W=2\times 18=36\)</span> (each pair such as <span class="math inline">\(\{(0,0),(6,0)\}\)</span> has scatter <span class="math inline">\(3^2+3^2=18\)</span>). Now K-means splits on the <strong>first</strong> variable.</p>
+<p>The clustering depends on the units of measurement, because K-means uses Euclidean distance, which is not scale invariant. Unless the variables are measured on comparable scales, we should usually standardise them (e.g. <code>scale(X)</code>) before clustering.</p>
+</li>
+</ol>
 </div>
 </div>
 </div>
