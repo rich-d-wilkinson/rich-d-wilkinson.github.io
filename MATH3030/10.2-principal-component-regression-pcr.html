@@ -470,8 +470,8 @@ as <span class="math inline">\(\mathbf Z\boldsymbol \alpha= \mathbf X\mathbf V_k
 ## VALIDATION: RMSEP
 ## Cross-validated using 10 random segments.
 ##        (Intercept)  1 comps  2 comps  3 comps
-## CV          0.8308   0.5433   0.3928   0.3212
-## adjCV       0.8308   0.5430   0.3923   0.3206
+## CV          0.8308   0.5434   0.3911   0.3163
+## adjCV       0.8308   0.5432   0.3907   0.3160
 ## 
 ## TRAINING: % variance explained
 ##               1 comps  2 comps  3 comps
@@ -479,6 +479,175 @@ as <span class="math inline">\(\mathbf Z\boldsymbol \alpha= \mathbf X\mathbf V_k
 ## Sepal.Length    57.97    78.47    85.86</code></pre>
 </div>
 </div>
+<a id="nlm-ask" href="https://notebooklm.google.com/notebook/a3cd2069-b2c4-467f-9038-099d8d9ce467"
+   target="_blank" rel="noopener">Ask questions about this topic</a>
+
+<style>
+#nlm-ask {
+  position: fixed; right: 20px; bottom: 20px; z-index: 1000;
+  background: #10263B; color: #fff;
+  padding: 10px 18px; border-radius: 24px;
+  font-size: 14px; text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+#nlm-ask:hover { background: #1d4a73; color: #fff; text-decoration: none; }
+@media (max-width: 600px) { #nlm-ask { right: 12px; bottom: 12px; font-size: 13px; } }
+@media print { #nlm-ask { display: none; } }
+</style>
+<!-- Click-to-zoom viewer for infographics: any image whose file name contains "infographic"
+     opens full screen. Scroll / pinch to zoom, drag to pan, double-click to zoom in or reset,
+     Esc or the x button to close. -->
+<style>
+img[src*="nfographic"] { cursor: zoom-in; }
+#zv { position: fixed; inset: 0; z-index: 2000; display: none; overflow: hidden;
+      background: rgba(10,16,24,.94); touch-action: none; }
+#zv.on { display: block; }
+#zv img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none !important;
+          max-height: none !important; user-select: none; -webkit-user-drag: none; cursor: grab; }
+#zv img.drag { cursor: grabbing; }
+#zv .zv-bar { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; z-index: 1; }
+#zv button { width: 42px; height: 42px; border: 0; border-radius: 50%; cursor: pointer;
+             background: rgba(16,38,59,.82); color: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); font: 600 22px/42px sans-serif; padding: 0; }
+#zv button:hover, #zv button:focus-visible { background: rgba(29,74,115,.95); outline: none; }
+#zv .zv-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+               color: rgba(255,255,255,.75); font: 14px sans-serif; background: rgba(16,38,59,.82);
+               padding: 6px 14px; border-radius: 16px; white-space: nowrap; pointer-events: none; }
+@media (max-width: 600px) { #zv .zv-hint { font-size: 12px; } }
+@media print { #zv { display: none !important; } }
+</style>
+<script>
+(function () {
+  var ov, img, s = 1, fitS = 1, tx = 0, ty = 0, pts = new Map(), last = null, moved = false;
+
+  function build() {
+    ov = document.createElement('div');
+    ov.id = 'zv';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-label', 'Enlarged image');
+    ov.innerHTML = '<div class="zv-bar">' +
+      '<button type="button" data-z="in" aria-label="Zoom in">+</button>' +
+      '<button type="button" data-z="out" aria-label="Zoom out">&minus;</button>' +
+      '<button type="button" data-z="fit" aria-label="Fit to screen">&#x2922;</button>' +
+      '<button type="button" data-z="close" aria-label="Close">&times;</button></div>' +
+      '<img alt=""><div class="zv-hint">Scroll or pinch to zoom &middot; drag to move &middot; Esc to close</div>';
+    document.body.appendChild(ov);
+    img = ov.querySelector('img');
+
+    ov.querySelector('.zv-bar').addEventListener('click', function (e) {
+      var z = e.target.getAttribute('data-z');
+      var cx = innerWidth / 2, cy = innerHeight / 2;
+      if (z === 'in') zoomAt(1.5, cx, cy);
+      else if (z === 'out') zoomAt(1 / 1.5, cx, cy);
+      else if (z === 'fit') fit();
+      else if (z === 'close') close();
+      e.stopPropagation();
+    });
+
+    ov.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015)), e.clientX, e.clientY);
+    }, { passive: false });
+
+    ov.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.zv-bar')) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      ov.setPointerCapture(e.pointerId);
+      last = gesture(); moved = false;
+      img.classList.add('drag');
+    });
+    ov.addEventListener('pointermove', function (e) {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      var g = gesture();
+      if (last && g) {
+        if (Math.abs(g.x - last.x) + Math.abs(g.y - last.y) > 3) moved = true;
+        tx += g.x - last.x; ty += g.y - last.y;
+        if (g.d && last.d) { zoomAt(g.d / last.d, g.x, g.y, true); moved = true; }
+        apply();
+      }
+      last = g;
+    });
+    function up(e) {
+      if (!pts.has(e.pointerId)) return;
+      pts.delete(e.pointerId);
+      last = gesture();
+      if (!pts.size) {
+        img.classList.remove('drag');
+        // a plain click on the dark background (not on the image) closes the viewer
+        if (!moved && e.type === 'pointerup' && e.target !== img) close();
+      }
+    }
+    ov.addEventListener('pointerup', up);
+    ov.addEventListener('pointercancel', up);
+
+    ov.addEventListener('dblclick', function (e) {
+      if (s > fitS * 1.05) fit(); else zoomAt(2.5, e.clientX, e.clientY);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!ov.classList.contains('on')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === '+' || e.key === '=') zoomAt(1.5, innerWidth / 2, innerHeight / 2);
+      else if (e.key === '-') zoomAt(1 / 1.5, innerWidth / 2, innerHeight / 2);
+      else if (e.key === '0') fit();
+    });
+    addEventListener('resize', function () { if (ov.classList.contains('on')) fit(); });
+  }
+
+  // one pointer = pan; two pointers = pan + pinch (d = finger distance)
+  function gesture() {
+    var p = Array.from(pts.values());
+    if (!p.length) return null;
+    if (p.length === 1) return { x: p[0].x, y: p[0].y };
+    return { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2,
+             d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) };
+  }
+  function apply() { img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')'; }
+  function fit() {
+    var w = img.naturalWidth, h = img.naturalHeight;
+    if (!w) return;
+    fitS = s = Math.min(innerWidth / w, innerHeight / h) * 0.95;
+    tx = (innerWidth - w * s) / 2; ty = (innerHeight - h * s) / 2;
+    apply();
+  }
+  function zoomAt(f, cx, cy, noApply) {
+    var ns = Math.min(Math.max(s * f, fitS * 0.5), fitS * 10);
+    tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns;
+    if (!noApply) apply();
+  }
+  function open(src, alt) {
+    if (!ov) build();
+    ov.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+    img.alt = alt || '';
+    img.onload = fit;
+    img.src = src;
+    if (img.complete) fit();
+    ov.querySelector('[data-z="close"]').focus();
+  }
+  function close() {
+    ov.classList.remove('on');
+    document.documentElement.style.overflow = '';
+    pts.clear();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.tagName === 'IMG' && /infographic/i.test(t.getAttribute('src') || '') && !(ov && ov.contains(t))) {
+      e.preventDefault();
+      open(t.currentSrc || t.src, t.alt);
+    }
+  });
+  // label the images so students know they can click them
+  function mark() {
+    document.querySelectorAll('img').forEach(function (i) {
+      if (/infographic/i.test(i.getAttribute('src') || '') && !i.title) i.title = 'Click to enlarge';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
+})();
+</script>
             </section>
 
           </div>

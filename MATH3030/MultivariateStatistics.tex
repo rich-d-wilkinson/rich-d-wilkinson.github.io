@@ -280,6 +280,8 @@ In Chapter \ref{linalg-decomp} we recap the eigen or spectral decomposition of s
 
 \chapter{Statistical Preliminaries}\label{stat-prelim}
 
+\begin{center}\includegraphics[width=1\linewidth,alt={Infographic summarising statistical preliminaries: data matrices, summary statistics, random vectors and the iris example.}]{figs/Prelim_infographic} \end{center}
+
 In this chapter we will define some notation, and recap some basic statistical properties and results.
 
 There are recorded videos for the following topics in this chapter:
@@ -1034,6 +1036,8 @@ I've created a function to help you plot these images.
 \end{enumerate}
 
 \chapter{Review of linear algebra}\label{linalg-prelim}
+
+\begin{center}\includegraphics[width=1\linewidth,alt={Infographic summarising the linear algebra review: matrix basics, vector differentiation, rank, inner products, projections and the centering matrix.}]{figs/LinearAlgebra_infographic} \end{center}
 
 Modern statistics and machine learning rely heavily upon linear algebra, nowhere more so than in multivariate statistics. In the first part of this chapter (sections \ref{linalg-basics} and \ref{linalg-vecspaces}) we review some concepts from linear algebra that will be needed throughout the module, including vector spaces, row and column spaces, the rank of a matrix, etc. Hopefully most of this will be familiar to you.
 
@@ -2151,6 +2155,8 @@ Thus you'll see that it usually isn't worth computing the centering matrix when 
 
 \chapter{Matrix decompositions}\label{linalg-decomp}
 
+\begin{center}\includegraphics[width=1\linewidth,alt={Infographic summarising matrix decompositions: spectral decomposition, matrix square roots, the SVD, SVD optimisation results and low-rank image compression.}]{figs/MatrixDecompositions_infographic} \end{center}
+
 This chapter focuses on two ways to decompose a matrix into smaller parts. We can then think about which are the most important parts of the matrix, and that will be useful when we think about dimension reduction. The highlight of the chapter is the singular value decomposition (SVD), which is one of the most useful mathematical concepts from the past century, and is relied upon throughout statistics and machine learning. The SVD extends the idea of the eigen (or spectral) decomposition of symmetric square matrices to any matrix.
 
 \begin{itemize}
@@ -3080,6 +3086,8 @@ Beware that high-dimensional data can behave qualitatively differently to low-di
 So we can see that as the dimension increases, the ratio of the maximum and minimum distance between any two random points in our sample tends to 1. In other words, all points are the same distance apart!
 
 \chapter{Principal Component Analysis (PCA)}\label{pca}
+
+\begin{center}\includegraphics[width=1\linewidth,alt={Infographic summarising principal component analysis: the optimisation problem, properties of the PCs, choosing the number of PCs and the Premier League example.}]{figs/PCA_infographic} \end{center}
 
 The videos for this chapter are available at the following links:
 
@@ -4668,6 +4676,8 @@ Plot the first two scores for the different athlete performances, labelling each
 
 \chapter{Canonical Correlation Analysis (CCA)}\label{cca}
 
+\begin{center}\includegraphics[width=1\linewidth,alt={Infographic summarising canonical correlation analysis: the optimisation problem, its solution via the SVD of Q, the full set of canonical variables, the Premier League example and key properties.}]{figs/CCA_infographic} \end{center}
+
 The videos for this chapter are available at the following links
 
 \begin{itemize}
@@ -5956,6 +5966,8 @@ Interpret the output of this canonical correlation analysis.
 
 \chapter{Multidimensional Scaling (MDS)}\label{mds}
 
+\begin{center}\includegraphics[width=1\linewidth,alt={Infographic summarising multidimensional scaling: classical MDS, the main theorem, the link with PCA, similarity measures and a map of England recovered from distances.}]{figs/MDS_infographic} \end{center}
+
 The videos for this chapter are available at:
 
 \begin{itemize}
@@ -7132,6 +7144,8 @@ Chapter \ref{lm} is concerned with the multivariate linear model, in which the r
 
 \chapter{The Multivariate Normal Distribution}\label{multinormal}
 
+\begin{center}\includegraphics[width=1\linewidth,alt={Infographic summarising the multivariate normal distribution: definition, transformations, confidence ellipses, the Wishart distribution and Hotelling T-squared tests.}]{figs/MVN_infographic} \end{center}
+
 The multivariate normal distribution (MVN) generalises the univariate normal distribution from scalar to vector random variables. It is important for a number of reasons:
 
 \begin{enumerate}
@@ -8285,6 +8299,8 @@ not typically be known in advance. The idea is to form clusters in such a way th
 and experimental units in different clusters are as dissimilar as possible.
 
 \chapter{Discriminant analysis}\label{lda}
+
+\begin{center}\includegraphics[width=1\linewidth,alt={Infographic summarising discriminant analysis: the ML and Bayes rules, QDA, Fisher linear discriminant and the iris example.}]{figs/LDA_infographic} \end{center}
 
 The videos for this chapter are available at the links below:
 
@@ -9460,6 +9476,8 @@ Calculate Fisher's linear discriminant function using just a single LDA variable
 
 \chapter{Cluster Analysis}\label{cluster}
 
+\begin{center}\includegraphics[width=1\linewidth,alt={Infographic summarising cluster analysis: K-means, choosing K, model-based clustering, hierarchical clustering and the iris example.}]{figs/Clustering_infographic} \end{center}
+
 Discriminant analysis, covered in Chapter \ref{lda}, is a \textbf{supervised} learning method: in order to train the classifier we had access to both the input \(\mathbf x\) and the label \(y\) for that case (what group it belonged to).
 This chapter focusses on cluster analysis, which is an \textbf{unsupervised} learning method: we have to train the model without knowledge of the true cluster labels. In many problems there may not be anything we could describe as a `true' cluster label - in which case we are using cluster analysis as a way of finding descriptive statistics about the data.
 
@@ -10241,6 +10259,8 @@ implement (by hand) the K-means cluster greedy optimization algorithm until conv
 
 \chapter{Linear Models}\label{lm}
 
+\begin{center}\includegraphics[width=1\linewidth,alt={Infographic summarising linear models: least squares, the normal linear model, principal component regression, ridge and lasso, and the iris ridge example.}]{figs/LinearModels_infographic} \end{center}
+
 In this chapter we consider linear regression methods. Suppose we have a response variable \(y\) that we would like to predict using covariate information \(\mathbf x=(x_1, \ldots, x_p)^\top \in \mathbb{R}^p\).
 
 A linear model for \(y\) assumes that the mean of \(y\), \(\mu={\mathbb{E}}[y]\), is modelled as a linear function of \(\mathbf x\), i.e.~it is assumed that
@@ -10550,8 +10570,8 @@ To choose the number of components to retain, we can use cross-validation. This 
 ## VALIDATION: RMSEP
 ## Cross-validated using 10 random segments.
 ##        (Intercept)  1 comps  2 comps  3 comps
-## CV          0.8308   0.5420   0.3892   0.3209
-## adjCV       0.8308   0.5416   0.3888   0.3203
+## CV          0.8308   0.5448   0.3899   0.3203
+## adjCV       0.8308   0.5443   0.3895   0.3197
 ## 
 ## TRAINING: % variance explained
 ##               1 comps  2 comps  3 comps
@@ -10686,7 +10706,7 @@ and the largest value of lambda that gives a prediction error within one standar
 \end{Shaded}
 
 \begin{verbatim}
-## [1] 0.01584893
+## [1] 0.01258925
 \end{verbatim}
 
 \section{Multi-output Linear Model}\label{multi-output-linear-model}
