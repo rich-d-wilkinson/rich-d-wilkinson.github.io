@@ -166,6 +166,8 @@
 \chapter*{Introduction}\label{introduction}
 \addcontentsline{toc}{chapter}{Introduction}
 
+\begin{center}\includegraphics[width=1\linewidth,alt={Overview of the module: the n by p data matrix; Part I foundations (statistical preliminaries, matrix algebra, matrix decompositions); Part II dimension reduction (PCA, CCA, MDS); Part III inference with the multivariate normal (Hotelling's T-squared); Part IV discriminant analysis, cluster analysis and linear models; and the common thread that an eigen- or singular value decomposition underlies almost every method.}]{figs/Module_infographic} \end{center}
+
 \newcommand{\bmu}{{\boldsymbol{\mu}}}
 \newcommand{\bSigma}{\boldsymbol{\Sigma}}
 \newcommand{\bLambda}{\boldsymbol \Lambda}
@@ -11160,8 +11162,8 @@ To choose the number of components to retain, we can use cross-validation. This 
 ## VALIDATION: RMSEP
 ## Cross-validated using 10 random segments.
 ##        (Intercept)  1 comps  2 comps  3 comps
-## CV          0.8308   0.5436   0.3908   0.3178
-## adjCV       0.8308   0.5431   0.3904   0.3174
+## CV          0.8308   0.5401   0.3907   0.3186
+## adjCV       0.8308   0.5400   0.3902   0.3181
 ## 
 ## TRAINING: % variance explained
 ##               1 comps  2 comps  3 comps
@@ -11284,7 +11286,7 @@ The value of lambda that minimizes the prediction error can be found by
 \end{Shaded}
 
 \begin{verbatim}
-## [1] 0.0003162278
+## [1] 0.0001258925
 \end{verbatim}
 
 and the largest value of lambda that gives a prediction error within one standard error of the minimum can be found using:
@@ -11296,7 +11298,7 @@ and the largest value of lambda that gives a prediction error within one standar
 \end{Shaded}
 
 \begin{verbatim}
-## [1] 0.01995262
+## [1] 0.01584893
 \end{verbatim}
 
 \section{Multi-output Linear Model}\label{multi-output-linear-model}
