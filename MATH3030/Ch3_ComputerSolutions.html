@@ -3231,7 +3231,7 @@ Petal.Width    0.51282889 -0.12082844    1.2869720   0.5771329</code></pre>
 </div>
 </div>
 </section><section id="task-3" class="level3 unnumbered"><h3 class="unnumbered anchored" data-anchor-id="task-3">Task 3</h3>
-<p>Choose an few images from the <a href="http://sipi.usc.edu/database/">USC-SIPI Image Database</a> and repeat the image compression example from the notes. Which type of images compress well do you think?</p>
+<p>Choose a few images of your own (for example, photos from your phone saved as JPEG or PNG files) and repeat the image compression example from the notes. You can read an image into R with <code>jpeg::readJPEG(&quot;photo.jpg&quot;)</code> or <code>png::readPNG(&quot;image.png&quot;)</code>. This gives a height <span class="math inline">\(\times\)</span> width <span class="math inline">\(\times\)</span> 3 array, with one matrix for each of the red, green and blue colour channels, and you can compress each channel separately. Large photos are slow to decompose, so you may want to shrink them first, e.g. keep every fourth pixel with <code>im[seq(1, dim(im)[1], 4), seq(1, dim(im)[2], 4), ]</code>. Which types of image compress well, do you think?</p>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">

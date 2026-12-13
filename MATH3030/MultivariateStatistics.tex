@@ -624,37 +624,52 @@ The population mean vector \({\boldsymbol{\mu}}\) and population covariance matr
 
 Equation \eqref{eq:samplemean} gives an unbiased estimator of the population mean \({\boldsymbol{\mu}}\). The sample covariance matrix \eqref{eq:samplecov} is a biased estimator of the population covariance matrix. An unbiased estimate is obtained by dividing by \(n-1\) rather than \(n\) in Equation \eqref{eq:samplecov}.
 
+\section*{Key points}\label{key-points}
+\addcontentsline{toc}{section}{Key points}
+
+\begin{itemize}
+\tightlist
+\item
+  Data are stored in an \(n \times p\) \textbf{data matrix} \(\mathbf X\), with one row per observation and one column per variable.
+\item
+  The \textbf{sample mean} \(\bar{\mathbf x}\) and \textbf{sample covariance matrix} \(\mathbf S\) summarise the location and spread of the data. The \textbf{correlation matrix} \(\mathbf R\) rescales \(\mathbf S\) so that every variable has variance 1.
+\item
+  The \textbf{total variation} in the data is \(\operatorname{tr}(\mathbf S)\), the sum of the variances.
+\item
+  The population versions are \({\boldsymbol{\mu}}= {\mathbb{E}}(\mathbf x)\) and \(\boldsymbol{\Sigma}= {\mathbb{V}\operatorname{ar}}(\mathbf x) = {\mathbb{E}}[(\mathbf x-{\boldsymbol{\mu}})(\mathbf x-{\boldsymbol{\mu}})^\top]\).
+\item
+  \(\bar{\mathbf x}\) is an unbiased estimator of \({\boldsymbol{\mu}}\). \(\mathbf S\) (divisor \(n\)) is biased for \(\boldsymbol{\Sigma}\); dividing by \(n-1\) instead gives an unbiased estimator, which is what R's \texttt{cov} does.
+\end{itemize}
+
 \section{Computer tasks}\label{computer-tasks}
 
 If you haven't done so already, please download and install R and Rstudio. R is the programming language, and Rstudio is an integrated development environment that makes using R much more pleasurable. My advice is to always use Rstudio and never run code in R itself.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{-1}
+\textbf{For complete beginners:} For those who are completely new to R (or those who want a refresher), I recommend working through an online tutorial. The free online book \href{https://r4ds.hadley.nz}{R for Data Science} is a good place to start, although it contains more than you'll need.
+
+\paragraph*{Task 1}\label{task-1}
+\addcontentsline{toc}{paragraph}{Task 1}
+
+\textbf{Warm-up:} The most important aspects of R to focus on for this module are
+
+\begin{itemize}
+\tightlist
 \item
-  \textbf{For complete beginners:} For those who are completely new to R (or those who want a refresher), I recommend working through an online tutorial. \href{https://www.statmethods.net/r-tutorial/index.html}{This} tutorial looks good, but contains more than you'll need.
+  Basic plotting
 \item
-  \textbf{Warm-up:} The most important aspects of R to focus on for this module are
+  Manipulation of matrices and data frames.
+\end{itemize}
 
-  \begin{itemize}
-  \tightlist
-  \item
-    Basic plotting
-  \item
-    Manipulation of matrices and data frames.
-  \end{itemize}
+Let's look at the \texttt{iris} dataset.
 
-  Let's look at the \texttt{iris} dataset.
+\begin{itemize}
+\tightlist
+\item
+  Can you plot the sepal length against the sepal width?
+\end{itemize}
 
-  \begin{itemize}
-  \tightlist
-  \item
-    Can you plot the sepal length against the sepal width?
-  \end{itemize}
-
-  We'll now do some exercises on data manipulation. Note that there are several ways to do basic data manipulation in R. You can use base R commands or if you prefer, you can use the \href{https://dplyr.tidyverse.org/}{dplyr} commands which are part of the \texttt{tidyverse} packages.
-  For example, to select columns, in base you can do:
-\end{enumerate}
+We'll now do some exercises on data manipulation. Note that there are several ways to do basic data manipulation in R. You can use base R commands or if you prefer, you can use the \href{https://dplyr.tidyverse.org/}{dplyr} commands which are part of the \texttt{tidyverse} packages.
+For example, to select columns, in base you can do:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -673,11 +688,12 @@ or using dplyr you can do
 \end{Shaded}
 
 \begin{itemize}
+\tightlist
 \item
   Can you select the column of the \texttt{iris} data that contains just the sepal length and add it to the sepal width?
-
-  To select only certain rows of the data (i.e.~to filter it), we can again use either base R or dplyr.
 \end{itemize}
+
+To select only certain rows of the data (i.e.~to filter it), we can again use either base R or dplyr.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -763,13 +779,10 @@ which is a type of structure used in R. This is convenient for some tasks, but n
 ## [4,]    0    0    0    4
 \end{verbatim}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{1}
-\tightlist
-\item
-  The table below shows the module marks for 5 students on the modules G11PRB (\(P\)) and G11STA (\(S\)).
-\end{enumerate}
+\paragraph*{Task 2}\label{task-2}
+\addcontentsline{toc}{paragraph}{Task 2}
+
+The table below shows the module marks for 5 students on the modules G11PRB (\(P\)) and G11STA (\(S\)).
 
 \begin{table}
 \centering
@@ -817,13 +830,10 @@ You can load the data into R using the following commands:
   Can you compute the covariance matrix using the definition in Equation \eqref{eq:samplecov}?
 \end{itemize}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{2}
-\tightlist
-\item
-  The \texttt{mtcars} dataset is another built-in dataset in R. You can read about it by typing \texttt{?mtcars} in R. Note that some of the variables are factors. You can ensure R treats them as factors by using the following command to create a dataset where they are listed as factors:
-\end{enumerate}
+\paragraph*{Task 3}\label{task-3}
+\addcontentsline{toc}{paragraph}{Task 3}
+
+The \texttt{mtcars} dataset is another built-in dataset in R. You can read about it by typing \texttt{?mtcars} in R. Note that some of the variables are factors. You can ensure R treats them as factors by using the following command to create a dataset where they are listed as factors:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -853,17 +863,14 @@ Work with the \texttt{mtcars2} dataframe when you use \texttt{ggplot2}.
   Find another type of plot from one of the plot galleries and try to create a similar plot with these data.
 \end{itemize}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{3}
-\tightlist
-\item
-  We can generate 100 samples from the multivariate normal distribution with mean vector
-  \[{\boldsymbol{\mu}}= \left(\begin{array}{c}1\\0\end{array}\right)\]
-  and covariance matrix
-  \[\boldsymbol{\Sigma}= \left(\begin{array}{cc}2&1\\1&2\end{array}\right)\]
-  as follows (you may need to install the R package \texttt{mvtnorm} first):
-\end{enumerate}
+\paragraph*{Task 4}\label{task-4}
+\addcontentsline{toc}{paragraph}{Task 4}
+
+We can generate 100 samples from the multivariate normal distribution with mean vector
+\[{\boldsymbol{\mu}}= \left(\begin{array}{c}1\\0\end{array}\right)\]
+and covariance matrix
+\[\boldsymbol{\Sigma}= \left(\begin{array}{cc}2&1\\1&2\end{array}\right)\]
+as follows (you may need to install the R package \texttt{mvtnorm} first):
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -884,13 +891,10 @@ Work with the \texttt{mtcars2} dataframe when you use \texttt{ggplot2}.
   Try changing \(n\), the number of samples (making it much larger say), and now recomputing the mean and covariance. What do you notice?
 \end{itemize}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{4}
-\tightlist
-\item
-  \textbf{Optional} Download the MNIST data from Moodle and load it into R.
-\end{enumerate}
+\paragraph*{Task 5}\label{task-5}
+\addcontentsline{toc}{paragraph}{Task 5}
+
+\textbf{Optional} Download the MNIST data from Moodle and load it into R.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1762,17 +1766,30 @@ You will be asked to prove the following results about \(\mathbf H\) in the exer
 Note that Property 3. is a special case of Property 5., and Property 4. is a special case of Property 6.
 However, it is useful to see these results in the simpler scalar case before moving onto the general matrix case.
 
+\section*{Key points}\label{key-points-1}
+\addcontentsline{toc}{section}{Key points}
+
+\begin{itemize}
+\tightlist
+\item
+  The \textbf{rank} of a matrix is the dimension of its column space (which equals that of its row space), and is at most \(\min(n,p)\). The rank--nullity theorem links the dimensions of the image and the kernel.
+\item
+  A symmetric matrix \(\mathbf A\) is \textbf{positive definite} if \(\mathbf x^\top\mathbf A\mathbf x> 0\) for all \(\mathbf x\neq {\boldsymbol 0}\), and \textbf{positive semi-definite} if \(\mathbf x^\top\mathbf A\mathbf x\geq 0\). Covariance matrices are always positive semi-definite.
+\item
+  \textbf{Orthogonal matrices} (\(\mathbf Q^\top\mathbf Q= \mathbf I\)) preserve lengths and angles: they rotate and reflect.
+\item
+  A \textbf{projection matrix} satisfies \(\mathbf P^2 = \mathbf P\). The orthogonal projection onto the column space of \(\mathbf A\) is \(\mathbf A(\mathbf A^\top\mathbf A)^{-1}\mathbf A^\top\), and least squares fitted values are an orthogonal projection of \(\mathbf y\).
+\item
+  The \textbf{centering matrix} \(\mathbf H= \mathbf I_n - \frac{1}{n}{\mathbf 1}_n{\mathbf 1}_n^\top\) is a symmetric projection matrix. \(\mathbf H\mathbf X\) removes the column means from \(\mathbf X\), and \(\mathbf X^\top\mathbf H\mathbf X= n\mathbf S\).
+\item
+  Vector derivatives: \(\frac{\partial}{\partial\mathbf x}\mathbf a^\top\mathbf x= \mathbf a\), and \(\frac{\partial}{\partial\mathbf x}\mathbf x^\top\mathbf A\mathbf x= 2\mathbf A\mathbf x\) for symmetric \(\mathbf A\). These are used with Lagrange multipliers throughout the module.
+\end{itemize}
+
 \section{Computer tasks}\label{tasks-ch2}
 
 This Chapter's computer tasks are short and sweet, as the focus has primarily been on the mathematics. Tasks for later chapters will be more challenging.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{-1}
-\tightlist
-\item
-  Let's consider some basic matrix computations in R. First, we show how to do matrix multiplication and addition
-\end{enumerate}
+Let's consider some basic matrix computations in R. First, we show how to do matrix multiplication and addition
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1928,22 +1945,17 @@ Note that numerical errors will start to appear quite quickly. For example, the 
 ## [2,] 6.938894e-17    1
 \end{verbatim}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Solve the linear system for \(\mathbf x\) using R.
-\end{enumerate}
+\paragraph*{Task 1}\label{task-1-1}
+\addcontentsline{toc}{paragraph}{Task 1}
+
+Solve the linear system for \(\mathbf x\) using R.
 
 \[\left(\begin{array}{ccc} 3&2&1\\2&1&3\\ 1&3&2\end{array}\right) \mathbf x=\left(\begin{array}{c} 1\\1\\ 1\end{array}\right)\]
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{1}
-\tightlist
-\item
-  Consider the \texttt{iris} dataset. Let \(\mathbf X\) be the 4 numerical variables
-\end{enumerate}
+\paragraph*{Task 2}\label{task-2-1}
+\addcontentsline{toc}{paragraph}{Task 2}
+
+Consider the \texttt{iris} dataset. Let \(\mathbf X\) be the 4 numerical variables
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2137,6 +2149,27 @@ Thus you'll see that it usually isn't worth computing the centering matrix when 
   \end{enumerate}
 
   \textbf{Comment}: Equation \eqref{eq:SinR} provides a convenient way to calculate the sample covariance matrix directly in R, given the data matrix \(\mathbf X\).
+\item
+  In this question we practise the vector differentiation rules from Section \ref{vectordiff}. These are used repeatedly later in the module, e.g.~to derive PCA, CCA and least squares.
+
+  \begin{enumerate}
+  \def\labelenumii{\roman{enumii}.}
+  \item
+    Let \(\mathbf a, \mathbf x\in \mathbb{R}^p\). By writing \(\mathbf a^\top\mathbf x= \sum_{j=1}^p a_j x_j\), show that
+    \[\frac{\partial}{\partial \mathbf x}(\mathbf a^\top\mathbf x) = \mathbf a.\]
+  \item
+    Let \(\mathbf A\) be a \(p\times p\) matrix. By writing \(\mathbf x^\top\mathbf A\mathbf x= \sum_{j=1}^p\sum_{k=1}^p a_{jk}x_jx_k\), show that
+    \[\frac{\partial}{\partial \mathbf x}(\mathbf x^\top\mathbf A\mathbf x) = (\mathbf A+ \mathbf A^\top)\mathbf x,\]
+    which equals \(2\mathbf A\mathbf x\) when \(\mathbf A\) is symmetric.
+  \item
+    Let \(\mathbf X\) be an \(n \times p\) matrix and \(\mathbf y\in \mathbb{R}^n\). Show that \(f(\boldsymbol \beta) = ||\mathbf y- \mathbf X\boldsymbol \beta||^2\) has gradient
+    \[\frac{\partial f}{\partial \boldsymbol \beta} = -2\mathbf X^\top(\mathbf y- \mathbf X\boldsymbol \beta),\]
+    and deduce that any minimiser satisfies \(\mathbf X^\top\mathbf X\boldsymbol \beta= \mathbf X^\top\mathbf y\). Find the Hessian of \(f\), and explain why any solution of this equation is a minimum of \(f\).
+  \item
+    Let \(\mathbf S\) be a symmetric \(p\times p\) matrix. We want to maximise \(\mathbf u^\top\mathbf S\mathbf u\) subject to \(\mathbf u^\top\mathbf u=1\). By differentiating the Lagrangian
+    \[\mathcal{L}(\mathbf u,\lambda)=\mathbf u^\top\mathbf S\mathbf u- \lambda(\mathbf u^\top\mathbf u- 1)\]
+    with respect to \(\mathbf u\), show that any stationary point \(\mathbf u\) is a unit eigenvector of \(\mathbf S\), and that the value of \(\mathbf u^\top\mathbf S\mathbf u\) there is the corresponding eigenvalue. What is the maximum value? (This is the key step in deriving PCA in Chapter \ref{pca}.)
+  \end{enumerate}
 \end{enumerate}
 
 \chapter{Matrix decompositions}\label{linalg-decomp}
@@ -2758,14 +2791,29 @@ You can see further demonstrations of image compression with the SVD \href{http:
 
 We will see much more of the SVD in later chapters.
 
-\section{Computer tasks}\label{tasks-ch3}
+\section*{Key points}\label{key-points-2}
+\addcontentsline{toc}{section}{Key points}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
+\begin{itemize}
 \tightlist
 \item
-  Finding the eigenvalues and eigenvectors of a matrix is easy in R.
-\end{enumerate}
+  \textbf{Spectral decomposition:} every symmetric matrix can be written \(\mathbf A= \mathbf Q\boldsymbol \Lambda\mathbf Q^\top = \sum_i \lambda_i \mathbf q_i\mathbf q_i^\top\), with real eigenvalues and orthonormal eigenvectors. \(\mathbf A\) is positive (semi-)definite if and only if all its eigenvalues are positive (non-negative).
+\item
+  Symmetric positive semi-definite matrices have a \textbf{matrix square root} \(\mathbf A^{1/2} = \mathbf Q\boldsymbol \Lambda^{1/2}\mathbf Q^\top\).
+\item
+  \textbf{SVD:} every \(n \times p\) matrix can be written \(\mathbf A= \mathbf U\boldsymbol{\Sigma}\mathbf V^\top\). The squared singular values \(\sigma_i^2\) are the non-zero eigenvalues of both \(\mathbf A^\top\mathbf A\) (eigenvectors \(\mathbf v_i\)) and \(\mathbf A\mathbf A^\top\) (eigenvectors \(\mathbf u_i\)).
+\item
+  \textbf{Optimisation results:} \(\max_{||\mathbf a||=1}\mathbf a^\top\boldsymbol{\Sigma}\mathbf a= \lambda_1\) (at \(\mathbf a= \mathbf v_1\)) and \(\max_{||\mathbf a||=||\mathbf b||=1}\mathbf a^\top\mathbf A\mathbf b= \sigma_1\) (at \(\mathbf u_1, \mathbf v_1\)). These are the engines behind PCA and CCA.
+\item
+  \textbf{Eckart--Young--Mirsky:} truncating the SVD after \(k\) terms gives the best rank-\(k\) approximation to \(\mathbf A\) in both the 2-norm and the Frobenius norm. The errors are \(\sigma_{k+1}\) and \(\big(\sum_{i>k}\sigma_i^2\big)^{1/2}\) respectively.
+\end{itemize}
+
+\section{Computer tasks}\label{tasks-ch3}
+
+\paragraph*{Task 1}\label{task-1-2}
+\addcontentsline{toc}{paragraph}{Task 1}
+
+Finding the eigenvalues and eigenvectors of a matrix is easy in R.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2836,13 +2884,10 @@ Since A is positive definite, we can calculate the symmetric, positive definite 
   Compute the difference between \(\mathbf A\) and \(\mathbf A'\) using the 2-norm and the Frobenius norm.
 \end{itemize}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{1}
-\tightlist
-\item
-  The singular value decomposition can be computed in R using the command \texttt{svd}. Let \(\mathbf X\) be the four numerical variables in the \texttt{iris} dataset with the column mean removed
-\end{enumerate}
+\paragraph*{Task 2}\label{task-2-2}
+\addcontentsline{toc}{paragraph}{Task 2}
+
+The singular value decomposition can be computed in R using the command \texttt{svd}. Let \(\mathbf X\) be the four numerical variables in the \texttt{iris} dataset with the column mean removed
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2869,14 +2914,15 @@ Since A is positive definite, we can calculate the symmetric, positive definite 
   Let \(\mathbf S\) be the sample covariance matrix of the iris dataset. What vector \(\mathbf x\) with \(||\mathbf x||=1\) maximizes \(\mathbf x^\top \mathbf S\mathbf x\)?
 \end{itemize}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{2}
-\item
-  Choose a few images from the \href{http://sipi.usc.edu/database/}{USC-SIPI Image Database} and repeat the image compression example from the notes. Which type of images compress well do you think?
-\item
-  We won't discuss how the SVD is computed in practice, but there are a variety of approaches that can be used. Try the following iterative approach for computing the first singular vectors:
-\end{enumerate}
+\paragraph*{Task 3}\label{task-3-1}
+\addcontentsline{toc}{paragraph}{Task 3}
+
+Choose a few images of your own (for example, photos from your phone saved as JPEG or PNG files) and repeat the image compression example from the notes. You can read an image into R with \texttt{jpeg::readJPEG("photo.jpg")} or \texttt{png::readPNG("image.png")}. This gives a height \(\times\) width \(\times\) 3 array, with one matrix for each of the red, green and blue colour channels, and you can compress each channel separately. Large photos are slow to decompose, so you may want to shrink them first, e.g.~keep every fourth pixel with \texttt{im{[}seq(1,\ dim(im){[}1{]},\ 4),\ seq(1,\ dim(im){[}2{]},\ 4),\ {]}}. Which types of image compress well, do you think?
+
+\paragraph*{Task 4}\label{task-4-1}
+\addcontentsline{toc}{paragraph}{Task 4}
+
+We won't discuss how the SVD is computed in practice, but there are a variety of approaches that can be used. Try the following iterative approach for computing the first singular vectors:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2901,7 +2947,7 @@ Since A is positive definite, we can calculate the symmetric, positive definite 
 \def\labelenumi{\arabic{enumi}.}
 \setcounter{enumi}{-1}
 \item
-  There is a great Twitter thread on the SVD by Daniela Witten. Read it \href{https://twitter.com/WomenInStat/status/1285610321747611653}{here}.
+  For a readable introduction to the geometry of the SVD, read David Austin's article \href{https://www.ams.org/publicoutreach/feature-column/fcarc-svd}{We Recommend a Singular Value Decomposition} in the AMS Feature Column.
 \item
   Let \(\boldsymbol{\Sigma}\) be an arbitrary covariance matrix.
 
@@ -3931,7 +3977,7 @@ Leicester City & -32.2 & -1.1\\
 
 Now that we have reduced the dimension to \(r=2\), we can visualise the differences between the teams.
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-24-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/prem-scores-S-1.pdf}}
 
 We might interpret the PCs as follows. The first PC seems to measure the difference in goals scored and conceded between teams. Low values of PC1 indicate good performance, and high values poor performance. Teams are rewarded with -0.79 for each positive goal difference, and -0.5 for each goal scored, whilst being penalised by 0.28 for every goal they concede. So a team with a large negative PC1 score tends to score lots of goals and concede few. If we rank teams by their PC1 score, and compare this with the rankings using 3 points for a win and 1 point for a draw we get a different ranking of the teams.
 
@@ -3953,7 +3999,7 @@ The above example raises the question of how many PCs should we use in practice.
 
 The scree graph for the football example is:
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-27-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-26-1.pdf}}
 
 There are many possible methods for choosing the number of PCs to retain for analysis, including:
 
@@ -4020,7 +4066,93 @@ Burnley & 0.18 & -0.10\\
 
 Overall for these data, doing PCA with \(\mathbf R\) instead of \(\mathbf S\) better summarizes the data (although this is just my subjective opinion - you may feel differently).
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-30-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/prem-scores-R-1.pdf}}
+
+\subsection{Correlation circle plots}\label{pca-circle}
+
+A useful way to see how the original variables relate to the principal components is to plot the \textbf{correlation} between each variable and the first two PC scores. This is called a \textbf{correlation circle plot} (or \textbf{variable plot}), and you will see it in the computer tasks and in many R packages (e.g.~\texttt{factoextra::fviz\_pca\_var} or \texttt{FactoMineR::PCA}).
+
+For PCA based on the covariance matrix \(\mathbf S=\mathbf V\boldsymbol \Lambda\mathbf V^\top\), the \(k\)th PC score of case \(i\) is \(y_{ik}=\mathbf v_k^\top(\mathbf x_i-\bar{\mathbf x})\). The sample covariance between variable \(j\) and the \(k\)th PC score is
+\[{\mathbb{C}\operatorname{ov}}(x_j, y_k) = \mathbf e_j^\top \mathbf S\mathbf v_k = \mathbf e_j^\top \lambda_k\mathbf v_k = \lambda_k v_{jk},\]
+where \(\mathbf e_j\) is the \(j\)th unit vector and \(v_{jk}\) is the \(j\)th element of \(\mathbf v_k\). Since \({\mathbb{V}\operatorname{ar}}(y_k)=\lambda_k\) and \({\mathbb{V}\operatorname{ar}}(x_j)=s_{jj}\), the correlation is
+\[{\mathbb{C}\operatorname{or}}(x_j, y_k) = \frac{\lambda_k v_{jk}}{\sqrt{s_{jj}}\sqrt{\lambda_k}} = \frac{\sqrt{\lambda_k}\, v_{jk}}{\sqrt{s_{jj}}}.\]
+For PCA based on the correlation matrix \(\mathbf R\), each \(s_{jj}=1\) and so \({\mathbb{C}\operatorname{or}}(x_j,y_k)=\sqrt{\lambda_k}\,v_{jk}\).
+
+The correlation circle plot represents each variable \(j\) as the point (or arrow from the origin to the point)
+\[\big({\mathbb{C}\operatorname{or}}(x_j,y_1),\ {\mathbb{C}\operatorname{or}}(x_j,y_2)\big).\]
+
+\textbf{Why a circle?} Because \(\mathbf S= \sum_k \lambda_k \mathbf v_k\mathbf v_k^\top\), we have \(s_{jj}=\sum_{k=1}^p \lambda_k v_{jk}^2\), and so
+\[\sum_{k=1}^p {\mathbb{C}\operatorname{or}}(x_j,y_k)^2 = \frac{1}{s_{jj}}\sum_{k=1}^p\lambda_k v_{jk}^2 = 1.\]
+Keeping only the first two terms, \({\mathbb{C}\operatorname{or}}(x_j,y_1)^2+{\mathbb{C}\operatorname{or}}(x_j,y_2)^2\leq 1\), so every point lies inside the unit circle. The sum of the first two squared correlations is the proportion of the variance of \(x_j\) explained by the first two PCs.
+
+\textbf{How to read it:}
+
+\begin{itemize}
+\tightlist
+\item
+  A variable whose point is \textbf{close to the circle} is well represented by the first two PCs. A variable near the \textbf{centre} is poorly represented, and conclusions about it from this plot are unreliable.
+\item
+  A variable pointing along the PC1 axis is strongly correlated with PC1 (and similarly for PC2). This is often the quickest way to interpret the PCs.
+\item
+  For variables that are well represented (near the circle), the angle between two arrows indicates their correlation: arrows pointing in a similar direction are positively correlated, arrows at right angles are roughly uncorrelated, and arrows pointing in opposite directions are negatively correlated. (The cosine of the angle approximates the correlation, and is exact if the two PCs explain all the variance of both variables.)
+\end{itemize}
+
+\subsubsection*{Football example continued}\label{football-example-continued-1}
+\addcontentsline{toc}{subsubsection}{Football example continued}
+
+For the PCA of the football data based on \(\mathbf R\), the correlations between the variables and the first two PCs are:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cor.vars }\OtherTok{\textless{}{-}} \FunctionTok{cor}\NormalTok{(tmp, prem.pca}\SpecialCharTok{$}\NormalTok{x[, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{2}\NormalTok{])}
+\FunctionTok{round}\NormalTok{(cor.vars, }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##      PC1   PC2
+## W  -0.97  0.17
+## D   0.30 -0.94
+## L   0.92  0.36
+## G  -0.93  0.24
+## GA  0.89  0.38
+## GD -0.99  0.00
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# the same thing using the formula above}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{sweep}\NormalTok{(prem.pca}\SpecialCharTok{$}\NormalTok{rotation[, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{2}\NormalTok{], }\DecValTok{2}\NormalTok{, prem.pca}\SpecialCharTok{$}\NormalTok{sdev[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{2}\NormalTok{], }\StringTok{"*"}\NormalTok{), }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##      PC1   PC2
+## W  -0.97  0.17
+## D   0.30 -0.94
+## L   0.92  0.36
+## G  -0.93  0.24
+## GA  0.89  0.38
+## GD -0.99  0.00
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{theta }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{2}\SpecialCharTok{*}\NormalTok{pi, }\AttributeTok{length.out =} \DecValTok{200}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{cos}\NormalTok{(theta), }\FunctionTok{sin}\NormalTok{(theta), }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{asp =} \DecValTok{1}\NormalTok{, }\AttributeTok{xlim =} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{1.2}\NormalTok{, }\FloatTok{1.2}\NormalTok{), }\AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{1.2}\NormalTok{, }\FloatTok{1.2}\NormalTok{),}
+     \AttributeTok{xlab =} \StringTok{"correlation with PC1"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"correlation with PC2"}\NormalTok{,}
+     \AttributeTok{main =} \StringTok{"Correlation circle: football data (PCA on R)"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{0}\NormalTok{, }\AttributeTok{v =} \DecValTok{0}\NormalTok{, }\AttributeTok{lty =} \DecValTok{3}\NormalTok{, }\AttributeTok{col =} \StringTok{"grey"}\NormalTok{)}
+\FunctionTok{arrows}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, cor.vars[, }\DecValTok{1}\NormalTok{], cor.vars[, }\DecValTok{2}\NormalTok{], }\AttributeTok{length =} \FloatTok{0.08}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#2a6fdb"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\NormalTok{nudge }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\AttributeTok{W =} \DecValTok{0}\NormalTok{, }\AttributeTok{D =} \DecValTok{0}\NormalTok{, }\AttributeTok{L =} \SpecialCharTok{{-}}\FloatTok{0.06}\NormalTok{, }\AttributeTok{G =} \FloatTok{0.04}\NormalTok{, }\AttributeTok{GA =} \FloatTok{0.06}\NormalTok{, }\AttributeTok{GD =} \DecValTok{0}\NormalTok{)   }\CommentTok{\# stop labels overlapping}
+\FunctionTok{text}\NormalTok{(}\FloatTok{1.13} \SpecialCharTok{*}\NormalTok{ cor.vars[, }\DecValTok{1}\NormalTok{], }\FloatTok{1.13} \SpecialCharTok{*}\NormalTok{ cor.vars[, }\DecValTok{2}\NormalTok{] }\SpecialCharTok{+}\NormalTok{ nudge[}\FunctionTok{rownames}\NormalTok{(cor.vars)],}
+     \FunctionTok{rownames}\NormalTok{(cor.vars), }\AttributeTok{cex =} \FloatTok{0.9}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\includegraphics[width=0.6\linewidth]{04-pca_files/figure-latex/pca-circle-plot-1} \end{center}
+
+All six variables lie close to the circle, so they are well represented by the first two PCs (which explain 96\% of the total variation). W, G and GD point one way along the PC1 axis and L and GA the other, confirming that PC1 measures overall performance (low PC1 = good team). D is almost entirely explained by PC2, which mainly distinguishes teams that draw a lot. W, G and GD point in almost the same direction, because winning, scoring and goal difference are very highly correlated (e.g.~\({\mathbb{C}\operatorname{or}}(W, GD) = 0.93\)); L and GA almost coincide; and W and L point in nearly opposite directions.
 
 \subsection{Population PCA}\label{population-pca}
 
@@ -4227,7 +4359,7 @@ I've made a clean version of the dataset available on Moodle, so you can try thi
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-31-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-30-1.pdf}}
 
 We can see there is quite a bit of variation between them.
 Now lets look at \(\bar{\mathbf x}\), the average 3.
@@ -4239,7 +4371,7 @@ Now lets look at \(\bar{\mathbf x}\), the average 3.
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-32-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-31-1.pdf}}
 
 We can use the \texttt{prcomp} command to find the principal components. Note that we can't use the \texttt{scale=TRUE} option as some of the columns are all 0, and so R throws an error as it cannot rescale these to have variance 1. Let's plot the first few principal components/eigenvectors/loading vectors.
 
@@ -4250,7 +4382,7 @@ We can use the \texttt{prcomp} command to find the principal components. Note th
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-33-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-32-1.pdf}}
 
 These show the main mode of variability in the 3s. Focusing on the first PC, we can see that this is a form of rotation and causes the 3 to slant either forward or backward. If we wanted a rank-2 approximation to the data we would use
 \[f(\mathbf y) = \bar{\mathbf x} + y_1 \mathbf v_1 + y_2 \mathbf v_2\]
@@ -4265,7 +4397,7 @@ Let's try reconstructing the data with \(r=2\).
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-34-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-33-1.pdf}}
 
 We can see that all of these 3s still look a lot like the average 3, but that they vary in their slant, and the heaviness of the line.
 
@@ -4277,7 +4409,7 @@ The scree plot shows a sharp decrease in the eigenvalues until about the 100th c
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-35-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-34-1.pdf}}
 
 It can also be useful to plot the cumulative sum of the total proportion of variance explained by a given number of principal components. I've drawn on horizontal lines at 90\% and 95\% of variance explained, to help identify when we cross these thresholds.
 We need 80 components to explain 90\% of the variance, and 138 components to explain 95\% of the variance.
@@ -4294,7 +4426,7 @@ We need 80 components to explain 90\% of the variance, and 138 components to exp
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-37-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-36-1.pdf}}
 
 Let's now look at the reconstruction using \(r=10, \;50, \;100\) and \(500\) components to see how the accuracy changes.
 
@@ -4306,7 +4438,7 @@ Let's now look at the reconstruction using \(r=10, \;50, \;100\) and \(500\) com
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-38-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-37-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -4316,7 +4448,7 @@ Let's now look at the reconstruction using \(r=10, \;50, \;100\) and \(500\) com
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-39-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-38-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -4326,7 +4458,7 @@ Let's now look at the reconstruction using \(r=10, \;50, \;100\) and \(500\) com
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-40-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-39-1.pdf}}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -4336,7 +4468,7 @@ Let's now look at the reconstruction using \(r=10, \;50, \;100\) and \(500\) com
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-41-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-40-1.pdf}}
 
 We can see that as the number of components increases the reconstructions start to look more like the original 12 images.
 
@@ -4349,7 +4481,7 @@ We can visualise the range of 3s by looking at a scatter plot of the first two p
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-42-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-41-1.pdf}}
 
 We can then find images that differ according to these two PC scores. The first plot below is the 3 with the smallest PC1 score, and the second has the largest PC1 score. The third plot has the smallest PC2 score, and the fourth plot the largest PC2 score.
 These four different 3s differ in more than just the first two principal components, but you can see the effect of the PC1 score is to slant the image forward or backward, whereas PC2 changes the thickness of the line.
@@ -4364,7 +4496,7 @@ These four different 3s differ in more than just the first two principal compone
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-43-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-42-1.pdf}}
 
 Finally, let's do PCA on a selection of the 60,000 images (not just the 3s). You can compute the SVD (which is what \texttt{prcomp} uses to do PCA) on a \(60,000 \times 784\) matrix, but it takes a long time on most computers, so here I've just computed the first two components (using the option \texttt{rank=2}) on a random selection of 5,000 images, which significantly speeds up the computation time.
 
@@ -4381,14 +4513,33 @@ Finally, let's do PCA on a selection of the 60,000 images (not just the 3s). You
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-44-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{04-pca_files/figure-latex/unnamed-chunk-43-1.pdf}}
 
 We can see from this scatter plot that the first two principal components do a surprisingly good job of separating and clustering the digits.
 
+\section*{Key points}\label{key-points-3}
+\addcontentsline{toc}{section}{Key points}
+
+\begin{itemize}
+\tightlist
+\item
+  PCA finds orthogonal directions of \textbf{maximum variance}. The loadings are the eigenvectors \(\mathbf v_j\) of \(\mathbf S\), and the variance of the \(j\)th PC is the eigenvalue \(\lambda_j\).
+\item
+  The \textbf{PC scores} are \(y_{ij} = \mathbf v_j^\top(\mathbf x_i - \bar{\mathbf x})\). Equivalently, if \(\mathbf H\mathbf X= \mathbf U\boldsymbol{\Sigma}\mathbf V^\top\), the loadings are \(\mathbf V\) and the scores are \(\mathbf H\mathbf X\mathbf V= \mathbf U\boldsymbol{\Sigma}\).
+\item
+  The PC scores have mean zero, are uncorrelated, and have decreasing variances \(\lambda_1 \geq \dots \geq \lambda_p\), which sum to the total variation \(\operatorname{tr}(\mathbf S)\).
+\item
+  Choose how many PCs to keep using the proportion of variance explained, a scree plot, or the eigenvalues above the average.
+\item
+  PCA on \(\mathbf S\) is \textbf{not scale invariant}. Use the correlation matrix \(\mathbf R\) (i.e.~standardise the variables) when they are measured on different scales.
+\item
+  The first \(k\) PCs also give the best rank-\(k\) reconstruction of the centred data (minimum squared error). Interpret the PCs using the loadings and correlation circle plots.
+\end{itemize}
+
 \section{Computer tasks}\label{pca-comptask}
 
-\paragraph*{Exercise 1}\label{exercise-1}
-\addcontentsline{toc}{paragraph}{Exercise 1}
+\paragraph*{Task 1}\label{task-1-3}
+\addcontentsline{toc}{paragraph}{Task 1}
 
 Using the \texttt{iris} dataset, familiarize yourself with the \texttt{prcomp} command and its output.
 
@@ -4418,8 +4569,8 @@ Now we will do the same thing again, but using the \texttt{svd} command.
   is the SVD of \(\mathbf H\mathbf X\).
 \end{itemize}
 
-\paragraph*{Exercise 2}\label{exercise-2}
-\addcontentsline{toc}{paragraph}{Exercise 2}
+\paragraph*{Task 2}\label{task-2-3}
+\addcontentsline{toc}{paragraph}{Task 2}
 
 In this question we will look at the crabs data from the \texttt{MASS} R package.
 We will focus on the 5 continuous variables, all measured in mm:
@@ -4497,21 +4648,20 @@ Some questions:
 
 Check the effect of each transformation on the principal components (the loadings/eigenvectors), the principal component scores, and the variance of the principal components (the eigenvalues).
 
-\paragraph*{Exercise 3}\label{exercise-3}
-\addcontentsline{toc}{paragraph}{Exercise 3}
+\paragraph*{Task 3}\label{task-3-2}
+\addcontentsline{toc}{paragraph}{Task 3}
 
-Download the final Premier League table for the 2022-23 season from
-\url{https://www.rotowire.com/soccer/league-table.php?season=2022}. There is a button to download the csv (comma separated variable) file in the bottom right hand corner.
+Download the file \texttt{prem202223.csv} from Moodle. It contains the final Premier League table for the 2022-23 season (the columns \texttt{W}, \texttt{D}, \texttt{L}, \texttt{G}, \texttt{GA} and \texttt{GD} are the season totals; the later columns split these into home and away matches).
 
 \begin{itemize}
 \item
-  Load the data into R using the command \texttt{read.csv}. Note that you may need to manually delete the first row of the csv file before doing this. This can be done by clicking on the file name in the File tab in Rstudio, or by opening the file in any text editor or spreadsheet.
+  Load the data into R using the command \texttt{read.csv}.
 \item
   Repeat the analysis from section \ref{pca:football}. Does the meaning of the principal components change? Was the 2022-23 league season notably different to the 2019-20 season (which is the season analysed in the notes)?
 \end{itemize}
 
-\paragraph*{Exercise 4}\label{exercise-4}
-\addcontentsline{toc}{paragraph}{Exercise 4}
+\paragraph*{Task 4}\label{task-4-2}
+\addcontentsline{toc}{paragraph}{Task 4}
 
 The \texttt{decathlon2} data from the \texttt{factoextra} package contains
 data on 27 different decathletes' performances during two different competitions. Let's start by extracting their performance in the 10 different decathlon events at the Olympics.
@@ -4528,6 +4678,36 @@ Conduct PCA on these data, thinking about whether it is appropriate to use the c
 Interpret the leading PCs.
 
 Plot the first two scores for the different athlete performances, labelling each point. From these plots, comment on particular strengths/weaknesses in some performances.
+
+\paragraph*{Task 5}\label{task-5-1}
+\addcontentsline{toc}{paragraph}{Task 5}
+
+In this task we use PCA to compress and reconstruct images of handwritten digits from the MNIST data (see Section \ref{pca-mnist}). Download \texttt{mnist.rda} from Moodle, and use the \texttt{plot.mnist} function from Task 5 of Chapter 1 to plot the images.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{load}\NormalTok{(}\StringTok{\textquotesingle{}mnist.rda\textquotesingle{}}\NormalTok{)}
+\NormalTok{X }\OtherTok{\textless{}{-}}\NormalTok{ mnist}\SpecialCharTok{$}\NormalTok{train}\SpecialCharTok{$}\NormalTok{x[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{2000}\NormalTok{, ]   }\CommentTok{\# 2000 images, each a vector of 784 pixel intensities}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\item
+  Carry out PCA on \texttt{X}. Should you use the covariance matrix or the correlation matrix here? How many principal components are needed to explain 90\% of the total variation?
+\item
+  Plot the mean image and the first few loading vectors (eigenvectors) as images. Can you interpret them?
+\item
+  If \(\mathbf V_k\) is the \(784 \times k\) matrix of the first \(k\) loading vectors, the reconstruction of image \(\mathbf x\) from its first \(k\) PC scores is
+  \[\hat{\mathbf x} = \bar{\mathbf x} + \mathbf V_k \mathbf V_k^\top (\mathbf x- \bar{\mathbf x}).\]
+  Reconstruct the first few images using \(k = 1, 5, 20, 50\) and \(100\) PCs, and plot them next to the original images. How many PCs do you need before the digits are easy to recognise?
+\item
+  For a range of values of \(k\), compute the average squared reconstruction error \(\frac{1}{n}\sum_{i=1}^n ||\mathbf x_i - \hat{\mathbf x}_i||^2\), and compare it with the sum of the discarded eigenvalues \(\sum_{j > k} \lambda_j\). What do you notice? Explain this using the results in Section \ref{an-alternative-view-of-pca}.
+\item
+  Now reconstruct some images from the MNIST \textbf{test} set, using the PCA from the training images. How does the reconstruction error compare with the training error?
+\item
+  Storing an image needs 784 numbers. How many numbers are needed to store 2000 images using their first \(k\) PC scores (remember that you also need to store \(\bar{\mathbf x}\) and \(\mathbf V_k\))? For which values of \(k\) does this save space?
+\end{enumerate}
 
 \section{Exercises}\label{exercises-1}
 
@@ -5260,6 +5440,98 @@ Interpretation of the 2nd CC: teams that have a lot of draws tend to be in low-s
 
 \pandocbounded{\includegraphics[keepaspectratio]{05-cca_files/figure-latex/unnamed-chunk-17-1.pdf}}
 
+\subsection{Correlation circle plots for CCA}\label{cca-circle}
+
+As with PCA (Section \ref{pca-circle}), the easiest way to interpret the canonical variables is often through the correlations between the original variables and the canonical variables. These are sometimes called \textbf{structure correlations}, and plotting them gives a \textbf{correlation circle plot}. This is what the \texttt{plt.cc} and \texttt{plt.var} functions in the \texttt{CCA} package draw, and you will use them in the computer tasks.
+
+For each original variable we compute its correlations with the first two canonical variables of the \(\mathbf x\) set, \(\eta_1\) and \(\eta_2\), and plot the point
+\[\big({\mathbb{C}\operatorname{or}}(\cdot,\eta_1),\ {\mathbb{C}\operatorname{or}}(\cdot,\eta_2)\big)\]
+for every \(\mathbf x\)-variable \textbf{and} every \(\mathbf y\)-variable on the same axes. (We could equally use \(\psi_1\) and \(\psi_2\); the picture is very similar when \(\sigma_1\) and \(\sigma_2\) are close to 1.)
+
+\textbf{Why a circle?} By Proposition \ref{prp:ccavar}, \(\eta_1\) and \(\eta_2\) are uncorrelated with unit variance. For any variable \(z\), \({\mathbb{C}\operatorname{or}}(z,\eta_1)^2 + {\mathbb{C}\operatorname{or}}(z,\eta_2)^2\) is then the proportion of the variance of \(z\) explained by a linear regression on \(\eta_1\) and \(\eta_2\), which is at most 1. So every point lies inside the unit circle, and a point on the circle is a variable that is a linear combination of \(\eta_1\) and \(\eta_2\).
+
+\textbf{\(\mathbf x\)- and \(\mathbf y\)-variables.} Using \(\mathbf S_{\mathbf y\mathbf x}\mathbf a_k = \sigma_k\mathbf S_{\mathbf y\mathbf y}\mathbf b_k\) (which follows from \(\mathbf Q^\top\mathbf u_k = \sigma_k\mathbf v_k\)), we find
+\[{\mathbb{C}\operatorname{ov}}(y_j,\eta_k) = \mathbf e_j^\top\mathbf S_{\mathbf y\mathbf x}\mathbf a_k = \sigma_k\,\mathbf e_j^\top \mathbf S_{\mathbf y\mathbf y}\mathbf b_k = \sigma_k {\mathbb{C}\operatorname{ov}}(y_j,\psi_k),
+\quad\text{so}\quad {\mathbb{C}\operatorname{or}}(y_j,\eta_k) = \sigma_k{\mathbb{C}\operatorname{or}}(y_j,\psi_k).\]
+The \(\mathbf y\)-variables are therefore drawn towards the centre by a factor \(\sigma_k\) in direction \(k\): if a canonical correlation is small, the \(\mathbf y\)-variables have little to say about the corresponding direction.
+
+\textbf{How to read it:}
+
+\begin{itemize}
+\tightlist
+\item
+  A variable near the circle is well described by the first two canonical variables; one near the centre is not.
+\item
+  A variable lying along the \(\eta_1\) axis is strongly related to the first canonical pair. This tells us what the first pair ``means''.
+\item
+  \(\mathbf x\)- and \(\mathbf y\)-variables pointing in the same direction are positively correlated, and those pointing in opposite directions are negatively correlated. This is how CCA links the two sets of variables.
+\item
+  An inner circle of radius 0.5 is often added (as \texttt{plt.cc} does); variables inside it have only weak correlations with both canonical variables.
+\end{itemize}
+
+\subsubsection*{Example continued}\label{example-continued-1}
+\addcontentsline{toc}{subsubsection}{Example continued}
+
+For the football data, \(\mathbf x=(W, D)\) and \(\mathbf y=(G, GA)\), so there are only two canonical pairs.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{eta12 }\OtherTok{\textless{}{-}} \FunctionTok{as.matrix}\NormalTok{(Xcent) }\SpecialCharTok{\%*\%} \FunctionTok{cbind}\NormalTok{(a1, a2)   }\CommentTok{\# first two CC variables for X}
+\NormalTok{psi12 }\OtherTok{\textless{}{-}} \FunctionTok{as.matrix}\NormalTok{(Ycent) }\SpecialCharTok{\%*\%} \FunctionTok{cbind}\NormalTok{(b1, b2)   }\CommentTok{\# first two CC variables for Y}
+\NormalTok{cor.X }\OtherTok{\textless{}{-}} \FunctionTok{cor}\NormalTok{(X, eta12); cor.Y }\OtherTok{\textless{}{-}} \FunctionTok{cor}\NormalTok{(Y, eta12)}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{rbind}\NormalTok{(cor.X, cor.Y), }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     [,1]  [,2]
+## W  -0.95 -0.30
+## D   0.18  0.98
+## G  -0.85 -0.33
+## GA  0.91 -0.22
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# check cor(y\_j, eta\_k) = sigma\_k cor(y\_j, psi\_k)}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{sweep}\NormalTok{(}\FunctionTok{cor}\NormalTok{(Y, psi12), }\DecValTok{2}\NormalTok{, Q\_svd}\SpecialCharTok{$}\NormalTok{d, }\StringTok{"*"}\NormalTok{), }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     [,1]  [,2]
+## G  -0.85 -0.33
+## GA  0.91 -0.22
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{theta }\OtherTok{\textless{}{-}} \FunctionTok{seq}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{2}\SpecialCharTok{*}\NormalTok{pi, }\AttributeTok{length.out =} \DecValTok{200}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{cos}\NormalTok{(theta), }\FunctionTok{sin}\NormalTok{(theta), }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{asp =} \DecValTok{1}\NormalTok{, }\AttributeTok{xlim =} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{1.2}\NormalTok{, }\FloatTok{1.2}\NormalTok{), }\AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\FloatTok{1.2}\NormalTok{, }\FloatTok{1.2}\NormalTok{),}
+     \AttributeTok{xlab =} \FunctionTok{expression}\NormalTok{(}\StringTok{"correlation with "} \SpecialCharTok{*}\NormalTok{ eta[}\DecValTok{1}\NormalTok{]), }\AttributeTok{ylab =} \FunctionTok{expression}\NormalTok{(}\StringTok{"correlation with "} \SpecialCharTok{*}\NormalTok{ eta[}\DecValTok{2}\NormalTok{]),}
+     \AttributeTok{main =} \StringTok{"Correlation circle: football CCA"}\NormalTok{)}
+\FunctionTok{lines}\NormalTok{(}\FloatTok{0.5} \SpecialCharTok{*} \FunctionTok{cos}\NormalTok{(theta), }\FloatTok{0.5} \SpecialCharTok{*} \FunctionTok{sin}\NormalTok{(theta), }\AttributeTok{lty =} \DecValTok{3}\NormalTok{, }\AttributeTok{col =} \StringTok{"grey"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{0}\NormalTok{, }\AttributeTok{v =} \DecValTok{0}\NormalTok{, }\AttributeTok{lty =} \DecValTok{3}\NormalTok{, }\AttributeTok{col =} \StringTok{"grey"}\NormalTok{)}
+\FunctionTok{arrows}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, cor.X[, }\DecValTok{1}\NormalTok{], cor.X[, }\DecValTok{2}\NormalTok{], }\AttributeTok{length =} \FloatTok{0.08}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#2a6fdb"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{arrows}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, cor.Y[, }\DecValTok{1}\NormalTok{], cor.Y[, }\DecValTok{2}\NormalTok{], }\AttributeTok{length =} \FloatTok{0.08}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#e07a1f"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(}\FloatTok{1.15} \SpecialCharTok{*}\NormalTok{ cor.X[, }\DecValTok{1}\NormalTok{], }\FloatTok{1.15} \SpecialCharTok{*}\NormalTok{ cor.X[, }\DecValTok{2}\NormalTok{] }\SpecialCharTok{+} \FloatTok{0.06}\NormalTok{, }\FunctionTok{rownames}\NormalTok{(cor.X), }\AttributeTok{col =} \StringTok{"\#2a6fdb"}\NormalTok{, }\AttributeTok{font =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{text}\NormalTok{(}\FloatTok{1.15} \SpecialCharTok{*}\NormalTok{ cor.Y[, }\DecValTok{1}\NormalTok{], }\FloatTok{1.15} \SpecialCharTok{*}\NormalTok{ cor.Y[, }\DecValTok{2}\NormalTok{] }\SpecialCharTok{{-}} \FloatTok{0.06}\NormalTok{, }\FunctionTok{rownames}\NormalTok{(cor.Y), }\AttributeTok{col =} \StringTok{"\#e07a1f"}\NormalTok{, }\AttributeTok{font =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"bottomleft"}\NormalTok{, }\FunctionTok{c}\NormalTok{(}\StringTok{"x: W, D"}\NormalTok{, }\StringTok{"y: G, GA"}\NormalTok{), }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#2a6fdb"}\NormalTok{, }\StringTok{"\#e07a1f"}\NormalTok{), }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\includegraphics[width=0.6\linewidth]{05-cca_files/figure-latex/cca-circle-plot-1} \end{center}
+
+The two \(\mathbf x\)-variables lie exactly on the circle, because with \(p=2\) the variables W and D are linear combinations of \(\eta_1\) and \(\eta_2\). The \(\mathbf y\)-variables lie just inside it.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{First pair.} W lies almost along the (negative) \(\eta_1\) axis, so \(\eta_1\) is essentially minus the number of wins. G points in nearly the same direction as W and GA in the opposite direction: teams that win a lot score many goals and concede few. This is the ``points total versus goal difference'' relationship found above, with canonical correlation 0.955.
+\item
+  \textbf{Second pair.} D lies almost along the \(\eta_2\) axis, so \(\eta_2\) is essentially the number of draws. Both G and GA have small negative correlations with \(\eta_2\): teams that draw a lot tend to play in lower-scoring games. Because \(\sigma_2 = 0.705\) is smaller than \(\sigma_1\), the \(\mathbf y\)-variables are pulled further in towards the centre in this direction.
+\end{itemize}
+
 \section{Properties}\label{properties}
 
 The CC variables have a mean of zero. Their correlation structure is given in the following proposition:
@@ -5416,76 +5688,133 @@ and similarly for the constraints \(\tilde{\mathbf a}_i^\top \tilde{\mathbf S}_{
   the CC variables are unchanged, since \(\tilde{\mathbf a}_j^\top(\mathbf h_i-\bar{\mathbf h})=\mathbf a_j^\top {\mathbf T}^{-1}{\mathbf T}(\mathbf x_i-\bar{\mathbf x})=\mathbf a_j^\top(\mathbf x_i-\bar{\mathbf x})=\eta_{ij}\), and similarly for the \(\psi_{ij}\).
 \end{itemize}
 
-\section{Computer tasks}\label{computer-tasks-1}
+\section{Testing how many canonical correlations are non-zero}\label{cca-test}
 
-\paragraph*{Task 1}\label{task-1}
-\addcontentsline{toc}{paragraph}{Task 1}
+\textbf{This section is non-examinable.} It is included because the test is useful in practice, for example in the computer tasks.
 
-Consider again the crabs dataset you looked at in the exercises in the chapter on PCA (see \ref{pca-comptask}).
-We now consider a canonical correlation analysis in which one set of variables, the \(\mathbf x\)-set, is given by CL and CW and the
-other set, the \(\mathbf y\)-set, is given by FL, RW and BD.
+So far we have used CCA purely as a descriptive method. The sample canonical correlations \(\sigma_1 \geq \sigma_2 \geq \dots \geq \sigma_m\), where \(m = \min(p, q)\), are never exactly zero, even if \(\mathbf x\) and \(\mathbf y\) are independent. So a natural question is: how many of the canonical correlations reflect real relationships, and how many could be explained by noise?
 
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{library}\NormalTok{(MASS)}
-\FunctionTok{library}\NormalTok{(dplyr)}
-\NormalTok{?crabs           }\CommentTok{\# read the help page to find out about the dataset}
-\NormalTok{X1 }\OtherTok{=}\NormalTok{ crabs }\SpecialCharTok{\%\textgreater{}\%}\NormalTok{ dplyr}\SpecialCharTok{::}\FunctionTok{select}\NormalTok{(CL, CW)  }\SpecialCharTok{\%\textgreater{}\%}\FunctionTok{as.matrix}\NormalTok{()  }
-\NormalTok{Y1 }\OtherTok{=}\NormalTok{ crabs }\SpecialCharTok{\%\textgreater{}\%}\NormalTok{ dplyr}\SpecialCharTok{::}\FunctionTok{select}\NormalTok{(FL, RW, BD) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{as.matrix}\NormalTok{()            }
-\end{Highlighting}
-\end{Shaded}
+To answer this we need a statistical model. Suppose that the \(\mathbf z_i = (\mathbf x_i^\top, \mathbf y_i^\top)^\top\), \(i = 1, \ldots, n\), are IID multivariate normal (see Chapter \ref{multinormal}). Let \(\rho_1 \geq \rho_2 \geq \dots \geq \rho_m\) be the \textbf{population} canonical correlations: the canonical correlations we would get using the population covariance matrix \(\boldsymbol{\Sigma}\) in place of \(\mathbf S\). The sample canonical correlations \(\sigma_j\) are estimates of the \(\rho_j\).
 
-\begin{enumerate}
-\def\labelenumi{\roman{enumi}.}
-\item
-  calculate \({\bf S}_{\bf x x}^{-1/2}\) and \({\bf S}_{\bf yy}^{-1/2}\) by first computing the spectral decomposition of \(\mathbf S_{xx}\) and \(\mathbf S_{yy}\).
-\item
-  Now calculate the matrix \(\mathbf Q\) and compute its singular value decomposition.
-\end{enumerate}
+\subsubsection*{The hypotheses}\label{the-hypotheses}
+\addcontentsline{toc}{subsubsection}{The hypotheses}
 
-\begin{enumerate}
-\def\labelenumi{\roman{enumi}.}
-\setcounter{enumi}{2}
-\item
-  Compute the first pair of CC vectors and CC variables \(\eta_1\) and \(\psi_1\). What is the 1st canonical correlation?
-\item
-  Plot \(\psi_1\) vs \(\eta_1\). What does the plot tell you (if anything)?
-\item
-  Repeat the above to find the second pair of CC vectors, and the second set of CC variables/scores, and plot these against each other and against the first CC scores. Is there any interesting structure in any of the plots? Which plots suggest random scatter?
-\end{enumerate}
+For \(t = 0, 1, \ldots, m-1\) we test
+\[H_t: \rho_{t+1} = \rho_{t+2} = \dots = \rho_m = 0 \quad (\text{at most } t \text{ canonical correlations are non-zero})\]
+against the alternative that at least one of \(\rho_{t+1}, \ldots, \rho_m\) is non-zero.
 
-\begin{enumerate}
-\def\labelenumi{\roman{enumi}.}
-\setcounter{enumi}{5}
+\(H_0\) says that all the canonical correlations are zero. This is the same as \(\boldsymbol{\Sigma}_{\mathbf x\mathbf y} = \mathbf{0}\), i.e.~(for multivariate normal data) \(\mathbf x\) and \(\mathbf y\) are independent.
+
+\subsubsection*{The test statistic}\label{the-test-statistic}
+\addcontentsline{toc}{subsubsection}{The test statistic}
+
+The test is based on \textbf{Wilks' lambda},
+\[\Lambda_t = \prod_{j=t+1}^{m} (1 - \sigma_j^2).\]
+Each term in the product lies between 0 and 1. If the canonical correlations \(\sigma_{t+1}, \ldots, \sigma_m\) are all close to zero then \(\Lambda_t\) is close to 1, whereas if any of them is large then \(\Lambda_t\) is small. So we reject \(H_t\) when \(\Lambda_t\) is small. (\(\Lambda_0 = |\mathbf S| / (|\mathbf S_{\mathbf x\mathbf x}||\mathbf S_{\mathbf y\mathbf y}|)\) is the likelihood ratio test statistic for testing independence of \(\mathbf x\) and \(\mathbf y\).)
+
+To get a \(p\)-value we need the distribution of \(\Lambda_t\) under \(H_t\). This is complicated, but there are good approximations:
+
+\begin{itemize}
 \tightlist
 \item
-  Finally, repeat the analysis above using the \texttt{cc} command and \texttt{plt.cc} from the package \texttt{CCA} which you will need to download.
-\end{enumerate}
+  \textbf{Bartlett's approximation}: \(-\left(n - 1 - \frac{p+q+1}{2}\right) \log \Lambda_t\) is approximately \(\chi^2_{(p-t)(q-t)}\) under \(H_t\).
+\item
+  \textbf{Rao's approximation} transforms \(\Lambda_t\) into a statistic with an approximate \(F\) distribution. This is more accurate when \(n\) is small, and is what the \texttt{CCP} package uses.
+\end{itemize}
+
+The two approximations usually give very similar \(p\)-values.
+
+We test the hypotheses in order. First test \(H_0\). If \(H_0\) is rejected, test \(H_1\), and so on. We stop at the first hypothesis \(H_t\) that is not rejected, and conclude that there are \(t\) non-zero canonical correlations.
+
+\subsubsection*{Example continued}\label{example-continued-2}
+\addcontentsline{toc}{subsubsection}{Example continued}
+
+The \texttt{p.asym} function in the \texttt{CCP} package carries out these tests. (Install the package first with \texttt{install.packages("CCP")}.) It needs the sample canonical correlations, the sample size \(n\) and the dimensions \(p\) and \(q\). For the football data:
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{cca}\OtherTok{\textless{}{-}}\FunctionTok{cc}\NormalTok{(X1,Y1)}
-\FunctionTok{plt.cc}\NormalTok{(cca, }\AttributeTok{var.label=}\ConstantTok{TRUE}\NormalTok{)}
+\FunctionTok{library}\NormalTok{(CCP)}
+\NormalTok{rho }\OtherTok{\textless{}{-}}\NormalTok{ Q\_svd}\SpecialCharTok{$}\NormalTok{d                     }\CommentTok{\# the sample canonical correlations}
+\NormalTok{res }\OtherTok{\textless{}{-}} \FunctionTok{p.asym}\NormalTok{(rho, }\AttributeTok{N =} \FunctionTok{nrow}\NormalTok{(X), }\AttributeTok{p =} \FunctionTok{ncol}\NormalTok{(X), }\AttributeTok{q =} \FunctionTok{ncol}\NormalTok{(Y), }\AttributeTok{tstat =} \StringTok{"Wilks"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-\paragraph*{Task 2}\label{task-2}
-\addcontentsline{toc}{paragraph}{Task 2}
+\begin{verbatim}
+## Wilks' Lambda, using F-approximation (Rao's F):
+##                stat   approx df1 df2      p.value
+## 1 to 2:  0.04411747 30.08770   4  32 1.957391e-10
+## 2 to 2:  0.50229439 16.84469   1  17 7.399204e-04
+\end{verbatim}
 
-The data for previous Premier League seasons is available at:
+There is one row of output for each hypothesis:
 
-\url{https://www.rotowire.com/soccer/league-table.php?season=2022}
+\begin{itemize}
+\tightlist
+\item
+  The row labelled \texttt{1\ to\ 2} uses canonical correlations 1 to 2, i.e.~it tests \(H_0: \rho_1 = \rho_2 = 0\).
+\item
+  The row labelled \texttt{2\ to\ 2} leaves out \(\sigma_1\) and tests \(H_1: \rho_2 = 0\).
+\end{itemize}
 
-There is a button to download the csv (comma separated variable) file in the bottom right hand corner. Read the data into R (hint: try the \texttt{read.csv} command).
+In general, the row labelled \texttt{k\ to\ m} tests \(H_{k-1}\). The columns are:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{stat}: Wilks' lambda \(\Lambda_t\);
+\item
+  \texttt{approx}: the value of Rao's \(F\) statistic;
+\item
+  \texttt{df1} and \texttt{df2}: the degrees of freedom of the \(F\) distribution;
+\item
+  \texttt{p.value}: the \(p\)-value of the test.
+\end{itemize}
+
+Here, the \(p\)-value for \(H_0\) is \(\ensuremath{2\times 10^{-10}}\), so there is overwhelming evidence that wins and draws are related to goals scored and conceded (which is hardly surprising!). The \(p\)-value for \(H_1\) is \(\ensuremath{7.4\times 10^{-4}}\), so we also reject \(H_1\). There is strong evidence that the second canonical correlation, \(\sigma_2 = 0.705\), is non-zero as well: both canonical pairs reflect real relationships.
+
+A few words of caution:
+
+\begin{itemize}
+\tightlist
+\item
+  The test assumes the observations are independent and multivariate normal. The football data are counts, and the 20 teams all play each other, so neither assumption holds exactly. With non-normal data the \(p\)-values are only rough guides. (\texttt{CCP} also provides a permutation test, \texttt{p.perm}, which does not assume normality.)
+\item
+  A small \(p\)-value says that a canonical correlation is unlikely to be exactly zero, not that it is large or interpretable. With large \(n\), even very small canonical correlations will be statistically significant.
+\end{itemize}
+
+\section*{Key points}\label{key-points-4}
+\addcontentsline{toc}{section}{Key points}
+
+\begin{itemize}
+\tightlist
+\item
+  CCA finds linear combinations \(\eta = \mathbf a^\top\mathbf x\) and \(\psi = \mathbf b^\top\mathbf y\) with the \textbf{largest possible correlation}, where the two sets of variables are \(\mathbf x\) and \(\mathbf y\).
+\item
+  The solution comes from the SVD of \(\mathbf Q= \mathbf S_{\mathbf x\mathbf x}^{-1/2}\mathbf S_{\mathbf x\mathbf y}\mathbf S_{\mathbf y\mathbf y}^{-1/2} = \sum_k \sigma_k\mathbf u_k\mathbf v_k^\top\). The \textbf{canonical correlations} are the singular values \(\sigma_k\), and the CC vectors are \(\mathbf a_k = \mathbf S_{\mathbf x\mathbf x}^{-1/2}\mathbf u_k\) and \(\mathbf b_k = \mathbf S_{\mathbf y\mathbf y}^{-1/2}\mathbf v_k\).
+\item
+  There are at most \(\min(p,q)\) pairs. \({\mathbb{C}\operatorname{or}}(\eta_k,\psi_k) = \sigma_k\), and all other pairs of CC variables are uncorrelated.
+\item
+  The canonical correlations are \textbf{invariant} to non-singular linear transformations of \(\mathbf x\) and of \(\mathbf y\) (e.g.~standardising), but the CC vectors change.
+\item
+  Interpret the CC variables through their correlations with the original variables (structure correlations), for example in a correlation circle plot.
+\item
+  When \(q = 1\), the first CC vector is proportional to the least squares coefficient vector, so CCA generalises linear regression.
+\end{itemize}
+
+\section{Computer tasks}\label{computer-tasks-1}
+
+\paragraph*{Task 1}\label{task-1-4}
+\addcontentsline{toc}{paragraph}{Task 1}
+
+Download the file \texttt{prem202223.csv} from Moodle. It contains the final Premier League table for the 2022-23 season (the columns \texttt{W}, \texttt{D}, \texttt{L}, \texttt{G}, \texttt{GA} and \texttt{GD} are the season totals; the later columns split these into home and away matches). Read the data into R using the \texttt{read.csv} command.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\AttributeTok{file=}\StringTok{"/YOURDIRECTORY/prem\_league\_data.csv"}\NormalTok{, }
-\AttributeTok{header=}\ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{prem2223 }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"prem202223.csv"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
-If you are not sure what the name of YOURDIRECTORY is where the file is located, then a useful command to find out is \texttt{file.choose()}
+If R can't find the file, either move it into your working directory or use \texttt{read.csv(file.choose())} to pick it with a file browser.
 
 \begin{enumerate}
 \def\labelenumi{\roman{enumi}.}
@@ -5495,7 +5824,7 @@ If you are not sure what the name of YOURDIRECTORY is where the file is located,
   Give an interpretation of the CC scores. One way of doing this is to think about the correlation between the original variables and the scores (the transformed variables). Note that there are four different correlation matrices we can look at to aid interpretation: correlation between X and \(\eta\), \(X\) and \(\psi\), \(Y\) and \(\eta\), and \(Y\) and \(\psi\).
 \end{enumerate}
 
-Circle plots can also help. Look at the help page for \texttt{plt.cc} and try some circle plots.
+Correlation circle plots (see Section \ref{cca-circle}) can also help. Look at the help page for \texttt{plt.cc}, which draws them, and try some circle plots.
 
 \begin{enumerate}
 \def\labelenumi{\roman{enumi}.}
@@ -5514,8 +5843,8 @@ Circle plots can also help. Look at the help page for \texttt{plt.cc} and try so
 \end{Highlighting}
 \end{Shaded}
 
-\paragraph*{Task 3}\label{task-3}
-\addcontentsline{toc}{paragraph}{Task 3}
+\paragraph*{Task 2}\label{task-2-4}
+\addcontentsline{toc}{paragraph}{Task 2}
 
 We will now look at data measured from 600 first year university students. Measurements were made on three psychological variables:
 
@@ -5547,7 +5876,8 @@ and gender (1=Male, 0 = Female) We are interested in how the set of psychologica
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\NormalTok{mm }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"https://stats.idre.ucla.edu/stat/data/mmreg.csv"}\NormalTok{)}
+\NormalTok{mm }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"mmreg.csv"}\NormalTok{)  }\CommentTok{\# download mmreg.csv from Moodle}
+\CommentTok{\# (the same data are in the candisc package: data(PsyAcad, package = "candisc"))}
 \FunctionTok{colnames}\NormalTok{(mm) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Control"}\NormalTok{, }\StringTok{"Concept"}\NormalTok{, }\StringTok{"Motivation"}\NormalTok{,}
                   \StringTok{"Read"}\NormalTok{, }\StringTok{"Write"}\NormalTok{, }\StringTok{"Math"}\NormalTok{,}
     \StringTok{"Science"}\NormalTok{, }\StringTok{"Sex"}\NormalTok{)}
@@ -5558,6 +5888,75 @@ and gender (1=Male, 0 = Female) We are interested in how the set of psychologica
 \end{Shaded}
 
 Conduct CCA on these data. Provide an interpretation of your results.
+
+\paragraph*{Task 3}\label{task-3-3}
+\addcontentsline{toc}{paragraph}{Task 3}
+
+The \texttt{decathlon} data in the \texttt{FactoMineR} package give the results of 41 decathlon performances from two competitions in 2004 (the Athens Olympics and the Decastar meeting). The ten events fall naturally into two sets: the running events, measured as times in seconds, and the field events, measured as distances or heights in metres.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(FactoMineR)}
+\FunctionTok{data}\NormalTok{(decathlon)}
+\NormalTok{X }\OtherTok{\textless{}{-}}\NormalTok{ decathlon[, }\FunctionTok{c}\NormalTok{(}\StringTok{"100m"}\NormalTok{, }\StringTok{"400m"}\NormalTok{, }\StringTok{"110m.hurdle"}\NormalTok{, }\StringTok{"1500m"}\NormalTok{)]}
+\NormalTok{Y }\OtherTok{\textless{}{-}}\NormalTok{ decathlon[, }\FunctionTok{c}\NormalTok{(}\StringTok{"Long.jump"}\NormalTok{, }\StringTok{"Shot.put"}\NormalTok{, }\StringTok{"High.jump"}\NormalTok{, }\StringTok{"Discus"}\NormalTok{, }\StringTok{"Pole.vault"}\NormalTok{, }\StringTok{"Javeline"}\NormalTok{)]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\item
+  Look at the cross-correlation matrix \texttt{cor(X,\ Y)}. Which running and field events are most strongly related? Why are so many of the correlations negative?
+\item
+  Carry out a CCA of \texttt{X} and \texttt{Y} using the standardised variables (\texttt{scale(X)} and \texttt{scale(Y)}). You can do this by hand using the SVD of \(\mathbf Q\) as in the notes, or check your answer with \texttt{cancor()} or the \texttt{CCA} package. What are the canonical correlations?
+\item
+  Interpret the first two pairs of canonical variables. It is easiest to do this using the correlations between each canonical variable and the original events, e.g.~\texttt{cor(X,\ eta)}.
+\item
+  Plot the first pair of canonical variables against each other, labelling each point with the athlete's name. Which athletes stand out, and why?
+\item
+  How do the first canonical variables relate to the total decathlon score, \texttt{decathlon\$Points}?
+\item
+  Would your canonical correlations change if you did not standardise the variables first? What about the canonical correlation vectors? Explain your answer using the invariance properties of CCA.
+\item
+  Some athletes appear twice in the data (once for each competition). Why might this matter?
+\end{itemize}
+
+\paragraph*{Task 4}\label{task-4-3}
+\addcontentsline{toc}{paragraph}{Task 4}
+
+The file \texttt{worldbank\_development\_health.csv} (available on Moodle) contains data for 173 countries from the World Bank's World Development Indicators, using the most recent value for each country between 2018 and 2023. The variables fall into two sets.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Development} (\(\mathbf x\)): \texttt{log\_gdp\_pc} (log\(_{10}\) GDP per capita, PPP), \texttt{urban} (\% of the population living in urban areas), \texttt{electricity} (\% with access to electricity) and \texttt{female\_lab} (female labour force participation, \% of women aged 15+).
+\item
+  \textbf{Health} (\(\mathbf y\)): \texttt{life\_exp} (life expectancy at birth), \texttt{infant\_mort} (infant deaths per 1,000 live births), \texttt{fertility} (births per woman), \texttt{adol\_fert} (births per 1,000 women aged 15--19) and \texttt{maternal\_mort} (maternal deaths per 100,000 live births).
+\end{itemize}
+
+The file also contains each country's \texttt{region} and World Bank \texttt{income} group. (If you are interested, the data were downloaded using the \texttt{WDI} R package; see \texttt{?WDI}.)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{wb }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"worldbank\_development\_health.csv"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\item
+  Draw a pairs plot of the health variables. Why might it be sensible to analyse the logs of \texttt{infant\_mort} and \texttt{maternal\_mort} rather than the raw values? Make this change (GDP per capita is already on a log scale).
+\item
+  Carry out CCA of the development variables against the (transformed) health variables. What are the canonical correlations? How many appear to be important? (You could use the test in Section \ref{cca-test}.)
+\item
+  Interpret the first pair of canonical variables, using the correlations between the canonical variables and the original variables. Draw a correlation circle plot (Section \ref{cca-circle}).
+\item
+  Look at \texttt{cor(X,\ Y)}. Female labour force participation is almost uncorrelated with every one of the health variables, yet it dominates the second canonical variable \(\eta_2\). How can this be? Interpret the second pair, and plot \(\psi_2\) against \(\eta_2\) coloured by \texttt{region}.
+\item
+  Which countries have much better or much worse health than their level of development would predict? (Hint: look at \(\psi_1 - \sigma_1\eta_1\).) Can you suggest an explanation?
+\item
+  Repeat the analysis without taking logs of the mortality rates, and using GDP per capita rather than its log. Do the canonical correlations change? Does this contradict the invariance results for CCA?
+\item
+  Does this analysis show that economic development \emph{causes} better health? Discuss.
+\end{itemize}
 
 \section{Exercises}\label{exercises-2}
 
@@ -5644,7 +6043,7 @@ You can download the data set \texttt{sales2.csv} from Moodle. The following ana
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{05-cca-ex_files/figure-latex/unnamed-chunk-9-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{05-cca-ex_files/figure-latex/unnamed-chunk-11-1.pdf}}
 
 The following gives the correlation between the original variables and the transformed variables
 
@@ -5722,6 +6121,7 @@ The following gives the correlation between the original variables and the trans
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \setcounter{enumi}{2}
+\tightlist
 \item
   Suppose that \(\mathbf z= (\mathbf x^\top \mathbf y^\top)^\top\) is a random vector, where both \(\mathbf x\) and \(\mathbf y\) are sub-vectors of dimension \(p\), so that \(\mathbf z\) is \((2p)\times 1\). Define
   \[{\mathbb{V}\operatorname{ar}}(\mathbf z)=\boldsymbol{\Sigma}_{\mathbf z\mathbf z}=\begin{pmatrix} \boldsymbol{\Sigma}_{\mathbf x\mathbf x} & \boldsymbol{\Sigma}_{\mathbf x\mathbf y}\\\boldsymbol{\Sigma}_{\mathbf y\mathbf x} & \boldsymbol{\Sigma}_{\mathbf y\mathbf y}  \end{pmatrix}.\]
@@ -5736,30 +6136,12 @@ The following gives the correlation between the original variables and the trans
   \item
     Suppose now that \(\mathbf T\) is non-singular but not orthogonal. Comment on whether the answer to part ii changes.
   \end{enumerate}
-\item
-  We will now prove Proposition \ref{prp:svdopt3} by induction.
-  The case for \(k=1\) was proved in Section \ref{cca1} in Proposition \ref{prp:svdmax2cca}. Assume the result is true for \(k\). Consider the objective
-  \[\mathcal{L} = \mathbf a^\top \mathbf Q\mathbf b+ \sum_{i=1}^k \gamma_i\mathbf a^\top \mathbf a_i + \sum_{i=1}^k \mu_i\mathbf b^\top \mathbf b_i + \frac{\lambda_1}{2}(1-\mathbf a^\top\mathbf a)+ \frac{\lambda_2}{2}(1-\mathbf b^\top\mathbf b)\]
-  where \(\lambda_i, \mu_i, \gamma_i\) are Lagrangian multipliers.
+\end{enumerate}
 
-  \begin{enumerate}
-  \def\labelenumii{\roman{enumii}.}
-  \item
-    By differentiating with respect to \(\mathbf a\) and \(\mathbf b\) and setting the derivative to zero show that
-    \begin{align}
-     \mathbf Q\mathbf b+ \sum\gamma_i \mathbf a_i - \lambda_1 \mathbf a&= 0 \label{eq:ex3a}\\
-     \mathbf Q^\top\mathbf a+ \sum\mu_i \mathbf b_i - \lambda_2 \mathbf b&= 0. \label{eq:ex3b} 
-     \end{align}
-  \item
-    By left multiplying the equations above by \(\mathbf a^\top\) and \(\mathbf b^\top\) respectively show that
-    \[\lambda_1=\lambda_2 = \mathbf a^\top \mathbf Q\mathbf b.\]
-  \item
-    By left multiplying \eqref{eq:ex3a} by \(\mathbf a_i^\top\) show that \(\gamma_i=0\) for \(i=1, \ldots, k\). Show similarly that \(\mu_i =0\) for \(i=1, \ldots, k\).
-  \item
-    Finally, by copying the proof of Proposition \ref{prp:svdmax2cca}, prove Proposition \ref{prp:svdopt3}.
-  \end{enumerate}
-\item
-  Show the mean of the cc variables \(\eta_k\) and \(\psi_k\) is zero. Prove Proposition \ref{prp:ccavar} giving the variances and covariances of the cc variables.
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
 \item
   Attempt exam question 1 part (b) from the 2020-21 exam paper.
 \end{enumerate}
@@ -5768,7 +6150,7 @@ The following gives the correlation between the original variables and the trans
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{6}
+\setcounter{enumi}{4}
 \tightlist
 \item
   The \texttt{mtcars} dataset in R contains data on 32 cars from the 1970s.
@@ -5907,7 +6289,7 @@ We can then do CCA on these two datasets
 \end{Highlighting}
 \end{Shaded}
 
-\pandocbounded{\includegraphics[keepaspectratio]{05-cca-ex_files/figure-latex/unnamed-chunk-12-1.pdf}}
+\pandocbounded{\includegraphics[keepaspectratio]{05-cca-ex_files/figure-latex/unnamed-chunk-14-1.pdf}}
 
 Interpret the output of this canonical correlation analysis.
 
@@ -6125,8 +6507,8 @@ You will prove this result in the example sheets.
 
 These results say that if \(\mathbf D\) is a Euclidean distance matrix (which we can check by testing whether \(\mathbf B\) is positive semi-definite), then we can find a set of \(n\) points \(\mathbf x_1, \ldots, \mathbf x_n\in \mathbb{R}^k\) which have interpoint distances \(\mathbf D\). The dimension of the points is given by the rank of \(\mathbf B\).
 
-\subsubsection*{Example 1}\label{example-1}
-\addcontentsline{toc}{subsubsection}{Example 1}
+\begin{example}[Classical MDS by hand]
+\protect\hypertarget{exm:mds-hand}{}\label{exm:mds-hand}
 
 Consider the five points in \(\mathbb{R}^2\):
 \[
@@ -6335,14 +6717,15 @@ If we plot the original data points \(\mathbf X\), along with the three sets of 
 
 \pandocbounded{\includegraphics[keepaspectratio]{06-mds_files/figure-latex/unnamed-chunk-13-1.pdf}}
 
-\subsubsection*{Example 2}\label{example-2}
-\addcontentsline{toc}{subsubsection}{Example 2}
+\end{example}
 
-If we apply the \texttt{cmdscale} to the distances between UK cities from the introduction, we get the `coordinates' shown below.
+\begin{example}[Distances between UK cities]
+\protect\hypertarget{exm:mds-uk}{}\label{exm:mds-uk}If we apply the \texttt{cmdscale} to the distances between UK cities from the introduction, we get the `coordinates' shown below.
 
 \pandocbounded{\includegraphics[keepaspectratio]{06-mds_files/figure-latex/unnamed-chunk-14-1.pdf}}
 
 This `map' is essentially correct, but it is rotated \(90^\circ\) and the `coordinates' have mean zero.
+\end{example}
 
 \subsection{Non-Euclidean distance matrices}\label{non-euclidean-distance-matrices}
 
@@ -6356,10 +6739,8 @@ In other words, we sum over those \(j\) such that \(\lambda_j\) is positive.
 
 Then \(\mathbf B_{\text{pos}}\) is positive semi-definite and so we can use part 2. of Theorem \ref{thm:five1} to determine a Euclidean configuration of points which has centred inner-product matrix \(\mathbf B_{\text{pos}}\). Then, provided the negative eigenvalues are small in absolute value relative to the positive eigenvalues, the inter-point distances of the new points in Euclidean space should provide a good approximation to the original inter-point distances \((d_{ij})\).
 
-\subsubsection*{Example 3}\label{example-3}
-\addcontentsline{toc}{subsubsection}{Example 3}
-
-Let's now look at a case for which \(\mathbf B\) isn't positive semi-definite. We'll create this by modifying the distance matrix we had before:
+\begin{example}[A non-Euclidean distance matrix]
+\protect\hypertarget{exm:mds-noneuclid}{}\label{exm:mds-noneuclid}Let's now look at a case for which \(\mathbf B\) isn't positive semi-definite. We'll create this by modifying the distance matrix we had before:
 
 \[\mathbf D_2 = \begin{pmatrix}0&0.5&1&1&1 \\0.5&0&1.41&2&1.41 \\1&1.41&0&1.41&2 \\1&2&1.41&0&1.41 \\1&1.41&2&1.41&0 \\\end{pmatrix}.\]
 This is a distance matrix, but is it a \emph{Euclidean} distance matrix? I.e., is there a set of vectors \(\mathbf x_1, \ldots, \mathbf x_5\) which have Euclidean distances between them given by \(\mathbf D_2\)?
@@ -6435,6 +6816,7 @@ To do this ourselves (i.e., not using \texttt{cmdscale}) we can use the commands
 \end{verbatim}
 
 \pandocbounded{\includegraphics[keepaspectratio]{06-mds_files/figure-latex/unnamed-chunk-19-1.pdf}}
+\end{example}
 
 \subsection{Principal Coordinate Analysis}\label{principal-coordinate-analysis}
 
@@ -6599,10 +6981,8 @@ One important class of problems is when the similarity between any two objects i
 
 We illustrate this through two examples.
 
-\subsubsection*{Example 4}\label{example-4}
-\addcontentsline{toc}{subsubsection}{Example 4}
-
-Suppose there are 4 attributes we wish to consider.
+\begin{example}[Lions and tigers]
+\protect\hypertarget{exm:mds-lion}{}\label{exm:mds-lion}Suppose there are 4 attributes we wish to consider.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -6651,6 +7031,8 @@ The \textbf{Jaccard similarity coefficient} only counts mutual presence and comp
 This is also 0.75 in this example.
 
 Although the Jaccard index and SMC are the same in this case, this is not true in general.
+\end{example}
+
 The difference between the two similarities can matter. For example, consider a market basket analysis where we compare shoppers. If a shop sells \(p\) different products, we might record the products purchased by each shopper (their `basket') as a vector of length \(p\), with a \(1\) in position \(i\) if the shopper purchased product \(i\), and \(0\) otherwise.
 
 The basket of most shoppers might only contain a small fraction of all the available products (i.e.~mostly 0s in the attribute vector). In this case the SMC will usually be high when comparing any two shoppers, even when their baskets are very different, as the attribute vectors are mostly \(0\)s. In this case, the Jaccard index will be a more appropriate measure of similarity as it only looks at the difference between shoppers on the basis of the goods in their combined baskets. For example, consider a shop with 100 products and two customers.
@@ -6660,10 +7042,8 @@ In situations where 0 and 1 carry equivalent information with greater balance ac
 
 There are many other possible ways of measuring similarity. For example, we could consider weighted versions of the above if we wish to weight different attributes differently.
 
-\subsubsection*{Example 5}\label{example-5}
-\addcontentsline{toc}{subsubsection}{Example 5}
-
-Let us now consider a similar but more complex example with 6 unspecified attributes (not the same attributes as in Example 4) and 5 types of living creature, with the following data matrix, consisting of zeros and ones.
+\begin{example}[Five creatures, six attributes]
+\protect\hypertarget{exm:mds-creatures}{}\label{exm:mds-creatures}Let us now consider a similar but more complex example with 6 unspecified attributes (not the same attributes as in Example \ref{exm:mds-lion}) and 5 types of living creature, with the following data matrix, consisting of zeros and ones.
 \[
 \begin{array}{lcccccc}
 &1&2&3&4&5&6\\
@@ -6795,6 +7175,7 @@ Let's now do MDS, and compare the results from using the SMC and Jaccard index. 
 \pandocbounded{\includegraphics[keepaspectratio]{06-mds_files/figure-latex/unnamed-chunk-27-1.pdf}}
 
 So we can see the choice of index has made a difference to the results.
+\end{example}
 
 \subsection{Example: Classical MDS with the MNIST data}\label{example-classical-mds-with-the-mnist-data}
 
@@ -6854,6 +7235,218 @@ In this chapter we have focused on classical MDS, which looks for points that ha
 There is a much wider class of multidimensional scaling methods that instead directly minimize a measure of misfit (a \emph{stress}) between the configuration distances \(d(\mathbf y_i, \mathbf y_j)\) and the dissimilarities. For example, non-metric MDS (Kruskal's method, \texttt{isoMDS}) minimizes Kruskal's stress between the configuration distances and a monotone (order-preserving) transformation of the \(d_{ij}\), so that only the rank order of the dissimilarities matters, while Sammon mapping (\texttt{sammon}) minimizes a stress in which each squared error \((d_{ij}-d(\mathbf y_i,\mathbf y_j))^2\) is weighted by \(1/d_{ij}\). These MDS methods can sometimes produce sets of coordinates that are more useful than classical MDS. However, it is only for classical MDS that there is a closed form solution. More general MDS methods rely upon numerical optimization to find a solution to the optimization problem. If you are interested, take a look at the R commands \texttt{isoMDS}, \texttt{Shepard}, and \texttt{sammon} from the \texttt{MASS} R package. Sammon mapping, for example, puts a greater emphasis on preserving smaller distances.
 
 More generally still, there has been a lot of work on non-linear dimension reduction methods that try to find a low dimensional manifold upon which the data lie. Have a look \href{https://colah.github.io/posts/2014-10-Visualizing-MNIST/}{here} for some amazing visualizations and results using the MNIST dataset. These methods are not always easy to work with, and can require detailed user supervision in order to work well.
+
+\section*{Key points}\label{key-points-5}
+\addcontentsline{toc}{section}{Key points}
+
+\begin{itemize}
+\tightlist
+\item
+  MDS starts from a matrix of \textbf{distances} (or dissimilarities) \(\mathbf D\) and looks for points in a low-dimensional space whose distances approximate \(\mathbf D\).
+\item
+  \textbf{Classical MDS:} form \(\mathbf B= -\frac{1}{2}\mathbf H(\mathbf D\odot\mathbf D)\mathbf H\), find its spectral decomposition \(\mathbf B= \mathbf U\boldsymbol \Lambda\mathbf U^\top\), and use the coordinates \(\mathbf U_k\boldsymbol \Lambda_k^{1/2}\).
+\item
+  \(\mathbf D\) is a \textbf{Euclidean} distance matrix if and only if \(\mathbf B\) is positive semi-definite. Negative eigenvalues of \(\mathbf B\) show that \(\mathbf D\) is not Euclidean.
+\item
+  When \(\mathbf D\) contains Euclidean distances computed from a data matrix, classical MDS gives the same configuration as the PC scores (\textbf{principal coordinate analysis}).
+\item
+  A positive semi-definite similarity matrix \(\mathbf F\) can be converted to distances with \(d_{ij} = (f_{ii} + f_{jj} - 2f_{ij})^{1/2}\). For binary data, use similarity coefficients such as the simple matching coefficient or the Jaccard index.
+\item
+  Non-metric MDS methods instead minimise a stress function, and only try to preserve the ordering of the dissimilarities.
+\end{itemize}
+
+\section{Computer tasks}\label{computer-tasks-2}
+
+\paragraph*{Task 1}\label{task-1-5}
+\addcontentsline{toc}{paragraph}{Task 1}
+
+The \texttt{eurodist} dataset in R gives the road distances between 21 European cities. Note that this is stored as a \texttt{dist} type of object, as outputted by the \texttt{dist} command, i.e.~as the lower triangle of the distance matrix. \texttt{cmdscale} will take this directly as input.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(eurodist)}
+\NormalTok{eurodist}
+\NormalTok{?eurodist}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\item
+  Perform multidimensional scaling on this data, and find a two-dimensional set of points which has interpoint distances approximately equal to the data.
+\item
+  Plot these coordinates and label them with the city names. Does your plot look like the map of Europe?
+\item
+  Is the distance matrix \texttt{eurodist} a Euclidean distance matrix and how do you know? If it is not Euclidean, why do you think that might be?
+\item
+  Create the Euclidean distance matrix from your set of 2-dimensional points. What is the Frobenius norm between this matrix and the original distance matrix? Use \texttt{cmdscale} to create a set of points in 3 dimensional space and recompute the distance matrix.
+\end{enumerate}
+
+\paragraph*{Task 2}\label{task-2-5}
+\addcontentsline{toc}{paragraph}{Task 2}
+
+Consider the synthetic data of 9 binary attributes on 11 cases.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df}\OtherTok{=}\FunctionTok{structure}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{a =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{), }\AttributeTok{b =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }
+\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{c =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }
+\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{), }\AttributeTok{d =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{), }\AttributeTok{e =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }
+\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{f =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }
+\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{g =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{), }\AttributeTok{h =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }
+\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{), }\AttributeTok{i =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }
+\DecValTok{0}\NormalTok{)), }\AttributeTok{class =} \StringTok{"data.frame"}\NormalTok{, }\AttributeTok{row.names =} \FunctionTok{c}\NormalTok{(}\ConstantTok{NA}\NormalTok{, }\SpecialCharTok{{-}}\DecValTok{11}\DataTypeTok{L}\NormalTok{), }\AttributeTok{.Names =} \FunctionTok{c}\NormalTok{(}\StringTok{"a"}\NormalTok{, }
+\StringTok{"b"}\NormalTok{, }\StringTok{"c"}\NormalTok{, }\StringTok{"d"}\NormalTok{, }\StringTok{"e"}\NormalTok{, }\StringTok{"f"}\NormalTok{, }\StringTok{"g"}\NormalTok{, }\StringTok{"h"}\NormalTok{, }\StringTok{"i"}\NormalTok{))}
+\NormalTok{df}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    a b c d e f g h i
+## 1  0 0 0 1 0 0 0 1 0
+## 2  0 0 0 0 0 0 1 0 0
+## 3  0 0 0 0 1 1 1 0 0
+## 4  0 0 0 0 0 0 1 0 0
+## 5  1 0 1 0 0 0 0 0 0
+## 6  0 0 0 0 0 0 0 0 1
+## 7  0 1 0 1 0 0 0 0 0
+## 8  1 0 1 0 0 0 0 1 0
+## 9  0 1 0 0 0 0 0 1 1
+## 10 0 0 1 1 0 0 0 0 1
+## 11 0 1 0 0 1 1 0 0 0
+\end{verbatim}
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\item
+  Compute the Jaccard index and SMC similarity matrices for these data.
+\item
+  Perform classical MDS for both similarity matrices, producing a plot of the coordinates (in 2d). Are the results similar?
+\end{enumerate}
+
+\paragraph*{Task 3}\label{task-3-4}
+\addcontentsline{toc}{paragraph}{Task 3}
+
+In this question we will look at data from 1888 on the fertility and socio-economic status of 47 French speaking provinces in Switzerland.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(swiss)}
+\FunctionTok{head}\NormalTok{(swiss)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##              Fertility Agriculture Examination Education Catholic
+## Courtelary        80.2        17.0          15        12     9.96
+## Delemont          83.1        45.1           6         9    84.84
+## Franches-Mnt      92.5        39.7           5         5    93.40
+## Moutier           85.8        36.5          12         7    33.77
+## Neuveville        76.9        43.5          17        15     5.16
+## Porrentruy        76.1        35.3           9         7    90.57
+##              Infant.Mortality
+## Courtelary               22.2
+## Delemont                 22.2
+## Franches-Mnt             20.2
+## Moutier                  20.3
+## Neuveville               20.6
+## Porrentruy               26.6
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{?swiss}
+\end{Highlighting}
+\end{Shaded}
+
+We will use MDS to find which provinces are similar to each other.
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\item
+  Compute the Euclidean distance matrix for these data.
+\item
+  Use MDS to create a 2-dimensional representation of the data and plot these points, labelling them with the province name.
+\item
+  Use MDS to create a 3-dimensional representation of the data. You can plot this using the \texttt{plot3d} command from the \texttt{rgl} package, which gives a plot you can rotate with the mouse. Use \texttt{text3d} to add the province names, e.g.~\texttt{text3d(mds3,\ texts\ =\ rownames(swiss))}.
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(rgl)}
+\FunctionTok{plot3d}\NormalTok{(mds3)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\setcounter{enumi}{3}
+\item
+  So far we have used MDS to draw a map of the provinces (the observations). MDS can also be used to draw a map of the \emph{variables}, in which strongly positively correlated variables appear close together. Let \(\mathbf z_j \in \mathbb{R}^n\) be the \(j\)th variable after standardising it to have mean 0 and variance 1 (using the divisor \(n-1\)). Show that the squared Euclidean distance between two standardised variables is
+  \[||\mathbf z_j - \mathbf z_k||^2 = 2(n-1)(1-r_{jk}),\]
+  where \(r_{jk}\) is their sample correlation. So \(d_{jk} = \sqrt{2(1-r_{jk})}\) is, up to a constant, the Euclidean distance between the two variables.
+\item
+  Compute the \(6\times 6\) matrix \(\mathbf D\) with entries \(d_{jk}\) for the \texttt{swiss} data, and use \texttt{cmdscale(D,\ eig\ =\ TRUE)} to find a 2-dimensional map of the variables. Plot it, labelling the variables. Which variables are close together, and which are far apart? Is \(\mathbf D\) a Euclidean distance matrix?
+\item
+  Compare your map with the correlation circle plot from a PCA of the standardised \texttt{swiss} data (see Section \ref{pca-circle}). What do you notice? Can you explain this? (Hint: work out the centred inner-product matrix \(\mathbf B\) for this \(\mathbf D\).)
+\item
+  A common alternative is to use \(1 - \mathbf R\) as the distance matrix. Is \(1-\mathbf R\) a Euclidean distance matrix? Does it give a similar map? Which would you recommend?
+\end{enumerate}
+
+\paragraph*{Task 4}\label{task-4-4}
+\addcontentsline{toc}{paragraph}{Task 4}
+
+The function \texttt{isoMDS} in the \texttt{MASS} package carries out Kruskal's \textbf{non-metric} MDS (Section \ref{non-metric-mds}). Rather than trying to match the dissimilarities themselves, it looks for points whose interpoint distances are in the same \emph{order} as the dissimilarities, by minimising a measure of misfit called the stress (reported as a percentage). As a rough guide, a stress of 20\% is poor, 10\% fair, 5\% good and 2.5\% excellent.
+
+The stress can have several local minima, so it is best to run \texttt{isoMDS} from several random starting configurations and keep the best fit:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(MASS)}
+\NormalTok{best.iso }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(d, }\AttributeTok{k =} \DecValTok{2}\NormalTok{, }\AttributeTok{nstart =} \DecValTok{10}\NormalTok{) \{}
+\NormalTok{  n }\OtherTok{\textless{}{-}} \FunctionTok{attr}\NormalTok{(d, }\StringTok{"Size"}\NormalTok{)}
+\NormalTok{  fits }\OtherTok{\textless{}{-}} \FunctionTok{lapply}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\NormalTok{nstart, }\ControlFlowTok{function}\NormalTok{(i)}
+    \FunctionTok{isoMDS}\NormalTok{(d, }\AttributeTok{y =} \FunctionTok{matrix}\NormalTok{(}\FunctionTok{rnorm}\NormalTok{(k }\SpecialCharTok{*}\NormalTok{ n), n), }\AttributeTok{k =}\NormalTok{ k, }\AttributeTok{trace =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{maxit =} \DecValTok{1000}\NormalTok{))}
+\NormalTok{  fits[[}\FunctionTok{which.min}\NormalTok{(}\FunctionTok{sapply}\NormalTok{(fits, }\ControlFlowTok{function}\NormalTok{(f) f}\SpecialCharTok{$}\NormalTok{stress))]]}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\item
+  Apply non-metric MDS to the \texttt{eurodist} data from Task 1, using \texttt{best.iso(eurodist)}. What is the stress? Plot the configuration, labelling the cities, and compare it with your classical MDS map from Task 1.
+\item
+  A \textbf{Shepard plot} shows the dissimilarities against the distances between the fitted points, together with the monotone (step function) fit that non-metric MDS uses. Draw one using
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sh }\OtherTok{\textless{}{-}} \FunctionTok{Shepard}\NormalTok{(eurodist, fit}\SpecialCharTok{$}\NormalTok{points)}
+\FunctionTok{plot}\NormalTok{(sh, }\AttributeTok{pch =} \StringTok{"."}\NormalTok{, }\AttributeTok{xlab =} \StringTok{"road distance"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"distance on the map"}\NormalTok{)}
+\FunctionTok{lines}\NormalTok{(sh}\SpecialCharTok{$}\NormalTok{x, sh}\SpecialCharTok{$}\NormalTok{yf, }\AttributeTok{type =} \StringTok{"S"}\NormalTok{, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Which pairs of cities are fitted worst? Can you suggest why?
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\setcounter{enumi}{2}
+\item
+  Compute the stress for \(k = 1, 2, 3, 4\) dimensions. How many dimensions would you choose?
+\item
+  Now square the distances, \texttt{eurodist\^{}2}, and apply both classical MDS (\texttt{cmdscale}) and non-metric MDS to the squared distances. Compare the resulting maps with those you found using the original distances. Explain what you see.
+\end{enumerate}
+
+\paragraph*{Task 5 (if you have time\ldots)}\label{task-5-if-you-have-time}
+\addcontentsline{toc}{paragraph}{Task 5 (if you have time\ldots)}
+
+Try MDS on the MNIST data but looking for a 3d representation. Colour the points by their digit label, and create some interactive 3d plots. Does this find useful structure in the data? And is it more informative than the 2d plots we created in the notes?
+
+Read the description of more advanced methods \href{https://colah.github.io/posts/2014-10-Visualizing-MNIST/}{here}. Pick one and find an R package that implements it (for example, the \texttt{Rtsne} package for t-SNE or the \texttt{uwot} package for UMAP) and try it on the MNIST data.
+
+\textbf{Warning:} The MNIST dataset is large, and so computations can take a long time if you use the full dataset. Thus I usually work with a selection of just 1000 images, which is enough to find interesting patterns in most cases.
 
 \section{Exercises}\label{exercises-3}
 
@@ -6938,146 +7531,6 @@ More generally still, there has been a lot of work on non-linear dimension reduc
 \end{enumerate}
 
 \pandocbounded{\includegraphics[keepaspectratio]{figs/MDS_2017_18_Q4.png}}
-
-\section{Computer Tasks}\label{computer-tasks-2}
-
-\paragraph*{Task 1}\label{task-1-1}
-\addcontentsline{toc}{paragraph}{Task 1}
-
-The \texttt{eurodist} dataset in R gives the road distances between 21 European cities. Note that this is stored as a \texttt{dist} type of object, as outputted by the \texttt{dist} command, i.e.~as the lower triangle of the distance matrix. \texttt{cmdscale} will take this directly as input.
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{data}\NormalTok{(eurodist)}
-\NormalTok{eurodist}
-\NormalTok{?eurodist}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{enumerate}
-\def\labelenumi{\roman{enumi}.}
-\item
-  Perform multidimensional scaling on this data, and find a two-dimensional set of points which has interpoint distances approximately equal to the data.
-\item
-  Plot these coordinates and label them with the city names. Does your plot look like the map of Europe?
-\item
-  Is the distance matrix \texttt{eurodist} a Euclidean distance matrix and how do you know? If it is not Euclidean, why do you think that might be?
-\item
-  Create the Euclidean distance matrix from your set of 2-dimensional points. What is the Frobenius norm between this matrix and the original distance matrix? Use \texttt{cmdscale} to create a set of points in 3 dimensional space and recompute the distance matrix.
-\end{enumerate}
-
-\paragraph*{Task 2}\label{task-2-1}
-\addcontentsline{toc}{paragraph}{Task 2}
-
-Consider the synthetic data of 9 binary attributes on 11 cases.
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{df}\OtherTok{=}\FunctionTok{structure}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{a =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{), }\AttributeTok{b =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }
-\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{c =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }
-\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{), }\AttributeTok{d =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{), }\AttributeTok{e =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }
-\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{f =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }
-\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{), }\AttributeTok{g =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{), }\AttributeTok{h =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }
-\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{), }\AttributeTok{i =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, }
-\DecValTok{0}\NormalTok{)), }\AttributeTok{class =} \StringTok{"data.frame"}\NormalTok{, }\AttributeTok{row.names =} \FunctionTok{c}\NormalTok{(}\ConstantTok{NA}\NormalTok{, }\SpecialCharTok{{-}}\DecValTok{11}\DataTypeTok{L}\NormalTok{), }\AttributeTok{.Names =} \FunctionTok{c}\NormalTok{(}\StringTok{"a"}\NormalTok{, }
-\StringTok{"b"}\NormalTok{, }\StringTok{"c"}\NormalTok{, }\StringTok{"d"}\NormalTok{, }\StringTok{"e"}\NormalTok{, }\StringTok{"f"}\NormalTok{, }\StringTok{"g"}\NormalTok{, }\StringTok{"h"}\NormalTok{, }\StringTok{"i"}\NormalTok{))}
-\NormalTok{df}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-##    a b c d e f g h i
-## 1  0 0 0 1 0 0 0 1 0
-## 2  0 0 0 0 0 0 1 0 0
-## 3  0 0 0 0 1 1 1 0 0
-## 4  0 0 0 0 0 0 1 0 0
-## 5  1 0 1 0 0 0 0 0 0
-## 6  0 0 0 0 0 0 0 0 1
-## 7  0 1 0 1 0 0 0 0 0
-## 8  1 0 1 0 0 0 0 1 0
-## 9  0 1 0 0 0 0 0 1 1
-## 10 0 0 1 1 0 0 0 0 1
-## 11 0 1 0 0 1 1 0 0 0
-\end{verbatim}
-
-\begin{enumerate}
-\def\labelenumi{\roman{enumi}.}
-\item
-  Compute the Jaccard index and SMC similarity matrices for these data.
-\item
-  Perform classical MDS for both similarity matrices, producing a plot of the coordinates (in 2d). Are the results similar?
-\end{enumerate}
-
-\paragraph*{Task 3}\label{task-3-1}
-\addcontentsline{toc}{paragraph}{Task 3}
-
-In this question we will look at data from 1888 on the fertility and socio-economic status of 47 French speaking provinces in Switzerland.
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{data}\NormalTok{(swiss)}
-\FunctionTok{head}\NormalTok{(swiss)}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-##              Fertility Agriculture Examination Education Catholic
-## Courtelary        80.2        17.0          15        12     9.96
-## Delemont          83.1        45.1           6         9    84.84
-## Franches-Mnt      92.5        39.7           5         5    93.40
-## Moutier           85.8        36.5          12         7    33.77
-## Neuveville        76.9        43.5          17        15     5.16
-## Porrentruy        76.1        35.3           9         7    90.57
-##              Infant.Mortality
-## Courtelary               22.2
-## Delemont                 22.2
-## Franches-Mnt             20.2
-## Moutier                  20.3
-## Neuveville               20.6
-## Porrentruy               26.6
-\end{verbatim}
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{?swiss}
-\end{Highlighting}
-\end{Shaded}
-
-We will use MDS to find which provinces are similar to each other.
-
-\begin{enumerate}
-\def\labelenumi{\roman{enumi}.}
-\item
-  Compute the Euclidean distance matrix for these data.
-\item
-  Use MDS to create a 2-dimensional representation of the data and plot these points, labelling them with the province name.
-\item
-  Use MDS to create a 3-dimensional representation of the data. You can plot this using the \texttt{plot3d} command from the \texttt{rgl} package. See, for example, \href{https://rpubs.com/aagarwal29/179912}{here}.
-\end{enumerate}
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\FunctionTok{library}\NormalTok{(rgl)}
-\FunctionTok{plot3d}\NormalTok{(mds3)}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{enumerate}
-\def\labelenumi{\roman{enumi}.}
-\setcounter{enumi}{3}
-\tightlist
-\item
-  MDS can be also used to reveal a hidden pattern in a correlation matrix. Find the correlation matrix, \(\mathbf R\), of the swiss data. Perform MDS using \(1-\mathbf R\) as the distance matrix and plot the results. Positively correlated covariates are close together on the same side of the plot.
-\end{enumerate}
-
-\paragraph*{Task 4 (if you have time\ldots)}\label{task-4-if-you-have-time}
-\addcontentsline{toc}{paragraph}{Task 4 (if you have time\ldots)}
-
-Try MDS on the MNIST data but looking for a 3d representation. Colour the points by their digit label, and create some interactive 3d plots. Does this find useful structure in the data? And is it more informative than the 2d plots we created in the notes?
-
-Read the description of more advanced methods \href{https://colah.github.io/posts/2014-10-Visualizing-MNIST/}{here}. Pick one and find an R package that implements it and try it on the MNIST data.
-
-\textbf{Warning:} The MNIST dataset is large, and so computations can take a long time if you use the full dataset. Thus I usually work with a selection of just 1000 images, which is enough to find interesting patterns in most cases.
 
 \chapter*{Part III: Inference using the Multivariate Normal Distribution (MVN)}\label{part-iii-inference-using-the-multivariate-normal-distribution-mvn}
 \addcontentsline{toc}{chapter}{Part III: Inference using the Multivariate Normal Distribution (MVN)}
@@ -7470,14 +7923,16 @@ then
 From the definition, let \(\mathbf M_1 = \sum_{i=1}^{n_1} \mathbf x_i \mathbf x_i^\top\) and let \(\mathbf M_2 = \sum_{i=n_1+1}^{n_1+n_2} \mathbf x_i \mathbf x_i^\top\), where \(\mathbf x_i \sim N_p({\boldsymbol 0},\boldsymbol{\Sigma})\), then \(\mathbf M_1+\mathbf M_2 = \sum_{i=1}^{n_1+n_2} \mathbf x_i \mathbf x_i^\top \sim W_p(\boldsymbol{\Sigma},n_1 + n_2)\) by the definition of the Wishart distribution.
 \end{proof}
 
-\subsection{Cochran's theorem}\label{cochrans-theorem}
+\subsection{Cochran's theorem (non-examinable)}\label{cochrans-theorem}
+
+\textbf{Non-examinable:} you do not need to know Cochran's theorem or its proof for the exam.
 
 Our next result is known as Cochran's theorem. We use Cochran's theorem to show that sample covariance matrices have a scaled Wishart distribution.
 
 First though, recall the definition of projection matrices from Section \ref{projection-matrix}. Namely, that \(\mathbf P\) is a projection matrix if \(\mathbf P^2=\mathbf P\). For Cochran's theorem we need \(\mathbf P\) to be an orthogonal projection matrix, i.e.~also symmetric: \(\mathbf P^\top=\mathbf P\).
 
 \begin{theorem}
-\protect\hypertarget{thm:six11}{}\label{thm:six11}\textbf{(Cochran's Theorem)} Suppose \(\stackrel{n \times n}{\mathbf P}\) is a symmetric projection matrix (\(\mathbf P^\top=\mathbf P\) and \(\mathbf P^2=\mathbf P\)) of rank \(r\). Assume that \(\mathbf X\) is an \(n \times p\) data matrix with IID rows that have a common \(N_p({\mathbf 0}_p, \boldsymbol{\Sigma})\) distribution, where \(\boldsymbol{\Sigma}\) has full rank \(p\). Note the identity
+\protect\hypertarget{thm:six11}{}\label{thm:six11}\textbf{(Cochran's Theorem; non-examinable)} Suppose \(\stackrel{n \times n}{\mathbf P}\) is a symmetric projection matrix (\(\mathbf P^\top=\mathbf P\) and \(\mathbf P^2=\mathbf P\)) of rank \(r\). Assume that \(\mathbf X\) is an \(n \times p\) data matrix with IID rows that have a common \(N_p({\mathbf 0}_p, \boldsymbol{\Sigma})\) distribution, where \(\boldsymbol{\Sigma}\) has full rank \(p\). Note the identity
 \begin{equation}
 \mathbf X^\top \mathbf X= \mathbf X^\top {\mathbf P} \mathbf X+ \mathbf X^\top ({\mathbf I}_n -{\mathbf P})\mathbf X.
 \label{eq:Cochran1}
@@ -7742,10 +8197,8 @@ Thus to conduct the hypothesis test, we compute \(\zeta^2\) for the observed dat
 The multivariate equivalent of a confidence interval is a \textbf{confidence region} and the \(100(1-\alpha)\)\% confidence region for \({\boldsymbol{\mu}}\) is \(\{ \mathbf a: \zeta^2 \leq \chi^2_{p,\alpha} \}\).
 This confidence region will be the interior of an ellipse or ellipsoid.
 
-\subsubsection*{Example}\label{example-6}
-\addcontentsline{toc}{subsubsection}{Example}
-
-Consider again the exam marks for first year maths students in the two modules PRB and STA. The scatterplot below shows the module marks for \(n=203\) students on probability (PRB, \(x_1\)) and statistics (STA, \(x_2\)), with the sample mean vector \(\begin{pmatrix}62.1 \\62.7 \\\end{pmatrix}\) marked on as a red `+'.
+\begin{example}[Exam marks, known covariance]
+\protect\hypertarget{exm:mvn-known}{}\label{exm:mvn-known}Consider again the exam marks for first year maths students in the two modules PRB and STA. The scatterplot below shows the module marks for \(n=203\) students on probability (PRB, \(x_1\)) and statistics (STA, \(x_2\)), with the sample mean vector \(\begin{pmatrix}62.1 \\62.7 \\\end{pmatrix}\) marked on as a red `+'.
 
 \pandocbounded{\includegraphics[keepaspectratio]{07-mvn_files/figure-latex/unnamed-chunk-14-1.pdf}}
 
@@ -7807,6 +8260,7 @@ The critical value would have been \(Z_{0.025} = 1.960\) and both null hypothese
 The \(95\)\% confidence region is the interior of an ellipse, centred on \(\bar{\mathbf x}\), with the angle of the major-axis governed by \(\boldsymbol{\Sigma}\) (given by the eigenvectors of \(\boldsymbol{\Sigma}\)). We can see from the plot below that \((60,60)^\top\), marked with a cross, lies just inside the confidence region.
 
 \pandocbounded{\includegraphics[keepaspectratio]{07-mvn_files/figure-latex/unnamed-chunk-19-1.pdf}}
+\end{example}
 
 \subsection{\texorpdfstring{\(\boldsymbol{\Sigma}\) unknown: 1 sample}{\textbackslash boldsymbol\{\textbackslash Sigma\} unknown: 1 sample}}\label{onesample}
 
@@ -7828,10 +8282,8 @@ As before, depending upon our approach we either
 
 The \(100(1-\alpha)\)\% confidence region for \({\boldsymbol{\mu}}\) is \(\{ \mathbf a: \gamma^2 \leq F_{p,n-p,\alpha} \}\), which will again be the interior of an ellipse or ellipsoid, but the confidence region is now determined by \(\mathbf S\) rather than \(\boldsymbol{\Sigma}\).
 
-\subsubsection*{Example continued}\label{example-continued-1}
-\addcontentsline{toc}{subsubsection}{Example continued}
-
-We return to the example with the module marks for \(n=203\) students on probability (PRB, \(x_1\)) and statistics (STA, \(x_2\)), but now we assume that \(\boldsymbol{\Sigma}\) is unknown.
+\begin{example}[Exam marks, unknown covariance]
+\protect\hypertarget{exm:mvn-unknown}{}\label{exm:mvn-unknown}We return to Example \ref{exm:mvn-known}, with the module marks for \(n=203\) students on probability (PRB, \(x_1\)) and statistics (STA, \(x_2\)), but now we assume that \(\boldsymbol{\Sigma}\) is unknown.
 
 The sample mean and sample covariance matrix are
 \[\bar{\mathbf x} = \begin{pmatrix}62.1 \\62.7 \\\end{pmatrix} \qquad \mathbf S= \begin{pmatrix}191&155.6 \\155.6&313.5 \\\end{pmatrix}\]
@@ -7933,6 +8385,7 @@ Notice again the difference to the two univariate tests
 The \(95\)\% confidence region is the interior of an ellipse, centred on \(\bar{\mathbf x}\), with the angle of the major-axis governed by \(\mathbf S\). For these data the confidence region has almost exactly the same area as when \(\boldsymbol{\Sigma}\) was known, but a slightly different shape and orientation.
 
 \pandocbounded{\includegraphics[keepaspectratio]{07-mvn_files/figure-latex/unnamed-chunk-25-1.pdf}}
+\end{example}
 
 \subsection{\texorpdfstring{\(\boldsymbol{\Sigma}\) unknown: 2 samples}{\textbackslash boldsymbol\{\textbackslash Sigma\} unknown: 2 samples}}\label{boldsymbolsigma-unknown-2-samples}
 
@@ -8005,10 +8458,8 @@ As in the one sample case, we can convert Hotelling's two-sample \(T^2\) statist
 Simply apply Proposition \ref{prp:six14} to the statistic in Proposition \ref{prp:seven1} (replace \(n-1\) with \(n+m-2\)).
 \end{proof}
 
-\subsubsection*{Example continued}\label{example-continued-2}
-\addcontentsline{toc}{subsubsection}{Example continued}
-
-There are two different maths undergraduate programmes at the University of Nottingham: a 3-year (G100) and a 4-year (G103) programme. For the exam marks example, is there a significant difference between students registered on the two different programmes? Let \(\mathbf x_1,\ldots, \mathbf x_{131}\) be the exam marks of the G100 students and let \(\mathbf y_1,\ldots, \mathbf y_{72}\) be the exam marks of the G103 students. The data is shown below, with the sample means marked as large `+' signs.
+\begin{example}[Exam marks, comparing two programmes]
+\protect\hypertarget{exm:mvn-twosample}{}\label{exm:mvn-twosample}There are two different maths undergraduate programmes at the University of Nottingham: a 3-year (G100) and a 4-year (G103) programme. For the exam marks example, is there a significant difference between students registered on the two different programmes? Let \(\mathbf x_1,\ldots, \mathbf x_{131}\) be the exam marks of the G100 students and let \(\mathbf y_1,\ldots, \mathbf y_{72}\) be the exam marks of the G103 students. The data is shown below, with the sample means marked as large `+' signs.
 
 \pandocbounded{\includegraphics[keepaspectratio]{07-mvn_files/figure-latex/unnamed-chunk-26-1.pdf}}
 
@@ -8062,73 +8513,36 @@ The critical value for \(\alpha=0.05\) is
 \end{verbatim}
 
 Therefore \(\delta^2 < F_{p,n+m-p-1}\), so we do not reject the null hypothesis at the 5\% level.
+\end{example}
 
-\section{Exercises}\label{exercises-4}
+\section*{Key points}\label{key-points-6}
+\addcontentsline{toc}{section}{Key points}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
+\begin{itemize}
+\tightlist
 \item
-  If \(\mathbf M\sim W_p(\boldsymbol{\Sigma},n)\), prove that \({\mathbb{E}}\mathbf M= n \boldsymbol{\Sigma}\).
+  \(\mathbf x\sim N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\) if and only if every linear combination \(\mathbf a^\top\mathbf x\) is univariate normal. Linear transformations stay normal: \(\mathbf A\mathbf x+ \mathbf c\sim N_q(\mathbf A{\boldsymbol{\mu}}+ \mathbf c, \mathbf A\boldsymbol{\Sigma}\mathbf A^\top)\).
 \item
-  If \(\mathbf x\sim N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\) and \(\mathbf a\) is any fixed vector of dimension \(p\), show that
-  \[ z = \frac{ \mathbf a^\top (\mathbf x- {\boldsymbol{\mu}}) }{ \sqrt{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a} } \sim N(0,1).\]
+  For jointly multivariate normal vectors, \textbf{uncorrelated is equivalent to independent}.
 \item
-  If \(\bar{\mathbf x}\) is the sample mean of an IID sample \(\mathbf x_1, \ldots, \mathbf x_n\) from \(N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\), where \(\boldsymbol{\Sigma}\) is positive definite, prove that
-  \[ n ( \bar{\mathbf x} - {\boldsymbol{\mu}})^\top \boldsymbol{\Sigma}^{-1} ( \bar{\mathbf x} - {\boldsymbol{\mu}}) \sim \chi_p^2 . \]
+  \((\mathbf x-{\boldsymbol{\mu}})^\top\boldsymbol{\Sigma}^{-1}(\mathbf x-{\boldsymbol{\mu}}) \sim \chi^2_p\), which gives elliptical confidence regions.
 \item
-  If \(\mathbf x_1, \ldots, \mathbf x_n\) are i.i.d. \(N_p({\boldsymbol{\mu}}, \boldsymbol{\Sigma})\) with sample mean \(\bar{\mathbf x}\) and sample covariance matrix \(\mathbf S\), show that \({\mathbb{C}\operatorname{ov}}(\bar{\mathbf x}, \mathbf x_i - \bar{\mathbf x}) = {\boldsymbol 0}\). Hence deduce that \(\bar{\mathbf x}\) and \(\mathbf S\) are independent.
-
-  \textbf{Hint:} If the random vector \(\mathbf x\) is independent of the random vector \(\mathbf y\), then \(\mathbf x\) is also independent of any function \(f(\mathbf y)\).
+  For an IID normal sample, \(\bar{\mathbf x} \sim N_p({\boldsymbol{\mu}}, \boldsymbol{\Sigma}/n)\) and \(n\mathbf S\sim W_p(\boldsymbol{\Sigma}, n-1)\) (a \textbf{Wishart} distribution), and these are independent.
 \item
-  A survey of \(n=25\) families records the head length of the first (\(x_1\)) and second (\(x_2\)) sons. The sample mean is \(\bar{\mathbf x} = (185.72, 183.84)^\top\). Assume that the observations are sampled from \(N_2({\boldsymbol{\mu}},\boldsymbol{\Sigma})\) where \(\boldsymbol{\Sigma}= \text{diag}(100,100)\).
-
-  \begin{enumerate}
-  \def\labelenumii{\roman{enumii}.}
-  \tightlist
-  \item
-    Conduct a hypothesis test of \({\boldsymbol{\mu}}= (182,182)^\top\).
-  \item
-    Show that the confidence region for \({\boldsymbol{\mu}}\) is circular. Find its centre and radius.
-  \item
-    Repeat the hypothesis test and sketch the confidence region if we assume that
-    \[\boldsymbol{\Sigma}= \begin{pmatrix} 100 & 50 \\ 50 & 100 \end{pmatrix}.\]
-  \end{enumerate}
+  \textbf{Hotelling's \(T^2\):} \((n-1)(\bar{\mathbf x}-{\boldsymbol{\mu}})^\top\mathbf S^{-1}(\bar{\mathbf x}-{\boldsymbol{\mu}}) \sim T^2(p, n-1)\), and \(\frac{n-p}{p}(\bar{\mathbf x}-{\boldsymbol{\mu}})^\top\mathbf S^{-1}(\bar{\mathbf x}-{\boldsymbol{\mu}}) \sim F_{p,n-p}\). This is the basis of one-sample tests and confidence regions for \({\boldsymbol{\mu}}\) when \(\boldsymbol{\Sigma}\) is unknown.
 \item
-  Let \(\mathbf x_1, \ldots, \mathbf x_{20}\) be a random sample of vectors from a \(N_3({\boldsymbol{\mu}},\boldsymbol{\Sigma})\) population where \({\boldsymbol{\mu}}\) and \(\boldsymbol{\Sigma}\) are unknown. The sample mean and sample covariance matrix (computed with divisor \(n\)) are given by
-  \[\bar{\mathbf x} = \begin{pmatrix} 0.358 \\ -1.056 \\ -1.795 \end{pmatrix} \qquad
-  \mathbf S= \begin{pmatrix} 0.522 & 0.556 & -2.285 \\ 0.556 & 3.258 & -0.765 \\ -2.285 & -0.765 & 14.093 \end{pmatrix}.\]
-
-  \begin{enumerate}
-  \def\labelenumii{\roman{enumii}.}
-  \tightlist
-  \item
-    Use Hotelling's \(T^2\) distribution to perform a significance test of the hypothesis \(H_0: {\boldsymbol{\mu}}= (0,-1,-1)^T\). Note that \(\mathbf S= \mathbf V\boldsymbol \Lambda\mathbf V^T\) where \(\boldsymbol \Lambda= \text{diag}(14.531, 3.253,0.090)\) and
-    \[\mathbf V= \begin{pmatrix} -0.163 & -0.121 & -0.979 \\ -0.075 & -0.988 & 0.135 \\ 0.984 & -0.095 & -0.152 \end{pmatrix}.\]
-  \item
-    Let \({\boldsymbol{\mu}}= (\mu_1,\mu_2,\mu_3)^\top\). Perform separate (univariate) \(t\)-tests of the following hypotheses: \(\mu_1 = 0\); \(\mu_2 = -1\); \(\mu_3 = -1\). Compare the results of the individual tests with the combined test based on Hotelling's \(T^2\) distribution in (i). Comment briefly.
-  \end{enumerate}
-\item
-  Two measurements were collected on each of 36 flea-beetles; 18 of the beetles were from a species called Chaetocnema concinna and the other 18 were from another species called Chaetocnema heikertingeri. The first variable consisted of the sum of widths (in micrometres) of the first joints of the first two tarsi (``feet''); and the second variable consisted of the corresponding sum for the second joints. It is of interest to know
-  whether or not the population means of the two species are different.
-
-  The sample means are \(\bar{\mathbf x}_1 = (181.50,129.17)^\top\) and \(\bar{\mathbf x}_2 = (205.06,120.44)^\top\); and the sample covariance matrices (computed with divisor \(n\)) are
-  \[\mathbf S_1 = \begin{pmatrix} 120.58 & 56.25 \\ 56.25 & 44.63 \end{pmatrix} \qquad
-  \mathbf S_2 = \begin{pmatrix} 203.94 & 73.42 \\ 73.42 & 47.14 \end{pmatrix}.\]
-  Conduct a suitable hypothesis test. State your conclusion in words. What assumptions have you made in constructing the test? Do any of these assumptions seem suspect with these data?
-\end{enumerate}
+  For two samples: paired data reduce to a one-sample test on the differences, and unpaired data use the pooled covariance matrix \(\mathbf S_u\) and an \(F_{p,\,n+m-p-1}\) distribution.
+\end{itemize}
 
 \section{Computer tasks}\label{computer-tasks-3}
 
-\paragraph*{Task 1}\label{task-1-2}
+\paragraph*{Task 1}\label{task-1-6}
 \addcontentsline{toc}{paragraph}{Task 1}
 
-Download the wine dataset from the \href{https://archive.ics.uci.edu/ml/datasets/wine}{UCI Machine Learning Repository}
+Download the file \texttt{wine.data} from Moodle. It contains the chemical analysis of 178 Italian wines of three types, from the \href{https://archive.ics.uci.edu/dataset/109/wine}{UCI Machine Learning Repository}.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{download.file}\NormalTok{(}
-  \AttributeTok{url=}\StringTok{"https://archive.ics.uci.edu/ml/machine{-}learning{-}databases/wine/wine.data"}\NormalTok{, }
-              \AttributeTok{destfile=}\StringTok{"wine.data"}\NormalTok{)}
 \NormalTok{wine }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"wine.data"}\NormalTok{, }\AttributeTok{header=}\ConstantTok{FALSE}\NormalTok{)}
 \FunctionTok{colnames}\NormalTok{(wine) }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"Type"}\NormalTok{, }\StringTok{"Alcohol"}\NormalTok{, }\StringTok{"Malic"}\NormalTok{,}
 \StringTok{"Ash"}\NormalTok{,}
@@ -8153,7 +8567,7 @@ Download the wine dataset from the \href{https://archive.ics.uci.edu/ml/datasets
   Test whether the alcohol and malic acid content are significantly different between wines of type 1 and wines of type 2.
 \end{enumerate}
 
-\paragraph*{Task 2}\label{task-2-2}
+\paragraph*{Task 2}\label{task-2-6}
 \addcontentsline{toc}{paragraph}{Task 2}
 
 The command \texttt{rWishart} can be used to simulate from a Wishart distribution. Alternatively, to sample from \(W_p(\boldsymbol{\Sigma},n)\), you can sample \(\mathbf x_1, \ldots, \mathbf x_n \sim N_p({\boldsymbol 0}, \boldsymbol{\Sigma})\) and set \(\mathbf M= \sum \mathbf x_i \mathbf x_i^\top\).
@@ -8171,7 +8585,7 @@ The command \texttt{rWishart} can be used to simulate from a Wishart distributio
   Similarly, validate Corollary \ref{cor:csix6} by comparing the distribution of \(\gamma^2\) with a \(F_{p, n-p}\) distribution.
 \end{enumerate}
 
-\paragraph*{Task 3}\label{task-3-2}
+\paragraph*{Task 3}\label{task-3-5}
 \addcontentsline{toc}{paragraph}{Task 3}
 
 Download the exam data from Moodle.
@@ -8226,6 +8640,90 @@ Explain why this works. \textbf{Note} if your plotting window is not square, you
   Finally, we can plot the ellipse
   \[(\mathbf x-\bar{\mathbf x})^\top \mathbf S^{-1}(\mathbf x-\bar{\mathbf x})=c^2\]
   by shifting the ellipse to be centered around the sample mean \(\bar{\mathbf x}\). Thus plot the 95\% confidence region for the population mean \({\boldsymbol{\mu}}\) for the exam data. You will need to use Corollary \ref{cor:csix6} to determine the value of \(c\).
+\end{enumerate}
+
+\paragraph*{Task 4}\label{task-4-5}
+\addcontentsline{toc}{paragraph}{Task 4}
+
+The tests in Task 1 (and the confidence regions in Task 3) assume that the data are multivariate normal. In this task we check this assumption.
+
+If \(\mathbf x\sim N_p({\boldsymbol{\mu}}, \boldsymbol{\Sigma})\) then \((\mathbf x-{\boldsymbol{\mu}})^\top\boldsymbol{\Sigma}^{-1}(\mathbf x-{\boldsymbol{\mu}}) \sim \chi^2_p\). So if a sample is multivariate normal, the squared Mahalanobis distances
+\[d_i^2 = (\mathbf x_i - \bar{\mathbf x})^\top \mathbf S^{-1}(\mathbf x_i - \bar{\mathbf x}), \qquad i = 1, \ldots, n,\]
+should look approximately like a sample from the \(\chi^2_p\) distribution. We can check this with a QQ plot:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{d2 }\OtherTok{\textless{}{-}} \FunctionTok{mahalanobis}\NormalTok{(X, }\FunctionTok{colMeans}\NormalTok{(X), }\FunctionTok{cov}\NormalTok{(X))     }\CommentTok{\# squared Mahalanobis distances}
+\FunctionTok{qqplot}\NormalTok{(}\FunctionTok{qchisq}\NormalTok{(}\FunctionTok{ppoints}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(X)), }\AttributeTok{df =} \FunctionTok{ncol}\NormalTok{(X)), d2,}
+       \AttributeTok{xlab =} \StringTok{"chi{-}squared quantiles"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"squared Mahalanobis distance"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\item
+  To see what this plot looks like when the assumption holds, simulate \(n = 59\) observations from a bivariate normal distribution (e.g.~with \texttt{rmvnorm} from the \texttt{mvtnorm} package) and draw the QQ plot. Repeat this a few times. How much do the plots vary?
+\item
+  Now draw the QQ plot for the alcohol and malic acid content of the type 1 wines (59 wines) and of the type 2 wines (71 wines). Also draw a scatter plot and a normal QQ plot (\texttt{qqnorm}) for each variable. Does the multivariate normal assumption look reasonable? Are there any unusual wines?
+\item
+  Repeat part ii using the logarithm of the malic acid content. Does this help?
+\item
+  What do your conclusions mean for the tests you carried out in Task 1?
+\end{enumerate}
+
+\section{Exercises}\label{exercises-4}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  If \(\mathbf M\sim W_p(\boldsymbol{\Sigma},n)\), prove that \({\mathbb{E}}\mathbf M= n \boldsymbol{\Sigma}\).
+\item
+  If \(\mathbf x\sim N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\) and \(\mathbf a\) is any fixed vector of dimension \(p\), show that
+  \[ z = \frac{ \mathbf a^\top (\mathbf x- {\boldsymbol{\mu}}) }{ \sqrt{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a} } \sim N(0,1).\]
+\item
+  If \(\bar{\mathbf x}\) is the sample mean of an IID sample \(\mathbf x_1, \ldots, \mathbf x_n\) from \(N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\), where \(\boldsymbol{\Sigma}\) is positive definite, prove that
+  \[ n ( \bar{\mathbf x} - {\boldsymbol{\mu}})^\top \boldsymbol{\Sigma}^{-1} ( \bar{\mathbf x} - {\boldsymbol{\mu}}) \sim \chi_p^2 . \]
+\item
+  If \(\mathbf x_1, \ldots, \mathbf x_n\) are i.i.d. \(N_p({\boldsymbol{\mu}}, \boldsymbol{\Sigma})\) with sample mean \(\bar{\mathbf x}\) and sample covariance matrix \(\mathbf S\), show that \({\mathbb{C}\operatorname{ov}}(\bar{\mathbf x}, \mathbf x_i - \bar{\mathbf x}) = {\boldsymbol 0}\). Hence deduce that \(\bar{\mathbf x}\) and \(\mathbf S\) are independent.
+
+  \textbf{Hint:} If the random vector \(\mathbf x\) is independent of the random vector \(\mathbf y\), then \(\mathbf x\) is also independent of any function \(f(\mathbf y)\).
+\item
+  A survey of \(n=25\) families records the head length of the first (\(x_1\)) and second (\(x_2\)) sons. The sample mean is \(\bar{\mathbf x} = (185.72, 183.84)^\top\). Assume that the observations are sampled from \(N_2({\boldsymbol{\mu}},\boldsymbol{\Sigma})\) where \(\boldsymbol{\Sigma}= \text{diag}(100,100)\).
+
+  \begin{enumerate}
+  \def\labelenumii{\roman{enumii}.}
+  \tightlist
+  \item
+    Conduct a hypothesis test of \({\boldsymbol{\mu}}= (182,182)^\top\).
+  \item
+    Show that the confidence region for \({\boldsymbol{\mu}}\) is circular. Find its centre and radius.
+  \item
+    Repeat the hypothesis test and sketch the confidence region if we assume that
+    \[\boldsymbol{\Sigma}= \begin{pmatrix} 100 & 50 \\ 50 & 100 \end{pmatrix}.\]
+  \end{enumerate}
+\item
+  Let \(\mathbf x_1, \ldots, \mathbf x_{20}\) be a random sample of vectors from a \(N_3({\boldsymbol{\mu}},\boldsymbol{\Sigma})\) population where \({\boldsymbol{\mu}}\) and \(\boldsymbol{\Sigma}\) are unknown. The sample mean and sample covariance matrix (computed with divisor \(n\)) are given by
+  \[\bar{\mathbf x} = \begin{pmatrix} 0.358 \\ -1.056 \\ -1.795 \end{pmatrix} \qquad
+  \mathbf S= \begin{pmatrix} 0.522 & 0.556 & -2.285 \\ 0.556 & 3.258 & -0.765 \\ -2.285 & -0.765 & 14.093 \end{pmatrix}.\]
+
+  \begin{enumerate}
+  \def\labelenumii{\roman{enumii}.}
+  \tightlist
+  \item
+    Use Hotelling's \(T^2\) distribution to perform a significance test of the hypothesis \(H_0: {\boldsymbol{\mu}}= (0,-1,-1)^T\). Note that \(\mathbf S= \mathbf V\boldsymbol \Lambda\mathbf V^T\) where \(\boldsymbol \Lambda= \text{diag}(14.531, 3.253,0.090)\) and
+    \[\mathbf V= \begin{pmatrix} -0.163 & -0.121 & -0.979 \\ -0.075 & -0.988 & 0.135 \\ 0.984 & -0.095 & -0.152 \end{pmatrix}.\]
+  \item
+    Let \({\boldsymbol{\mu}}= (\mu_1,\mu_2,\mu_3)^\top\). Perform separate (univariate) \(t\)-tests of the following hypotheses: \(\mu_1 = 0\); \(\mu_2 = -1\); \(\mu_3 = -1\). Compare the results of the individual tests with the combined test based on Hotelling's \(T^2\) distribution in (i). Comment briefly.
+  \end{enumerate}
+\item
+  Two measurements were collected on each of 36 flea-beetles; 18 of the beetles were from a species called Chaetocnema concinna and the other 18 were from another species called Chaetocnema heikertingeri. The first variable consisted of the sum of widths (in micrometres) of the first joints of the first two tarsi (``feet''); and the second variable consisted of the corresponding sum for the second joints. It is of interest to know
+  whether or not the population means of the two species are different.
+
+  The sample means are \(\bar{\mathbf x}_1 = (181.50,129.17)^\top\) and \(\bar{\mathbf x}_2 = (205.06,120.44)^\top\); and the sample covariance matrices (computed with divisor \(n\)) are
+  \[\mathbf S_1 = \begin{pmatrix} 120.58 & 56.25 \\ 56.25 & 44.63 \end{pmatrix} \qquad
+  \mathbf S_2 = \begin{pmatrix} 203.94 & 73.42 \\ 73.42 & 47.14 \end{pmatrix}.\]
+  Conduct a suitable hypothesis test. State your conclusion in words. What assumptions have you made in constructing the test? Do any of these assumptions seem suspect with these data?
 \end{enumerate}
 
 \chapter*{Part IV: Classification and Clustering}\label{part-iv-classification-and-clustering}
@@ -8540,18 +9038,16 @@ If we have more than \(2\) populations, then for \(\boldsymbol{\Sigma}=\mathbf I
 
 When \(\boldsymbol{\Sigma}\not =\mathbf I\), we think of \(\boldsymbol{\Sigma}\) as distorting space. Instead of measuring distance using the Euclidean distance, we instead adjust distances to account for \(\boldsymbol{\Sigma}\). The decision boundaries are then no longer the perpendicular bisectors of the centroids.
 
-\paragraph*{Example: two populations with identity covariance}\label{example-two-populations-with-identity-covariance}
-\addcontentsline{toc}{paragraph}{Example: two populations with identity covariance}
-
+\begin{example}[Two populations with identity covariance]
 Consider the bivariate case (\(p=2\)) with \(g=2\) groups, where \(\Pi_1\) is the \(N_2({\boldsymbol{\mu}}_1,\mathbf I_2)\) distribution and \(\Pi_2\) is the \(N_2({\boldsymbol{\mu}}_2,\mathbf I_2)\) distribution. Suppose \({\boldsymbol{\mu}}_1 = \begin{pmatrix} c \\ 0 \end{pmatrix}\) and \({\boldsymbol{\mu}}_2 =  \begin{pmatrix} -c \\ 0 \end{pmatrix}\) for some constant \(c>0\). Here, \(\mathbf a= \boldsymbol{\Sigma}^{-1} ({\boldsymbol{\mu}}_1 - {\boldsymbol{\mu}}_2) = \begin{pmatrix} 2c \\ 0 \end{pmatrix}\) and \(\mathbf h= \frac{1}{2}( {\boldsymbol{\mu}}_1 + {\boldsymbol{\mu}}_2 ) = \begin{pmatrix} 0 \\ 0 \end{pmatrix}\).
 
 The ML discriminant rule allocates \(\mathbf x\) to \(\Pi_1\) if \(\mathbf a^\top (\mathbf x- \mathbf h) = \mathbf a^\top \mathbf x> 0\). If we write \(\mathbf x= \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}\) then \(\mathbf a^\top \mathbf x= 2cx_1\), which is greater than zero if \(x_1 > 0\). Hence we allocate \(\mathbf x\) to \(\Pi_1\) if \(x_1 > 0\) and allocate \(\mathbf x\) to \(\Pi_2\) if \(x_1 \leq 0\).
 
 \pandocbounded{\includegraphics[keepaspectratio]{09-lda_files/figure-latex/ldaidentity-1.pdf}}
 
-\paragraph*{Example: two populations with general covariance}\label{example-two-populations-with-general-covariance}
-\addcontentsline{toc}{paragraph}{Example: two populations with general covariance}
+\end{example}
 
+\begin{example}[Two populations with general covariance]
 Let's now generalise the previous example, making no assumptions about \(\boldsymbol{\Sigma}\), but still assuming \({\boldsymbol{\mu}}_1=-{\boldsymbol{\mu}}_2\). If we write \(\mathbf a= \begin{pmatrix} a_1 \\ a_2 \end{pmatrix}\) and \(\mathbf h= \frac{1}{2}( {\boldsymbol{\mu}}_1 + {\boldsymbol{\mu}}_2 ) = {\boldsymbol 0}\). Then the ML discriminant rule allocates \(\mathbf x\) to \(\Pi_1\) if \(\mathbf a^\top \mathbf x> 0\). If we write \(\mathbf x= \begin{pmatrix} x \\ y \end{pmatrix}\) then the boundary separating \(\mathcal R_1\) and \(\mathcal R_2\) is given by \(\mathbf a^\top \mathbf x=  \begin{pmatrix} a_1 & a_2 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = a_1 x + a_2 y = 0\), i.e.~\(y = -\frac{a_1}{a_2} x\). This is a straight line through the origin with gradient \(-a_1/a_2\).
 
 For \({\boldsymbol{\mu}}_1 =\begin{pmatrix}1 \\1 \\\end{pmatrix}\) and \(\boldsymbol{\Sigma}= \begin{pmatrix}1&-0.9 \\-0.9&1 \\\end{pmatrix}\) we find \(\mathbf a= \begin{pmatrix}20 \\20 \\\end{pmatrix}\), which gives the line \(y = -1 x\).
@@ -8562,6 +9058,7 @@ If the variance of the \(y\) component is very small compared to the variance of
 \({\boldsymbol{\mu}}_1 =\begin{pmatrix}2 \\1 \\\end{pmatrix}\) and \(\boldsymbol{\Sigma}= \begin{pmatrix}1&0.09 \\0.09&0.1 \\\end{pmatrix}\) we find \(\mathbf a= \begin{pmatrix}2.39 \\17.8 \\\end{pmatrix}\), which gives the line \(y = -0.13 x\). I.e., a line that is getting close to being horizontal.
 
 \pandocbounded{\includegraphics[keepaspectratio]{09-lda_files/figure-latex/unnamed-chunk-4-1.pdf}}
+\end{example}
 
 \subsection{More than two populations}\label{more-than-two-populations}
 
@@ -9206,9 +9703,48 @@ we find \(\boldsymbol \beta\) is in the same direction as the first eigenvector 
 ## [1] -1.137257
 \end{verbatim}
 
+\section*{Key points}\label{key-points-7}
+\addcontentsline{toc}{section}{Key points}
+
+\begin{itemize}
+\tightlist
+\item
+  The \textbf{ML discriminant rule} allocates \(\mathbf x\) to the population with the largest likelihood. For normal populations with a common \(\boldsymbol{\Sigma}\), this means the smallest Mahalanobis distance \((\mathbf x-{\boldsymbol{\mu}}_k)^\top\boldsymbol{\Sigma}^{-1}(\mathbf x-{\boldsymbol{\mu}}_k)\), which gives \textbf{linear} boundaries.
+\item
+  With two populations, allocate \(\mathbf x\) to \(\Pi_1\) if \(\mathbf a^\top(\mathbf x- \mathbf h) > 0\), where \(\mathbf a= \boldsymbol{\Sigma}^{-1}({\boldsymbol{\mu}}_1 - {\boldsymbol{\mu}}_2)\) and \(\mathbf h= \frac{1}{2}({\boldsymbol{\mu}}_1 + {\boldsymbol{\mu}}_2)\).
+\item
+  The \textbf{Bayes rule} maximises the posterior probability, and adds a \(-\log\pi_k\) term for the prior probabilities. If the covariance matrices differ, we get \textbf{QDA} with quadratic boundaries.
+\item
+  In practice we plug in the sample means and the pooled within-group covariance matrix (the sample ML rule).
+\item
+  \textbf{Fisher's LDA} maximises \(\mathbf a^\top\mathbf B\mathbf a/ \mathbf a^\top\mathbf W\mathbf a\), the between-group variance relative to the within-group variance. The solutions are eigenvectors of \(\mathbf W^{-1}\mathbf B\), giving at most \(\min(p, g-1)\) discriminant directions. For \(g = 2\) it is the same as the ML rule.
+\item
+  Assess a classifier on data not used to fit it (a test set or cross-validation), for example with a confusion matrix.
+\end{itemize}
+
 \section{Computer tasks}\label{computer-tasks-4}
 
-\paragraph*{Task 1}\label{task-1-3}
+\textbf{What does the \texttt{lda} command do?}
+
+The \texttt{lda} function in the \texttt{MASS} package combines the three approaches in the notes.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Fitting} (\texttt{lda(...)}) is \textbf{Fisher's} discriminant analysis. It estimates the group means and the pooled within-group covariance matrix \(\mathbf W\), and finds the discriminant directions (the eigenvectors of \(\mathbf W^{-1}\mathbf B\)). These are returned in \texttt{\$scaling} (the LD1, LD2, \ldots{} coefficients), scaled so that each discriminant variable has unit within-group variance. \texttt{plot()} shows the data projected onto these directions, and the ``proportion of trace'' in the printout is the share of the separation between the groups captured by each direction.
+\item
+  \textbf{Prediction} (\texttt{predict(...)}) uses the \textbf{Bayes} rule for normal populations with a common covariance matrix. It computes the posterior probability of each class (returned in \texttt{\$posterior}) and allocates to the most probable class (\texttt{\$class}). By default, the prior probabilities are the class proportions in the training data.
+\item
+  \textbf{The ML rule:} with equal prior probabilities, \texttt{lda(...,\ prior\ =\ rep(1/g,\ g))}, the Bayes rule becomes the ML rule: allocate to the group with the smallest Mahalanobis distance.
+\item
+  \textbf{Fisher's rule:} when all \(\min(p, g-1)\) discriminant directions are used (the default), allocating to the nearest group mean in the discriminant space gives the same answer as the ML rule. \texttt{predict(...,\ dimen\ =\ 1)} uses only the first direction, which is a different rule.
+\item
+  \texttt{lda} estimates \(\mathbf W\) with divisor \(n-g\), rather than \(n\) as in the notes. This makes no difference when the priors are equal. Use \texttt{method\ =\ "mle"} to match the notes exactly.
+\end{itemize}
+
+You can check all of this yourself in Task 4.
+
+\paragraph*{Task 1}\label{task-1-7}
 \addcontentsline{toc}{paragraph}{Task 1}
 
 Let's look again at the crabs dataset.
@@ -9245,7 +9781,7 @@ Let's look again at the crabs dataset.
 
 Build a classifier to predict the species and sex of the crabs. Test its predictive accuracy, and provide some plots showing its effectiveness etc.
 
-\paragraph*{Task 2}\label{task-2-3}
+\paragraph*{Task 2}\label{task-2-7}
 \addcontentsline{toc}{paragraph}{Task 2}
 
 In this question we will generate some data ourselves, and then see how successful LDA is at separating the populations.
@@ -9284,9 +9820,26 @@ Plot all four populations on the same plot, using a different colour for each po
   Use LDA to train a classifier. Plot the 2d projection found, and use the \texttt{partimat} command from the \texttt{klaR} package to visualise the discriminant regions.
 \item
   Experiment with different population means, different number of populations, and different covariance matrices. What makes populations easy/hard to separate?
+\item
+  LDA assumes that all the populations have the same covariance matrix. If they don't, quadratic discriminant analysis (QDA, the \texttt{qda} command in \texttt{MASS}) may do better. Generate a training set with two populations that have different covariance matrices:
 \end{enumerate}
 
-\paragraph*{Task 3}\label{task-3-3}
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{gen }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(n) \{}
+\NormalTok{  A }\OtherTok{\textless{}{-}} \FunctionTok{rmvnorm}\NormalTok{(n, }\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{0}\NormalTok{), }\FloatTok{0.25} \SpecialCharTok{*} \FunctionTok{diag}\NormalTok{(}\DecValTok{2}\NormalTok{))   }\CommentTok{\# a tight population}
+\NormalTok{  B }\OtherTok{\textless{}{-}} \FunctionTok{rmvnorm}\NormalTok{(n, }\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{), }\DecValTok{2} \SpecialCharTok{*} \FunctionTok{diag}\NormalTok{(}\DecValTok{2}\NormalTok{))      }\CommentTok{\# a widely spread population}
+  \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{popn =} \FunctionTok{factor}\NormalTok{(}\FunctionTok{rep}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"A"}\NormalTok{, }\StringTok{"B"}\NormalTok{), }\AttributeTok{each =}\NormalTok{ n)),}
+             \AttributeTok{X1 =} \FunctionTok{c}\NormalTok{(A[, }\DecValTok{1}\NormalTok{], B[, }\DecValTok{1}\NormalTok{]), }\AttributeTok{X2 =} \FunctionTok{c}\NormalTok{(A[, }\DecValTok{2}\NormalTok{], B[, }\DecValTok{2}\NormalTok{]))}
+\NormalTok{\}}
+\NormalTok{train }\OtherTok{\textless{}{-}} \FunctionTok{gen}\NormalTok{(}\DecValTok{200}\NormalTok{)}
+\NormalTok{test }\OtherTok{\textless{}{-}} \FunctionTok{gen}\NormalTok{(}\DecValTok{1000}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Fit both LDA and QDA to the training data, and compare their accuracy on the training data and on the test data. Plot the two sets of discriminant regions (e.g.~using \texttt{partimat} with \texttt{method\ =\ "lda"} and \texttt{method\ =\ "qda"}). Why does QDA do better here? How many parameters does each method estimate? When might you prefer LDA, even if the covariance matrices are different?
+
+\paragraph*{Task 3}\label{task-3-6}
 \addcontentsline{toc}{paragraph}{Task 3}
 
 With a bit of work, it is possible to get a prediction accuracy of over 80\% for the MNIST data using linear discriminant analysis.
@@ -9333,6 +9886,34 @@ With a bit of work, it is possible to get a prediction accuracy of over 80\% for
 \tightlist
 \item
   Does the predictive accuracy change if instead of using the first \(p=100\) principal component scores you use fewer or more? You can also try using larger training sets. The MNIST training data consists of \(60,000\) images - depending upon your computer you may be able to repeat the analysis with all \(60,000\) images. If so, how does this affect the prediction accuracy?
+\end{enumerate}
+
+\paragraph*{Task 4}\label{task-4-6}
+\addcontentsline{toc}{paragraph}{Task 4}
+
+In this task we check what the \texttt{lda} command does (see the note at the start of these computer tasks), using the penguin data from Exercise 5 below. Note that the three species have different sample sizes.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(MASS)}
+\FunctionTok{library}\NormalTok{(palmerpenguins)}
+\NormalTok{P }\OtherTok{\textless{}{-}} \FunctionTok{na.omit}\NormalTok{(penguins[, }\FunctionTok{c}\NormalTok{(}\StringTok{"species"}\NormalTok{, }\StringTok{"bill\_length\_mm"}\NormalTok{, }\StringTok{"bill\_depth\_mm"}\NormalTok{)])}
+\NormalTok{X }\OtherTok{\textless{}{-}} \FunctionTok{as.matrix}\NormalTok{(P[, }\DecValTok{2}\SpecialCharTok{:}\DecValTok{3}\NormalTok{])}
+\NormalTok{y }\OtherTok{\textless{}{-}}\NormalTok{ P}\SpecialCharTok{$}\NormalTok{species}
+\NormalTok{fit }\OtherTok{\textless{}{-}} \FunctionTok{lda}\NormalTok{(species }\SpecialCharTok{\textasciitilde{}}\NormalTok{ ., }\AttributeTok{data =}\NormalTok{ P)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\item
+  Compute the group means and the pooled within-group covariance matrix (with divisor \(n-g\)), and use them to compute the posterior probability of each species for every penguin, using the class proportions as the prior probabilities. Check that you get the same answer as \texttt{predict(fit)\$posterior}. (Hint: \texttt{mahalanobis(X,\ mu,\ S)} computes \((\mathbf x_i-{\boldsymbol{\mu}})^\top\mathbf S^{-1}(\mathbf x_i-{\boldsymbol{\mu}})\) for each row of \texttt{X}.)
+\item
+  Refit the model with equal prior probabilities. Check that its predictions agree with the ML rule, which allocates each penguin to the species with the smallest Mahalanobis distance. How many penguins are classified differently by the Bayes rule and the ML rule? Which species do they move to, and why?
+\item
+  Compute the eigenvectors of \(\mathbf W^{-1}\mathbf B\) and compare them with \texttt{fit\$scaling}. Check that the discriminant variables have unit within-group variance.
+\item
+  Project the data and the group means onto both discriminant directions, and allocate each penguin to the nearest projected group mean (Fisher's rule). Check that this agrees with the ML rule. How many penguins are classified differently if you use only the first discriminant direction, \texttt{predict(fit,\ dimen\ =\ 1)}?
 \end{enumerate}
 
 \section{Exercises}\label{exercises-5}
@@ -10070,10 +10651,29 @@ One way to test a clustering algorithm is to apply it on data with a known group
 
 However, despite these cautionary remarks, clustering algorithms are often useful in practice, but it is an area where usually the most one can hope for is to find a good, but sub-optimal, solution.
 
+\section*{Key points}\label{key-points-8}
+\addcontentsline{toc}{section}{Key points}
+
+\begin{itemize}
+\tightlist
+\item
+  Clustering looks for groups in data \textbf{without} known labels, unlike discriminant analysis.
+\item
+  \textbf{K-means} minimises the within-cluster sum of squares by alternating between updating the cluster means and reassigning points. It only finds a local minimum, so use several random starts. The results depend on how the variables are scaled.
+\item
+  Choose the number of clusters \(K\) with an elbow plot of the within-cluster sum of squares, alongside subject knowledge.
+\item
+  \textbf{Model-based clustering} fits a mixture of multivariate normal distributions by maximum likelihood, and allocates each point to its most likely cluster. K-means is the special case with spherical clusters of equal variance, \(\boldsymbol{\Sigma}_k = \sigma^2\mathbf I_p\).
+\item
+  \textbf{Hierarchical clustering} starts with every point in its own cluster and repeatedly merges the two closest clusters. Single, complete and average linkage define the distance between clusters. The result is a dendrogram, which can be cut to give any number of clusters.
+\item
+  Different methods, distance measures and scalings can give different answers. Clustering works best when the groups are well separated.
+\end{itemize}
+
 \section{Computer tasks}\label{computer-tasks-5}
 
-\paragraph*{Q1}\label{q1}
-\addcontentsline{toc}{paragraph}{Q1}
+\paragraph*{Task 1}\label{task-1-8}
+\addcontentsline{toc}{paragraph}{Task 1}
 
 Perform hierarchical clustering with single, complete and average linkage using the iris data. You could also look
 at other methods such as Ward's method (see \texttt{?hclust} for details).
@@ -10097,8 +10697,8 @@ at other methods such as Ward's method (see \texttt{?hclust} for details).
   Compare the hierarchical clustering methods with the results of doing K-means clustering and model-based clustering (assuming multivariate normal distributions for each population).
 \end{itemize}
 
-\paragraph*{Q2}\label{q2}
-\addcontentsline{toc}{paragraph}{Q2}
+\paragraph*{Task 2}\label{task-2-8}
+\addcontentsline{toc}{paragraph}{Task 2}
 
 Download the Indian Premier League data from Moodle and load it into R. We will filter the data to only look at players who played at least 10 matches, and then select just the information on the number of runs they scored, their high score (HS), their batting average (Avg), the number of balls they faced (BF), their strike rate (SR), and the number of 4s and 6s they hit.
 
@@ -10120,15 +10720,43 @@ Apply agglomerative hierarchical clustering to these data. You will need to firs
 \item
   Do your results change much if we use a different distance measure (e.g.~Manhattan)?
 \item
-  There are several R packages for creating different types of dendrogram plots. Have a look at the link \href{http://www.sthda.com/english/wiki/beautiful-dendrogram-visualizations-in-r-5-must-known-methods-unsupervised-machine-learning}{here} and try creating an alternative type of dendrogram. Consider whether this has helped communicate anything of interest about the data.
+  There are several R packages for drawing dendrograms in different ways, for example \texttt{factoextra} (the \texttt{fviz\_dend} function), \texttt{dendextend}, and \texttt{ape} (convert the result of \texttt{hclust} with \texttt{as.phylo} and then try \texttt{plot(...,\ type\ =\ "fan")}). Try creating an alternative type of dendrogram. Consider whether this has helped communicate anything of interest about the data.
+\item
+  The seven variables are measured on very different scales. Compute the standard deviation of each variable. Which variables will dominate the Euclidean distances between players? Standardise the variables using \texttt{scale()} and repeat the complete linkage clustering. Cut both dendrograms (raw and standardised) into four clusters, compare them using \texttt{table()}, and look at the mean of each variable in each cluster (e.g.~using \texttt{aggregate}). Which clustering do you think is more useful, and why?
 \end{enumerate}
 
-\paragraph*{Q3}\label{q3}
-\addcontentsline{toc}{paragraph}{Q3}
+\paragraph*{Task 3}\label{task-3-7}
+\addcontentsline{toc}{paragraph}{Task 3}
 
 Look at the data stored in the \texttt{USArrests} data frame in R. You can read about the data by typing \texttt{?USArrests}.
 
 Apply a selection of clustering methods to these data and discuss how many clusters appear to be present.
+
+\paragraph*{Task 4}\label{task-4-7}
+\addcontentsline{toc}{paragraph}{Task 4}
+
+The \texttt{palmerpenguins} package contains measurements on 342 penguins from three species. Ignore the species label for now.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(palmerpenguins); }\FunctionTok{library}\NormalTok{(mclust); }\FunctionTok{library}\NormalTok{(dplyr)}
+\NormalTok{P }\OtherTok{\textless{}{-}}\NormalTok{ penguins }\SpecialCharTok{|\textgreater{}} \FunctionTok{filter}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(bill\_length\_mm))}
+\NormalTok{X }\OtherTok{\textless{}{-}}\NormalTok{ P }\SpecialCharTok{|\textgreater{}} \FunctionTok{select}\NormalTok{(bill\_length\_mm, bill\_depth\_mm, flipper\_length\_mm, body\_mass\_g)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\item
+  Apply K-means with \(K=3\) to \texttt{X}, and compare the clusters with the species using \texttt{table()}. Why does it do so badly? (Look at the scale of each variable.)
+\item
+  Repeat using the standardised data \texttt{scale(X)}. Draw an elbow plot. How many clusters would you choose if you did not know there were three species?
+\item
+  Fit a Gaussian mixture model with \texttt{Mclust(X)}, letting BIC choose both the number of clusters and the covariance structure (\texttt{plot(m,\ what\ =\ "BIC")}). How many clusters are chosen? Compare them with the species. What might the extra cluster correspond to? (Hint: look at \texttt{P\$sex}.)
+\item
+  Refit with \texttt{Mclust(X,\ G\ =\ 3)}. Use \texttt{adjustedRandIndex()} to compare the agreement with the species for K-means (raw and scaled) and for the mixture model. Why does the mixture model do better here?
+\item
+  Plot the classification uncertainty (\texttt{plot(m,\ what\ =\ "uncertainty")}). Which penguins are hardest to classify?
+\end{itemize}
 
 \section{Exercises}\label{exercises-6}
 
@@ -10199,9 +10827,24 @@ implement (by hand) the K-means cluster greedy optimization algorithm until conv
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \setcounter{enumi}{3}
-\tightlist
 \item
   Prove Equation \eqref{eq:Wscatterk}.
+\item
+  Consider the one-dimensional data \(x_1, \ldots, x_6 = 0,\ 2,\ 4,\ 10,\ 12,\ 26\), and K-means clustering with \(K=2\).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    For each of the encoders \(\boldsymbol \delta^{(1)}=(1,1,1,2,2,2)^\top\), \(\boldsymbol \delta^{(2)}=(1,1,1,1,2,2)^\top\) and \(\boldsymbol \delta^{(3)}=(1,1,1,1,1,2)^\top\), compute the cluster means and the within-cluster scatter \(W(\boldsymbol \delta)\).
+  \item
+    Show that each of these encoders is a fixed point of the K-means algorithm, i.e.~if the algorithm is started from it, nothing changes.
+  \item
+    Which encoder gives the smallest \(W\)? Explain why, for one-dimensional data, you only need to check splits of the ordered data into two contiguous groups, and hence show that it is the global minimum.
+  \item
+    What does this tell you about how K-means should be run in practice?
+  \item
+    Now consider the points \((0,0)^\top, (0,4)^\top, (3,0)^\top, (3,4)^\top\) with \(K=2\). Find the optimal clustering. Suppose the first variable is recorded in different units, so that the points become \((0,0)^\top, (0,4)^\top, (6,0)^\top, (6,4)^\top\). What is the optimal clustering now? What does this suggest you should do before applying K-means?
+  \end{itemize}
 \end{enumerate}
 
 \chapter{Linear Models}\label{lm}
@@ -10517,8 +11160,8 @@ To choose the number of components to retain, we can use cross-validation. This 
 ## VALIDATION: RMSEP
 ## Cross-validated using 10 random segments.
 ##        (Intercept)  1 comps  2 comps  3 comps
-## CV          0.8308   0.5421   0.3900   0.3204
-## adjCV       0.8308   0.5418   0.3896   0.3199
+## CV          0.8308   0.5436   0.3908   0.3178
+## adjCV       0.8308   0.5431   0.3904   0.3174
 ## 
 ## TRAINING: % variance explained
 ##               1 comps  2 comps  3 comps
@@ -10641,7 +11284,7 @@ The value of lambda that minimizes the prediction error can be found by
 \end{Shaded}
 
 \begin{verbatim}
-## [1] 0.001
+## [1] 0.0003162278
 \end{verbatim}
 
 and the largest value of lambda that gives a prediction error within one standard error of the minimum can be found using:
@@ -10653,7 +11296,7 @@ and the largest value of lambda that gives a prediction error within one standar
 \end{Shaded}
 
 \begin{verbatim}
-## [1] 0.02511886
+## [1] 0.01995262
 \end{verbatim}
 
 \section{Multi-output Linear Model}\label{multi-output-linear-model}
@@ -10719,10 +11362,29 @@ Setting \(\mathbf A=\mathbf e_{ij}\), the standard basis for \(M_{p,q}\) (ie the
 Rearranging this gives the result.
 \end{proof}
 
+\section*{Key points}\label{key-points-9}
+\addcontentsline{toc}{section}{Key points}
+
+\begin{itemize}
+\tightlist
+\item
+  The \textbf{OLS} estimator is \(\hat{\boldsymbol \beta} = (\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\mathbf y\). The fitted values are the orthogonal projection of \(\mathbf y\) onto the column space of \(\mathbf X\): \(\hat{\mathbf y} = \sum_i \mathbf u_i\mathbf u_i^\top\mathbf y\), using the SVD \(\mathbf X= \mathbf U\boldsymbol{\Sigma}\mathbf V^\top\).
+\item
+  OLS breaks down when \(\mathbf X^\top\mathbf X\) is singular (e.g.~\(p > n\)) or nearly singular (\textbf{multicollinearity}); the estimates then have very high variance.
+\item
+  \textbf{Principal component regression} regresses \(\mathbf y\) on the first \(k\) PC scores, i.e.~it keeps only the first \(k\) terms of \(\sum_i \mathbf u_i\mathbf u_i^\top\mathbf y\).
+\item
+  \textbf{Ridge regression} minimises \(||\mathbf y- \mathbf X\boldsymbol \beta||^2 + \lambda||\boldsymbol \beta||^2\), giving \(\hat{\boldsymbol \beta} = (\mathbf X^\top\mathbf X+ \lambda\mathbf I)^{-1}\mathbf X^\top\mathbf y\). It shrinks the \(i\)th SVD direction by the factor \(\sigma_i^2/(\sigma_i^2 + \lambda)\), accepting some bias in exchange for lower variance.
+\item
+  Choose \(k\) (PCR) and \(\lambda\) (ridge) by estimating prediction error, e.g.~with cross-validation.
+\item
+  With several responses, \(\hat{\mathbf B} = (\mathbf X^\top\mathbf X)^{-1}\mathbf X^\top\mathbf Y\), which is the same as fitting a separate regression for each response.
+\end{itemize}
+
 \section{Computer tasks}\label{computer-tasks-6}
 
-\paragraph*{Q1}\label{q1-1}
-\addcontentsline{toc}{paragraph}{Q1}
+\paragraph*{Task 1}\label{task-1-9}
+\addcontentsline{toc}{paragraph}{Task 1}
 
 The gasoline dataset in the \texttt{pls} package consists of data on 60 different gasoline samples. For each sample, the near-infrared (NIR) spectrum has been measured, which consists of measurements at 401 different wavelengths.
 
@@ -10781,8 +11443,8 @@ What happens? How many of the coefficients are estimated?
   Now try ridge regression. What value would you choose for the ridge penalty term \(\lambda\)?
 \end{enumerate}
 
-\paragraph*{Q2}\label{q2-1}
-\addcontentsline{toc}{paragraph}{Q2}
+\paragraph*{Task 2}\label{task-2-9}
+\addcontentsline{toc}{paragraph}{Task 2}
 
 The \texttt{lm} command in R will automatically work if you pass in a matrix of response variables. To demonstrate this, let's try to predict the sepal width and sepal length from the petal length and widths for the iris data.
 
@@ -10795,13 +11457,42 @@ The \texttt{lm} command in R will automatically work if you pass in a matrix of 
 
 Check that the parameter estimates you find are the same as if you did two univariate linear regressions.
 
+\paragraph*{Task 3}\label{task-3-8}
+\addcontentsline{toc}{paragraph}{Task 3}
+
+The \texttt{longley} data, which are built into R, contain 16 years (1947--1962) of US economic data. We will try to predict \texttt{Employed}, the number of people employed (in millions), from the other six variables: \texttt{GNP.deflator} (a price index), \texttt{GNP}, \texttt{Unemployed}, \texttt{Armed.Forces}, \texttt{Population} and \texttt{Year}. This is a famous dataset for testing regression software, because the covariates are very strongly correlated.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{?longley}
+\NormalTok{X }\OtherTok{\textless{}{-}} \FunctionTok{scale}\NormalTok{(}\FunctionTok{as.matrix}\NormalTok{(longley[, }\DecValTok{1}\SpecialCharTok{:}\DecValTok{6}\NormalTok{]))   }\CommentTok{\# centred and scaled covariates}
+\NormalTok{y }\OtherTok{\textless{}{-}}\NormalTok{ longley}\SpecialCharTok{$}\NormalTok{Employed}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\roman{enumi}.}
+\item
+  Fit the linear model \texttt{lm(y\ \textasciitilde{}\ X)}. Look at \(R^2\), the estimated coefficients and their standard errors. Does the sign of the coefficient of \texttt{GNP} make sense? (Look at \texttt{plot(longley\$GNP,\ longley\$Employed)}.)
+\item
+  Look at the correlations between the covariates, and compute the singular values of \texttt{X}. Use your answer to Exercise 3 below, \({\mathbb{V}\operatorname{ar}}(\hat{\boldsymbol \beta}^{ols}) = \sigma^2\sum_{i} \mathbf v_i\mathbf v_i^\top/\lambda_i\), to explain why the standard errors are so large. Which combination of the covariates is responsible? (Look at the right singular vector with the smallest singular value.)
+\item
+  Refit the model 16 times, leaving out one year each time. How much do the estimated coefficients change? How much do the fitted values change?
+\item
+  Compute the ridge regression estimator with \(\lambda = 1\) by hand, using the SVD of \texttt{X} (centre \texttt{y} first), and check that you get the same answer as using \((\mathbf X^\top\mathbf X+ \lambda \mathbf I)^{-1}\mathbf X^\top\mathbf y\). Plot the shrinkage factors \(\sigma_i^2/(\sigma_i^2 + \lambda)\) for \(i=1, \ldots, 6\), and compare them with the factors used by PCR with \(k=3\) components.
+\item
+  Use \texttt{glmnet} to plot how the ridge coefficients change with \(\lambda\), and use cross-validation (\texttt{cv.glmnet}) to choose \(\lambda\). How much shrinkage does cross-validation choose? Why do you think this is?
+\item
+  (Harder) Use a simulation study to compare how accurately OLS, ridge regression (with \(\lambda = 1\)) and PCR (with \(k=3\)) estimate \(\boldsymbol \beta\). Simulate new responses \(\mathbf y= \mathbf X\boldsymbol \beta+ \boldsymbol \epsilon\) many times, with \(\epsilon_i \sim N(0, \sigma^2)\) and \(\sigma\) taken from part i., and compute the average of \(||\hat{\boldsymbol \beta}-\boldsymbol \beta||^2\) for each method. Try two different choices for the true \(\boldsymbol \beta\): the ridge estimate from part iv., and the OLS estimate from part i. What do you conclude?
+\end{enumerate}
+
 \section{Exercises}\label{exercises-7}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \setcounter{enumi}{-1}
 \item
-  Read this set of \href{https://twitter.com/docmilanfar/status/1763454849864413193}{tweets} and revisit Exercises 4 and 5 from Chapter 3. Do you see the link between the exercises and the consequences for linear models?
+  Revisit Exercises 4 and 5 from Chapter 3, on the generalised inverse \(\mathbf A^+ = \mathbf V\boldsymbol{\Sigma}^{-1}\mathbf U^\top\). What do they tell you about the estimator \(\hat{\boldsymbol \beta} = \mathbf X^+\mathbf y\) in linear regression? In particular, when \(p > n\) there are infinitely many \(\boldsymbol \beta\) with \(\mathbf X\boldsymbol \beta= \mathbf y\): which one does \(\mathbf X^+\mathbf y\) choose? How does this relate to ridge regression with a very small value of \(\lambda\) (see Exercise 1)?
 \item
   Show that the ridge regression estimator of \(\boldsymbol \beta\) is
   \[\hat{\boldsymbol \beta}^{ridge} = (\mathbf X^\top \mathbf X+ \lambda\mathbf I_p)^{-1}\mathbf X^\top \mathbf y.\]

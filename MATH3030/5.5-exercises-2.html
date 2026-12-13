@@ -231,8 +231,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="4.2.1" data-path="4.2-pca-a-formal-description-with-proofs.html"><a href="4.2-pca-a-formal-description-with-proofs.html#properties-of-principal-components"><i class="fa fa-check"></i><b>4.2.1</b> Properties of principal components</a></li>
 <li class="chapter" data-level="4.2.2" data-path="4.2-pca-a-formal-description-with-proofs.html"><a href="4.2-pca-a-formal-description-with-proofs.html#pca:football"><i class="fa fa-check"></i><b>4.2.2</b> Example: Football</a></li>
 <li class="chapter" data-level="4.2.3" data-path="4.2-pca-a-formal-description-with-proofs.html"><a href="4.2-pca-a-formal-description-with-proofs.html#pcawithR"><i class="fa fa-check"></i><b>4.2.3</b> PCA based on <span class="math inline">\(\mathbf R\)</span> versus PCA based on <span class="math inline">\(\mathbf S\)</span></a></li>
-<li class="chapter" data-level="4.2.4" data-path="4.2-pca-a-formal-description-with-proofs.html"><a href="4.2-pca-a-formal-description-with-proofs.html#population-pca"><i class="fa fa-check"></i><b>4.2.4</b> Population PCA</a></li>
-<li class="chapter" data-level="4.2.5" data-path="4.2-pca-a-formal-description-with-proofs.html"><a href="4.2-pca-a-formal-description-with-proofs.html#pca-under-transformations-of-variables"><i class="fa fa-check"></i><b>4.2.5</b> PCA under transformations of variables</a></li>
+<li class="chapter" data-level="4.2.4" data-path="4.2-pca-a-formal-description-with-proofs.html"><a href="4.2-pca-a-formal-description-with-proofs.html#pca-circle"><i class="fa fa-check"></i><b>4.2.4</b> Correlation circle plots</a></li>
+<li class="chapter" data-level="4.2.5" data-path="4.2-pca-a-formal-description-with-proofs.html"><a href="4.2-pca-a-formal-description-with-proofs.html#population-pca"><i class="fa fa-check"></i><b>4.2.5</b> Population PCA</a></li>
+<li class="chapter" data-level="4.2.6" data-path="4.2-pca-a-formal-description-with-proofs.html"><a href="4.2-pca-a-formal-description-with-proofs.html#pca-under-transformations-of-variables"><i class="fa fa-check"></i><b>4.2.6</b> PCA under transformations of variables</a></li>
 </ul></li>
 <li class="chapter" data-level="4.3" data-path="4.3-an-alternative-view-of-pca.html"><a href="4.3-an-alternative-view-of-pca.html"><i class="fa fa-check"></i><b>4.3</b> An alternative view of PCA</a>
 <ul>
@@ -251,6 +252,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="5.2" data-path="5.2-the-full-set-of-canonical-correlations.html"><a href="5.2-the-full-set-of-canonical-correlations.html"><i class="fa fa-check"></i><b>5.2</b> The full set of canonical correlations</a>
 <ul>
 <li class="chapter" data-level="5.2.1" data-path="5.2-the-full-set-of-canonical-correlations.html"><a href="5.2-the-full-set-of-canonical-correlations.html#example-continued"><i class="fa fa-check"></i><b>5.2.1</b> Example continued</a></li>
+<li class="chapter" data-level="5.2.2" data-path="5.2-the-full-set-of-canonical-correlations.html"><a href="5.2-the-full-set-of-canonical-correlations.html#cca-circle"><i class="fa fa-check"></i><b>5.2.2</b> Correlation circle plots for CCA</a></li>
 </ul></li>
 <li class="chapter" data-level="5.3" data-path="5.3-properties.html"><a href="5.3-properties.html"><i class="fa fa-check"></i><b>5.3</b> Properties</a>
 <ul>
@@ -412,46 +414,46 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li>Mathematics</li>
 </ul>
 <p>You can download the data set <code>sales2.csv</code> from Moodle. The following analysis is carried out in R.</p>
-<div class="sourceCode" id="cb146"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="5.5-exercises-2.html#cb146-1" tabindex="-1"></a>dat<span class="ot">=</span><span class="fu">read.csv</span>(<span class="at">file=</span><span class="st">&#39;sales2.csv&#39;</span>, <span class="at">sep=</span><span class="st">&#39;,&#39;</span>,<span class="at">header=</span><span class="cn">TRUE</span>)</span>
-<span id="cb146-2"><a href="5.5-exercises-2.html#cb146-2" tabindex="-1"></a>X <span class="ot">=</span> dat <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="st">&#39;growth&#39;</span>, <span class="st">&#39;profit&#39;</span>, <span class="st">&#39;new&#39;</span>) </span>
-<span id="cb146-3"><a href="5.5-exercises-2.html#cb146-3" tabindex="-1"></a>Y <span class="ot">=</span> dat <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span><span class="st">&#39;growth&#39;</span>, <span class="sc">-</span><span class="st">&#39;profit&#39;</span>, <span class="sc">-</span><span class="st">&#39;new&#39;</span>)</span>
-<span id="cb146-4"><a href="5.5-exercises-2.html#cb146-4" tabindex="-1"></a></span>
-<span id="cb146-5"><a href="5.5-exercises-2.html#cb146-5" tabindex="-1"></a><span class="fu">library</span>(CCA)</span>
-<span id="cb146-6"><a href="5.5-exercises-2.html#cb146-6" tabindex="-1"></a>cc.out <span class="ot">&lt;-</span> <span class="fu">cc</span>(X,Y)</span>
-<span id="cb146-7"><a href="5.5-exercises-2.html#cb146-7" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>cor)</span></code></pre></div>
+<div class="sourceCode" id="cb157"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb157-1"><a href="5.5-exercises-2.html#cb157-1" tabindex="-1"></a>dat<span class="ot">=</span><span class="fu">read.csv</span>(<span class="at">file=</span><span class="st">&#39;sales2.csv&#39;</span>, <span class="at">sep=</span><span class="st">&#39;,&#39;</span>,<span class="at">header=</span><span class="cn">TRUE</span>)</span>
+<span id="cb157-2"><a href="5.5-exercises-2.html#cb157-2" tabindex="-1"></a>X <span class="ot">=</span> dat <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="st">&#39;growth&#39;</span>, <span class="st">&#39;profit&#39;</span>, <span class="st">&#39;new&#39;</span>) </span>
+<span id="cb157-3"><a href="5.5-exercises-2.html#cb157-3" tabindex="-1"></a>Y <span class="ot">=</span> dat <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span><span class="st">&#39;growth&#39;</span>, <span class="sc">-</span><span class="st">&#39;profit&#39;</span>, <span class="sc">-</span><span class="st">&#39;new&#39;</span>)</span>
+<span id="cb157-4"><a href="5.5-exercises-2.html#cb157-4" tabindex="-1"></a></span>
+<span id="cb157-5"><a href="5.5-exercises-2.html#cb157-5" tabindex="-1"></a><span class="fu">library</span>(CCA)</span>
+<span id="cb157-6"><a href="5.5-exercises-2.html#cb157-6" tabindex="-1"></a>cc.out <span class="ot">&lt;-</span> <span class="fu">cc</span>(X,Y)</span>
+<span id="cb157-7"><a href="5.5-exercises-2.html#cb157-7" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>cor)</span></code></pre></div>
 <pre><code>## [1] 0.9944827 0.8781065 0.3836057</code></pre>
-<div class="sourceCode" id="cb148"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb148-1"><a href="5.5-exercises-2.html#cb148-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>xcoef)</span></code></pre></div>
+<div class="sourceCode" id="cb159"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb159-1"><a href="5.5-exercises-2.html#cb159-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>xcoef)</span></code></pre></div>
 <pre><code>##               [,1]       [,2]       [,3]
 ## growth -0.06237788 -0.1740703  0.3771529
 ## profit -0.02092564  0.2421641 -0.1035150
 ## new    -0.07825817 -0.2382940 -0.3834151</code></pre>
-<div class="sourceCode" id="cb150"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb150-1"><a href="5.5-exercises-2.html#cb150-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>ycoef)</span></code></pre></div>
+<div class="sourceCode" id="cb161"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb161-1"><a href="5.5-exercises-2.html#cb161-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>ycoef)</span></code></pre></div>
 <pre><code>##               [,1]        [,2]        [,3]
 ## create -0.06974814 -0.19239132 -0.24655659
 ## mech   -0.03073830  0.20157438  0.14189528
 ## abs    -0.08956418 -0.49576326  0.28022405
 ## math   -0.06282997  0.06831607 -0.01133259</code></pre>
-<div class="sourceCode" id="cb152"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb152-1"><a href="5.5-exercises-2.html#cb152-1" tabindex="-1"></a><span class="fu">plt.cc</span>(cc.out,<span class="at">var.label =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb152-2"><a href="5.5-exercises-2.html#cb152-2" tabindex="-1"></a>       <span class="at">type=</span><span class="st">&#39;v&#39;</span>)</span></code></pre></div>
-<p><img src="05-cca-ex_files/figure-html/unnamed-chunk-9-1.png" width="672" /></p>
+<div class="sourceCode" id="cb163"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb163-1"><a href="5.5-exercises-2.html#cb163-1" tabindex="-1"></a><span class="fu">plt.cc</span>(cc.out,<span class="at">var.label =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb163-2"><a href="5.5-exercises-2.html#cb163-2" tabindex="-1"></a>       <span class="at">type=</span><span class="st">&#39;v&#39;</span>)</span></code></pre></div>
+<p><img src="05-cca-ex_files/figure-html/unnamed-chunk-10-1.png" width="672" /></p>
 <p>The following gives the correlation between the original variables and the transformed variables</p>
-<div class="sourceCode" id="cb153"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb153-1"><a href="5.5-exercises-2.html#cb153-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.X.xscores)</span></code></pre></div>
+<div class="sourceCode" id="cb164"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb164-1"><a href="5.5-exercises-2.html#cb164-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.X.xscores)</span></code></pre></div>
 <pre><code>##              [,1]          [,2]         [,3]
 ## growth -0.9798776  0.0006477883  0.199598477
 ## profit -0.9464085  0.3228847489 -0.007504408
 ## new    -0.9518620 -0.1863009724 -0.243414776</code></pre>
-<div class="sourceCode" id="cb155"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb155-1"><a href="5.5-exercises-2.html#cb155-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.Y.yscores)</span></code></pre></div>
+<div class="sourceCode" id="cb166"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb166-1"><a href="5.5-exercises-2.html#cb166-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.Y.yscores)</span></code></pre></div>
 <pre><code>##              [,1]       [,2]        [,3]
 ## create -0.6383313 -0.2156981 -0.65140953
 ## mech   -0.7211626  0.2375644  0.06773775
 ## abs    -0.6472493 -0.5013329  0.57422365
 ## math   -0.9440859  0.1975329  0.09422619</code></pre>
-<div class="sourceCode" id="cb157"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb157-1"><a href="5.5-exercises-2.html#cb157-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.X.yscores)</span></code></pre></div>
+<div class="sourceCode" id="cb168"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb168-1"><a href="5.5-exercises-2.html#cb168-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.X.yscores)</span></code></pre></div>
 <pre><code>##              [,1]          [,2]         [,3]
 ## growth -0.9744713  0.0005688272  0.076567107
 ## profit -0.9411869  0.2835272081 -0.002878734
 ## new    -0.9466102 -0.1635921013 -0.093375287</code></pre>
-<div class="sourceCode" id="cb159"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb159-1"><a href="5.5-exercises-2.html#cb159-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.Y.xscores)</span></code></pre></div>
+<div class="sourceCode" id="cb170"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb170-1"><a href="5.5-exercises-2.html#cb170-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.Y.xscores)</span></code></pre></div>
 <pre><code>##              [,1]       [,2]        [,3]
 ## create -0.6348095 -0.1894059 -0.24988439
 ## mech   -0.7171837  0.2086069  0.02598458
@@ -508,48 +510,48 @@ We will split the data into two datasets. Let <span class="math inline">\(\mathb
 <li>mpg Miles/(US) gallon</li>
 <li>qsec 1/4 mile time</li>
 </ul>
-<div class="sourceCode" id="cb161"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb161-1"><a href="5.5-exercises-2.html#cb161-1" tabindex="-1"></a>X <span class="ot">&lt;-</span> mtcars <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(cyl, disp, hp, drat, wt)</span>
-<span id="cb161-2"><a href="5.5-exercises-2.html#cb161-2" tabindex="-1"></a>Y <span class="ot">&lt;-</span> mtcars <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(mpg, qsec)</span></code></pre></div>
+<div class="sourceCode" id="cb172"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb172-1"><a href="5.5-exercises-2.html#cb172-1" tabindex="-1"></a>X <span class="ot">&lt;-</span> mtcars <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(cyl, disp, hp, drat, wt)</span>
+<span id="cb172-2"><a href="5.5-exercises-2.html#cb172-2" tabindex="-1"></a>Y <span class="ot">&lt;-</span> mtcars <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(mpg, qsec)</span></code></pre></div>
 <p>We can then do CCA on these two datasets</p>
-<div class="sourceCode" id="cb162"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb162-1"><a href="5.5-exercises-2.html#cb162-1" tabindex="-1"></a><span class="fu">library</span>(CCA)</span>
-<span id="cb162-2"><a href="5.5-exercises-2.html#cb162-2" tabindex="-1"></a>cc.out<span class="ot">&lt;-</span><span class="fu">cc</span>(X,Y)</span>
-<span id="cb162-3"><a href="5.5-exercises-2.html#cb162-3" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>cor)</span></code></pre></div>
+<div class="sourceCode" id="cb173"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb173-1"><a href="5.5-exercises-2.html#cb173-1" tabindex="-1"></a><span class="fu">library</span>(CCA)</span>
+<span id="cb173-2"><a href="5.5-exercises-2.html#cb173-2" tabindex="-1"></a>cc.out<span class="ot">&lt;-</span><span class="fu">cc</span>(X,Y)</span>
+<span id="cb173-3"><a href="5.5-exercises-2.html#cb173-3" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>cor)</span></code></pre></div>
 <pre><code>## [1] 0.9270377 0.8307044</code></pre>
-<div class="sourceCode" id="cb164"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb164-1"><a href="5.5-exercises-2.html#cb164-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>xcoef)</span></code></pre></div>
+<div class="sourceCode" id="cb175"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb175-1"><a href="5.5-exercises-2.html#cb175-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>xcoef)</span></code></pre></div>
 <pre><code>##              [,1]         [,2]
 ## cyl  -0.277988315  0.373120734
 ## disp  0.001628855  0.003177998
 ## hp   -0.005964078  0.007770195
 ## drat  0.015934959  0.791032730
 ## wt   -0.388097090 -1.423595709</code></pre>
-<div class="sourceCode" id="cb166"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb166-1"><a href="5.5-exercises-2.html#cb166-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>ycoef)</span></code></pre></div>
+<div class="sourceCode" id="cb177"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb177-1"><a href="5.5-exercises-2.html#cb177-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>ycoef)</span></code></pre></div>
 <pre><code>##           [,1]       [,2]
 ## mpg  0.1451984  0.1109009
 ## qsec 0.1346424 -0.6013371</code></pre>
-<div class="sourceCode" id="cb168"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb168-1"><a href="5.5-exercises-2.html#cb168-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.X.xscores)</span></code></pre></div>
+<div class="sourceCode" id="cb179"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb179-1"><a href="5.5-exercises-2.html#cb179-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.X.xscores)</span></code></pre></div>
 <pre><code>##            [,1]        [,2]
 ## cyl  -0.9578700  0.07914027
 ## disp -0.9126296 -0.12094085
 ## hp   -0.9164944  0.29160643
 ## drat  0.6666822  0.43010103
 ## wt   -0.8643963 -0.47212540</code></pre>
-<div class="sourceCode" id="cb170"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb170-1"><a href="5.5-exercises-2.html#cb170-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.Y.xscores)</span></code></pre></div>
+<div class="sourceCode" id="cb181"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb181-1"><a href="5.5-exercises-2.html#cb181-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.Y.xscores)</span></code></pre></div>
 <pre><code>##           [,1]       [,2]
 ## mpg  0.9046387  0.1815048
 ## qsec 0.5627028 -0.6601685</code></pre>
-<div class="sourceCode" id="cb172"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb172-1"><a href="5.5-exercises-2.html#cb172-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.X.yscores)</span></code></pre></div>
+<div class="sourceCode" id="cb183"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb183-1"><a href="5.5-exercises-2.html#cb183-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.X.yscores)</span></code></pre></div>
 <pre><code>##            [,1]        [,2]
 ## cyl  -0.8879817  0.06574217
 ## disp -0.8460421 -0.10046609
 ## hp   -0.8496249  0.24223874
 ## drat  0.6180395  0.35728682
 ## wt   -0.8013280 -0.39219665</code></pre>
-<div class="sourceCode" id="cb174"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb174-1"><a href="5.5-exercises-2.html#cb174-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.Y.yscores)</span></code></pre></div>
+<div class="sourceCode" id="cb185"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb185-1"><a href="5.5-exercises-2.html#cb185-1" tabindex="-1"></a><span class="fu">print</span>(cc.out<span class="sc">$</span>scores<span class="sc">$</span>corr.Y.yscores)</span></code></pre></div>
 <pre><code>##           [,1]       [,2]
 ## mpg  0.9758380  0.2184951
 ## qsec 0.6069902 -0.7947093</code></pre>
-<div class="sourceCode" id="cb176"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb176-1"><a href="5.5-exercises-2.html#cb176-1" tabindex="-1"></a><span class="fu">plt.cc</span>(cc.out, <span class="at">var.label =</span> T, <span class="at">type=</span><span class="st">&#39;v&#39;</span>)</span></code></pre></div>
-<p><img src="05-cca-ex_files/figure-html/unnamed-chunk-12-1.png" width="672" /></p>
+<div class="sourceCode" id="cb187"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb187-1"><a href="5.5-exercises-2.html#cb187-1" tabindex="-1"></a><span class="fu">plt.cc</span>(cc.out, <span class="at">var.label =</span> T, <span class="at">type=</span><span class="st">&#39;v&#39;</span>)</span></code></pre></div>
+<p><img src="05-cca-ex_files/figure-html/unnamed-chunk-13-1.png" width="672" /></p>
 <p>Interpret the output of this canonical correlation analysis.</p>
 <!--
 7. As an additional example of CCA in action, have a look at the [paper](https://www.jstatsoft.org/article/view/v023i12) introducing the CCA package. Note that the paper uses a more advanced form of CCA called regularized-CCA - we will look at what regularization does in the context of linear regression in Chapter 10.

@@ -95,6 +95,47 @@ details.proof-toggle > div { margin-top: .4em; }
   div.definition, div.proposition, div.theorem, div.lemma, div.corollary, div.example { break-inside: avoid; }
 }
 
+/* ---- "further detail (non-examinable)" boxes (built by proofs.html) ---- */
+details.further-box { border: 1px dashed var(--muted); border-radius: 8px; margin: 1em 0 1.4em; padding: 0 1em; }
+details.further-box > summary { cursor: pointer; list-style: none; padding: .55em 0; color: var(--muted); font-weight: 600; }
+details.further-box > summary::-webkit-details-marker { display: none; }
+details.further-box > summary::before { content: "\25B8"; display: inline-block; margin-right: .45em; transition: transform .15s; }
+details.further-box[open] > summary::before { transform: rotate(90deg); }
+details.further-box > summary:hover { color: var(--blue); }
+details.further-box > summary .further-hint { font-weight: 400; font-size: .85em; }
+details.further-box[open] { padding-bottom: .4em; }
+details.further-box > .further-body { border-top: 1px solid var(--line); padding-top: .4em; }
+@media print { details.further-box > summary { display: none; } details.further-box { border: none; padding: 0; } }
+
+/* ---- folded R code (built by codefold.html) ---- */
+details.code-fold { margin: .5em 0 .9em; }
+details.code-fold > summary { cursor: pointer; list-style: none; display: inline-block; font-size: .82em; font-weight: 500;
+  color: var(--blue); border: 1px solid var(--line); border-radius: 999px; padding: .15em .8em; background: #fff; }
+details.code-fold > summary::-webkit-details-marker { display: none; }
+details.code-fold > summary::before { content: "\25B8"; display: inline-block; margin-right: .4em; transition: transform .15s; }
+details.code-fold[open] > summary::before { transform: rotate(90deg); }
+details.code-fold > summary:hover { background: var(--def-bg); }
+details.code-fold[open] > summary { margin-bottom: .4em; }
+.code-all { float: right; font-size: .82em; color: var(--blue); cursor: pointer; background: none;
+  border: 1px solid var(--line); border-radius: 999px; padding: .15em .8em; }
+.code-all:hover { background: var(--def-bg); }
+.book.color-theme-2 details.code-fold > summary { background: transparent; }
+
+/* ---- key points box at the end of each chapter ---- */
+div.keypoints { border: 2px solid var(--navy); border-radius: 10px; padding: .4em 1.3em .6em; margin: 1.2em 0 1.8em;
+  background: var(--thm-bg); }
+div.keypoints > p:first-child { margin-top: .5em; font-weight: 700; color: var(--navy); font-size: 1.05em; letter-spacing: .02em; }
+div.keypoints ul { margin-bottom: .3em; }
+div.keypoints li { margin: .35em 0; }
+
+@media print { details.code-fold > summary, .code-all { display: none; } }
+
+/* ---- information box (e.g. "What does the lda command do?") ---- */
+div.infobox { border-left: 4px solid var(--blue); background: var(--def-bg); border-radius: 0 8px 8px 0;
+  padding: .7em 1.1em; margin: 1.3em 0 1.6em; }
+div.infobox > p:first-child { margin-top: .2em; color: var(--navy); }
+div.infobox > p:last-child { margin-bottom: .2em; }
+
 /* ---- lecture video panel (built by videos.html) ---- */
 details.video-panel { border: 1px solid var(--line); border-radius: 10px; margin: 1.2em 0 1.6em; background: #fff; }
 details.video-panel > summary { cursor: pointer; list-style: none; padding: .6em 1em; font-weight: 600; color: var(--navy);
