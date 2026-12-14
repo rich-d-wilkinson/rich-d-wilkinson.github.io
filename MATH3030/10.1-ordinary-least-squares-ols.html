@@ -446,9 +446,9 @@ As discussed in Section <a href="2.3-linalg-innerprod.html#ch2linreg">2.3.3.2</a
 where <span class="math inline">\(\hat{\mathbf y}\in \mathcal{C}(\mathbf X)\)</span> and <span class="math inline">\(\mathbf v\in \mathcal{C}(\mathbf X)^\perp\)</span>. We call <span class="math inline">\(\hat{\mathbf y}\)</span> the orthogonal projection of <span class="math inline">\(\mathbf y\)</span> onto <span class="math inline">\(\mathcal{C}(\mathbf X)\)</span>, and we have that
 <span class="math display">\[\hat{\mathbf y}=\arg \min_{\mathbf y&#39; \in \mathcal{C}(\mathbf X)}||\mathbf y- \mathbf y&#39;||.\]</span></p>
 <p>Now because <span class="math inline">\(\mathbf y-\hat{\mathbf y}\in \mathcal{C}(\mathbf X)^\perp\)</span>, we must have
-<span class="math display">\[\mathbf z^\top(\mathbf y-\hat{\mathbf y})=0 \mbox{ for all } \mathbf z\in \mathcal{C}(\mathbf X).\]</span>
+<span class="math display">\[\mathbf z^\top(\mathbf y-\hat{\mathbf y})=0 \text{ for all } \mathbf z\in \mathcal{C}(\mathbf X).\]</span>
 Any <span class="math inline">\(\mathbf z\in \mathcal{C}(\mathbf X)\)</span> can be written as <span class="math inline">\(\mathbf z= \mathbf X\boldsymbol \alpha\)</span> for some <span class="math inline">\(\boldsymbol \alpha\in \mathbb{R}^p\)</span>, and similarly there must be a <span class="math inline">\(\hat{\boldsymbol \beta}\in \mathbb{R}^p\)</span> such that <span class="math inline">\(\hat{\mathbf y}=\mathbf X\hat{\boldsymbol \beta}\)</span>, which gives that</p>
-<p><span class="math display">\[{\boldsymbol \alpha}^\top\mathbf X^\top (\mathbf y-\mathbf X\hat{\boldsymbol \beta})=0 \mbox{ for all } \boldsymbol \alpha\in \mathbb{R}^p.\]</span></p>
+<p><span class="math display">\[{\boldsymbol \alpha}^\top\mathbf X^\top (\mathbf y-\mathbf X\hat{\boldsymbol \beta})=0 \text{ for all } \boldsymbol \alpha\in \mathbb{R}^p.\]</span></p>
 <p>Taking <span class="math inline">\(\boldsymbol \alpha= \mathbf e_i\)</span>, the standard basis, for <span class="math inline">\(i=1, \ldots, p\)</span>, gives that</p>
 <p><span class="math display">\[\mathbf X^\top(\mathbf y-\mathbf X\hat{\boldsymbol \beta})={\boldsymbol 0}\]</span>
 from which the result follows as before.</p>

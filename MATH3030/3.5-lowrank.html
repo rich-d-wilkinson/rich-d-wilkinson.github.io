@@ -463,11 +463,11 @@ We’ll now consider a family of approximations of the form
 where <span class="math inline">\(k\leq r=\operatorname{rank}(\mathbf A)\)</span> (with the convention <span class="math inline">\(\sigma_{r+1}=0\)</span>, so that <span class="math inline">\(\mathbf A_r=\mathbf A\)</span>). This is a rank-k matrix, and as we’ll now show, it is the best possible rank-k approximation to <span class="math inline">\(\mathbf A\)</span>.</p>
 <div class="theorem">
 <p><span id="thm:Eckart-Young" class="theorem"><strong>Theorem 3.1  </strong></span><strong>(Eckart-Young-Mirsky)</strong> For either the 2-norm <span class="math inline">\(||\cdot||_2\)</span> or the Frobenius norm <span class="math inline">\(||\cdot||_F\)</span>
-<span class="math display">\[||\mathbf A-\mathbf A_k|| \leq ||\mathbf A-\mathbf B|| \mbox{ for all matrices }\mathbf B\mbox{ with } \operatorname{rank}(\mathbf B)\leq k.\]</span>
+<span class="math display">\[||\mathbf A-\mathbf A_k|| \leq ||\mathbf A-\mathbf B|| \text{ for all matrices }\mathbf B\text{ with } \operatorname{rank}(\mathbf B)\leq k.\]</span>
 Moreover,
 <span class="math display">\[||\mathbf A-\mathbf A_k|| =\begin{cases}
-\sigma_{k+1} &amp;\mbox{for the }||\cdot||_2 \mbox{ norm}\\
-\left(\sum_{i=k+1}^r \sigma_{i}^2\right)^{\frac{1}{2}} &amp;\mbox{for the }||\cdot||_F \mbox{ norm.}\\
+\sigma_{k+1} &amp;\text{for the }||\cdot||_2 \text{ norm}\\
+\left(\sum_{i=k+1}^r \sigma_{i}^2\right)^{\frac{1}{2}} &amp;\text{for the }||\cdot||_F \text{ norm.}\\
 \end{cases}\]</span></p>
 </div>
 <div class="proof">
@@ -482,12 +482,12 @@ we can see that <span class="math inline">\(\mathcal{N}(\mathbf B)\)</span> and 
 <p>Because <span class="math inline">\(\mathbf w\in \mathcal{C}(\mathbf V_{k+1})\)</span> we can write <span class="math inline">\(\mathbf w= \sum_{i=1}^{k+1}w_i \mathbf v_i\)</span> with <span class="math inline">\(\sum_{i=1}^{k+1}w_i^2=1\)</span>.</p>
 <p>Then
 <span class="math display">\[\begin{align*}
-||\mathbf A-\mathbf B||_2^2 &amp;\geq ||(\mathbf A-\mathbf B)\mathbf w||_{2}^2 \quad \mbox{ by definition of the matrix 2-norm}\\
-&amp;=||\mathbf A\mathbf w||_2^2 \quad \mbox{ as } \mathbf w\in \mathcal{N}(\mathbf B)\\
-&amp;=\mathbf w^\top \mathbf V\boldsymbol{\Sigma}^\top\boldsymbol{\Sigma}\mathbf V^\top \mathbf w\quad\mbox{ using the SVD } \mathbf A=\mathbf U\boldsymbol{\Sigma}\mathbf V^\top\\
-&amp;=\sum_{i=1}^{k+1}\sigma_i^2 w_i^2 \quad\mbox{ by substituting }\mathbf w= \sum_{i=1}^{k+1}w_i \mathbf v_i\\
-&amp;\geq \sigma_{k+1}^2 \sum_{i=1}^{k+1} w_i^2\quad\mbox{ as } \sigma_1\geq\sigma_2\geq\ldots\\
-&amp;= \sigma_{k+1}^2 \quad\mbox{ as } \sum_{i=1}^{k+1}w_i^2=1\\
+||\mathbf A-\mathbf B||_2^2 &amp;\geq ||(\mathbf A-\mathbf B)\mathbf w||_{2}^2 \quad \text{ by definition of the matrix 2-norm}\\
+&amp;=||\mathbf A\mathbf w||_2^2 \quad \text{ as } \mathbf w\in \mathcal{N}(\mathbf B)\\
+&amp;=\mathbf w^\top \mathbf V\boldsymbol{\Sigma}^\top\boldsymbol{\Sigma}\mathbf V^\top \mathbf w\quad\text{ using the SVD } \mathbf A=\mathbf U\boldsymbol{\Sigma}\mathbf V^\top\\
+&amp;=\sum_{i=1}^{k+1}\sigma_i^2 w_i^2 \quad\text{ by substituting }\mathbf w= \sum_{i=1}^{k+1}w_i \mathbf v_i\\
+&amp;\geq \sigma_{k+1}^2 \sum_{i=1}^{k+1} w_i^2\quad\text{ as } \sigma_1\geq\sigma_2\geq\ldots\\
+&amp;= \sigma_{k+1}^2 \quad\text{ as } \sum_{i=1}^{k+1}w_i^2=1\\
 &amp;=||\mathbf A-\mathbf A_k||_2^2
 \end{align*}\]</span>
 as required</p>

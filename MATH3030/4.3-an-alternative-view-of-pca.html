@@ -412,16 +412,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>In this section, we will again consider the situation in which the sample <span class="math inline">\(\mathbf x_1, \ldots ,  \mathbf x_n \in \mathbb{R}^p\)</span> have zero mean (replace <span class="math inline">\(\mathbf x_i\)</span> by <span class="math inline">\(\mathbf x_i-\bar{\mathbf x}\)</span> if the mean is not zero).</p>
 <p>To recap, in PCA to find the <span class="math inline">\(r\)</span> leading principal components, we solve the optimization problem
 <span class="math display">\[\begin{align*}
-\mbox{For } k=1, \ldots, r &amp;\mbox{ maximize } \mathbf u_k^\top \mathbf S\mathbf u_k \\
-&amp;\mbox{ subject to } \mathbf u_k^\top \mathbf u_j = \begin{cases}
-1  &amp;\mbox{ if } j=k\\
-0 &amp; \mbox{ if } j&lt;k.
+\text{For } k=1, \ldots, r &amp;\text{ maximize } \mathbf u_k^\top \mathbf S\mathbf u_k \\
+&amp;\text{ subject to } \mathbf u_k^\top \mathbf u_j = \begin{cases}
+1  &amp;\text{ if } j=k\\
+0 &amp; \text{ if } j&lt;k.
 \end{cases}
 \end{align*}\]</span></p>
 <p>We can write this in the form given in the introduction to this chapter (Equation <a href="4-pca.html#eq:dimredopt">(4.1)</a>) as
 <span class="math display">\[\begin{align*}
-&amp;\mbox{Maximize } \operatorname{tr}(\mathbf U^\top \mathbf S\mathbf U) \\
-&amp;\mbox{ subject to } \mathbf U^\top \mathbf U=\mathbf I_r,
+&amp;\text{Maximize } \operatorname{tr}(\mathbf U^\top \mathbf S\mathbf U) \\
+&amp;\text{ subject to } \mathbf U^\top \mathbf U=\mathbf I_r,
 \end{align*}\]</span>
 as <span class="math inline">\(\operatorname{tr}(\mathbf U^\top \mathbf S\mathbf U) = \sum_{k=1}^r \mathbf u_k^\top \mathbf S\mathbf u_k\)</span> if <span class="math inline">\(\mathbf U\)</span> has columns <span class="math inline">\(\mathbf u_1, \ldots, \mathbf u_r\)</span>. Note that the solution of this trace problem is only unique up to rotation: any <span class="math inline">\(\mathbf U= \mathbf V_r\mathbf Q\)</span>, where <span class="math inline">\(\mathbf V_r=[\mathbf v_1, \ldots, \mathbf v_r]\)</span> and <span class="math inline">\(\mathbf Q\)</span> is an <span class="math inline">\(r\times r\)</span> orthogonal matrix, attains the maximum. So it determines the subspace <span class="math inline">\(\operatorname{span}\{\mathbf v_1, \ldots, \mathbf v_r\}\)</span>, and <span class="math inline">\(\mathbf U=\mathbf V_r\)</span> is one solution.</p>
 <div id="an-equivalent-problem" class="section level4 unnumbered hasAnchor">
@@ -459,8 +459,8 @@ where we’ve used the fact <span class="math inline">\(\operatorname{tr}(\mathb
 which is the maximum variance objective we used to introduce PCA.</p>
 <p>So to summarize, the optimization problem
 <span class="math display">\[\begin{align*}
-&amp;\mbox{Minimize } ||\mathbf X^\top -\mathbf U\mathbf U^\top \mathbf X^\top||_F \\
-&amp;\mbox{ subject to } \mathbf U^\top \mathbf U=\mathbf I_r,
+&amp;\text{Minimize } ||\mathbf X^\top -\mathbf U\mathbf U^\top \mathbf X^\top||_F \\
+&amp;\text{ subject to } \mathbf U^\top \mathbf U=\mathbf I_r,
 \end{align*}\]</span>
 is equivalent to (and has the same solution as) the PCA optimization problem.</p>
 </div>

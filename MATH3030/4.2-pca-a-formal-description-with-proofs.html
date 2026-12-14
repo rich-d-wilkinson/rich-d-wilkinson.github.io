@@ -437,7 +437,7 @@ subject to Equation <a href="4.2-pca-a-formal-description-with-proofs.html#eq:pc
 Differentiating (see <a href="2.1-linalg-basics.html#vectordiff">2.1.4</a>) with respect to <span class="math inline">\(\mathbf u\)</span> and setting the derivative equal to zero gives
 <span class="math display">\[2\mathbf S\mathbf u-2\lambda \mathbf u=0\]</span>
 Rearranging we see that <span class="math inline">\(\mathbf u\)</span> must satisfy
-<span class="math display">\[\mathbf S\mathbf u=\lambda \mathbf u\mbox{ with } \mathbf u^\top \mathbf u=1\]</span>
+<span class="math display">\[\mathbf S\mathbf u=\lambda \mathbf u\text{ with } \mathbf u^\top \mathbf u=1\]</span>
 i.e., <span class="math inline">\(\mathbf u\)</span> is a unit eigenvector of <span class="math inline">\(\mathbf S\)</span>. Substituting this back in to the objective we see
 <span class="math display">\[\mathbf u^\top \mathbf S\mathbf u= \lambda\]</span>
 and so we must choose <span class="math inline">\(\mathbf u=\mathbf v_1\)</span>, the eigenvector corresponding to the largest eigenvalue of <span class="math inline">\(\mathbf S\)</span>.</p>
@@ -448,8 +448,8 @@ Differentiating with respect to <span class="math inline">\(\mathbf u\)</span> a
 <span class="math display">\[2\mathbf S\mathbf u- 2\lambda \mathbf u- \sum_{k=1}^{j-1} \mu_k\mathbf v_k=0 \]</span>
 If we left multiply by <span class="math inline">\(\mathbf v_l^\top\)</span> we get
 <span class="math display">\[2\mathbf v_l^\top \mathbf S\mathbf u- 2\lambda \mathbf v_l^\top \mathbf u- \sum \mu_k \mathbf v_l^\top \mathbf v_k =0\]</span>
-We know <span class="math inline">\(\mathbf v_l\)</span> is an eigenvector of <span class="math inline">\(\mathbf S\)</span> and so <span class="math inline">\(\mathbf S\mathbf v_l=\lambda_l \mathbf v_l\)</span> and hence <span class="math inline">\(\mathbf v_l^\top \mathbf S\mathbf u=0\)</span> as <span class="math inline">\(\mathbf v_l^\top \mathbf u=0\)</span>. Also <span class="math display">\[\mathbf v_l^\top\mathbf v_k=\begin{cases}1 &amp;\mbox{ if } k=l\\
-0 &amp;\mbox{ otherwise, }\end{cases}\]</span> and thus we’ve shown that <span class="math inline">\(\mu_l=0\)</span> for <span class="math inline">\(l=1, \ldots, j-1\)</span>. So again we have that <span class="math display">\[\mathbf S\mathbf u= \lambda \mathbf u\]</span>
+We know <span class="math inline">\(\mathbf v_l\)</span> is an eigenvector of <span class="math inline">\(\mathbf S\)</span> and so <span class="math inline">\(\mathbf S\mathbf v_l=\lambda_l \mathbf v_l\)</span> and hence <span class="math inline">\(\mathbf v_l^\top \mathbf S\mathbf u=0\)</span> as <span class="math inline">\(\mathbf v_l^\top \mathbf u=0\)</span>. Also <span class="math display">\[\mathbf v_l^\top\mathbf v_k=\begin{cases}1 &amp;\text{ if } k=l\\
+0 &amp;\text{ otherwise, }\end{cases}\]</span> and thus we’ve shown that <span class="math inline">\(\mu_l=0\)</span> for <span class="math inline">\(l=1, \ldots, j-1\)</span>. So again we have that <span class="math display">\[\mathbf S\mathbf u= \lambda \mathbf u\]</span>
 i.e., <span class="math inline">\(\mathbf u\)</span> must be a unit eigenvector of <span class="math inline">\(\mathbf S\)</span>. It only remains to show <em>which</em> eigenvector it is. Because <span class="math inline">\(\mathbf u\)</span> must be orthogonal to <span class="math inline">\(\mathbf v_1, \ldots, \mathbf v_{j-1}\)</span>,
 and as <span class="math inline">\(\mathbf v_l^\top \mathbf S\mathbf v_l = \lambda_l\)</span>, we must choose <span class="math inline">\(\mathbf u=\mathbf v_j\)</span>, the eigenvector corresponding to the <span class="math inline">\(j^{th}\)</span> largest eigenvalue.</p>
 </div>
@@ -495,7 +495,7 @@ Note that if <span class="math inline">\(\operatorname{rank}(\mathbf S)=r&lt;p\)
 <span class="math display">\[\begin{align*}
 \frac{1}{n}\sum_{i=1}^n \mathbf y_i \mathbf y_i^\top &amp;=\frac{1}{n} \sum \mathbf V^\top (\mathbf x_i-\bar{\mathbf x})(\mathbf x_i - \bar{\mathbf x})^\top \mathbf V\\
 &amp;=\mathbf V^\top \mathbf S\mathbf V\\
-&amp;=\mathbf V^\top \mathbf V\boldsymbol \Lambda\mathbf V^\top \mathbf V\mbox{ substituting the spectral decomposition for }\mathbf S\\
+&amp;=\mathbf V^\top \mathbf V\boldsymbol \Lambda\mathbf V^\top \mathbf V\text{ substituting the spectral decomposition for }\mathbf S\\
 &amp;=\boldsymbol \Lambda
 \end{align*}\]</span></p>
 <ol start="3" style="list-style-type: decimal">

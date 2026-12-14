@@ -446,9 +446,9 @@ where <span class="math inline">\(\mathbf S_{\mathbf x\mathbf x}\)</span> (<span
 \]</span>
 In other words:
 <span class="math display" id="eq:opt26">\[\begin{align}
-&amp;\mbox{Maximise} \qquad\qquad \quad  {\mathbb{C}\operatorname{or}}(\mathbf a^\top \mathbf x,\mathbf b^\top \mathbf y),
+&amp;\text{Maximise} \qquad\qquad \quad  {\mathbb{C}\operatorname{or}}(\mathbf a^\top \mathbf x,\mathbf b^\top \mathbf y),
 \tag{5.2}\\
-  &amp;\mbox{for non-zero vectors}\quad  \mathbf a\;\; (p \times 1)\mbox{ and  } \mathbf b\;\; (q \times 1) \nonumber
+  &amp;\text{for non-zero vectors}\quad  \mathbf a\;\; (p \times 1)\text{ and  } \mathbf b\;\; (q \times 1) \nonumber
 \end{align}\]</span></p>
 <p>where <span class="math inline">\({\mathbb{C}\operatorname{or}}(\cdot,\cdot)\)</span> is defined in <a href="5-cca.html#eq:scr">(5.1)</a>.</p>
 <p>Intuitively, this objective makes sense, because we want to find the linear combination of the <span class="math inline">\(\mathbf x\)</span>-variables and the linear combination of the <span class="math inline">\(\mathbf y\)</span>-variables which are most highly correlated.
@@ -461,9 +461,9 @@ However, note that for any <span class="math inline">\(\gamma&gt;0\)</span> and 
 <span class="math inline">\({\mathbb{C}\operatorname{or}}(\mathbf a^\top \mathbf x,\mathbf b^\top \mathbf y)\)</span> is invariant to (i.e. unchanged by) multiplication of <span class="math inline">\(\mathbf a\)</span> and <span class="math inline">\(\mathbf b\)</span> by positive scalars. Consequently there will be an infinite number of solutions to this optimisation problem, because if <span class="math inline">\(\mathbf a\)</span> and <span class="math inline">\(\mathbf b\)</span> are solutions, then so are <span class="math inline">\(\gamma \mathbf a\)</span> and <span class="math inline">\(\delta \mathbf b\)</span>, for any <span class="math inline">\(\gamma&gt;0\)</span> and <span class="math inline">\(\delta&gt;0\)</span>.</p>
 <p>A more useful way to formulate this optimisation problem is</p>
 <p><span class="math display" id="eq:opt27a">\[\begin{align}
-&amp;\mbox{Maximize }\qquad \mathbf a^\top \mathbf S_{\mathbf x\mathbf y}\mathbf b
+&amp;\text{Maximize }\qquad \mathbf a^\top \mathbf S_{\mathbf x\mathbf y}\mathbf b
 \tag{5.4}\\
-  &amp;\mbox{subject to } \qquad  \mathbf a^\top \mathbf S_{\mathbf x\mathbf x}\mathbf a=\mathbf b^\top \mathbf S_{\mathbf y\mathbf y}\mathbf b=1.\nonumber
+  &amp;\text{subject to } \qquad  \mathbf a^\top \mathbf S_{\mathbf x\mathbf x}\mathbf a=\mathbf b^\top \mathbf S_{\mathbf y\mathbf y}\mathbf b=1.\nonumber
 \end{align}\]</span></p>
 <p>Thankfully, there is a link between the solutions of the two optimization problems <a href="5.1-cca1.html#eq:opt26">(5.2)</a> and <a href="5.1-cca1.html#eq:opt27a">(5.4)</a>. Firstly, the invariance of <span class="math inline">\({\mathbb{C}\operatorname{or}}(\mathbf a^\top \mathbf x, \mathbf b^\top \mathbf y)\)</span> means that if
 <span class="math inline">\(\check{\mathbf a}\)</span> and <span class="math inline">\(\check{\mathbf b}\)</span> are a solution to problem <a href="5.1-cca1.html#eq:opt27a">(5.4)</a>, then for any <span class="math inline">\(\gamma,\;\delta&gt;0\)</span>, we have that <span class="math inline">\(\mathbf a=\gamma \check{\mathbf a}\)</span> and <span class="math inline">\(\mathbf b=\delta \check{\mathbf b}\)</span> are a solution to <a href="5.1-cca1.html#eq:opt26">(5.2)</a>.</p>
@@ -515,8 +515,8 @@ and so we can see that <span class="math inline">\(\mathbf b\)</span> is an eige
 <span class="math display">\[\mathbf Q\mathbf Q^\top \mathbf a= \lambda^2\mathbf a.\]</span>
 So <span class="math inline">\(\mathbf a=\mathbf u_j\)</span> for some <span class="math inline">\(j\)</span>, i.e., <span class="math inline">\(\mathbf a\)</span> is one of the left singular vectors of <span class="math inline">\(\mathbf Q\)</span>.</p>
 <p>Finally, consider the original objective with <span class="math inline">\(\mathbf a=\mathbf u_j\)</span> and <span class="math inline">\(\mathbf b=\mathbf v_i\)</span>:
-<span class="math display">\[\mathbf u_j^\top\mathbf Q\mathbf v_i = \sigma_i\mathbf u_j^\top \mathbf u_i = \begin{cases} \sigma_i &amp;\mbox{ if } i = j\\
-0 &amp;\mbox{ otherwise.}
+<span class="math display">\[\mathbf u_j^\top\mathbf Q\mathbf v_i = \sigma_i\mathbf u_j^\top \mathbf u_i = \begin{cases} \sigma_i &amp;\text{ if } i = j\\
+0 &amp;\text{ otherwise.}
 \end{cases}
 \]</span>
 Hence we maximize the objective by taking <span class="math inline">\(\mathbf a=\mathbf u_1\)</span> and <span class="math inline">\(\mathbf b=\mathbf v_1\)</span>, and then we find
@@ -533,7 +533,7 @@ Hence we maximize the objective by taking <span class="math inline">\(\mathbf a=
 \tag{5.7}
 \end{equation}\]</span>
 where <span class="math inline">\(t=\operatorname{rank}(\mathbf Q)\)</span> and <span class="math inline">\(\sigma_1 \geq \cdots \geq \sigma_t &gt;0\)</span>.</p>
-<p>Then the solution to the constrained optimization problem <a href="5.1-cca1.html#eq:opt27a">(5.4)</a> is <span class="math display">\[\mathbf a=\mathbf S_{\mathbf x\mathbf x}^{-1/2}{\mathbf u}_1\quad \mbox{and}\quad \mathbf b=\mathbf S_{\mathbf y\mathbf y}^{-1/2}{\mathbf v}_1.\]</span></p>
+<p>Then the solution to the constrained optimization problem <a href="5.1-cca1.html#eq:opt27a">(5.4)</a> is <span class="math display">\[\mathbf a=\mathbf S_{\mathbf x\mathbf x}^{-1/2}{\mathbf u}_1\quad \text{and}\quad \mathbf b=\mathbf S_{\mathbf y\mathbf y}^{-1/2}{\mathbf v}_1.\]</span></p>
 <p>The maximum value of the correlation coefficient is given by the largest singular value <span class="math inline">\(\sigma_1\)</span>:
 <span class="math display">\[\max_{\mathbf a, \mathbf b} {\mathbb{C}\operatorname{or}}(\mathbf a^\top\mathbf x, \mathbf b^\top\mathbf y)=\sigma_1.\]</span></p>
 </div>
@@ -562,12 +562,12 @@ subject to
 \vert \vert \tilde{\mathbf a} \vert \vert =1 \qquad \text{and} \qquad \vert \vert \tilde{\mathbf b}\vert \vert=1.
 \]</span></p>
 <p>Then by Proposition <a href="5.1-cca1.html#prp:svdmax2cca">5.2</a> we can see that
-<span class="math display">\[\tilde{\mathbf a} = \mathbf u_1 \quad \mbox{and}\quad\tilde{\mathbf b} = \mathbf v_1\]</span>
+<span class="math display">\[\tilde{\mathbf a} = \mathbf u_1 \quad \text{and}\quad\tilde{\mathbf b} = \mathbf v_1\]</span>
 and the result follows.</p>
 </div>
 <p><br></br></p>
 <p>We will label the solution found as
-<span class="math display">\[\mathbf a_1 := \mathbf S_{xx}^{-\frac{1}{2}}\mathbf u_1\quad \mbox{ and }\quad\mathbf b_1 := \mathbf S_{yy}^{-\frac{1}{2}}\mathbf v_1\]</span>
+<span class="math display">\[\mathbf a_1 := \mathbf S_{xx}^{-\frac{1}{2}}\mathbf u_1\quad \text{ and }\quad\mathbf b_1 := \mathbf S_{yy}^{-\frac{1}{2}}\mathbf v_1\]</span>
 to stress that <span class="math inline">\(\mathbf a_1\)</span> and <span class="math inline">\(\mathbf b_1\)</span> are the <strong>first</strong> pair of <strong>canonical correlation (CC) vectors</strong>. The variables <span class="math inline">\(\eta_1=\mathbf a_1^\top (\mathbf x-\bar{\mathbf x})\)</span> and <span class="math inline">\(\psi_1=\mathbf b_1^\top (\mathbf y-\bar{\mathbf y})\)</span> are called the first pair of <strong>canonical correlation variables</strong>, and <span class="math inline">\(\sigma_1={\mathbb{C}\operatorname{or}}(\eta_1, \psi_1)\)</span> is the <strong>first canonical correlation</strong>.</p>
 </div>
 </div>

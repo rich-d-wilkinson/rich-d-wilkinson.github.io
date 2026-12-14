@@ -415,7 +415,7 @@ maximised the correlation, and expressed the answer in terms of quantities which
 \mathbf Q\equiv \mathbf S_{\mathbf x\mathbf x}^{-1/2} \mathbf S_{\mathbf x\mathbf y}\mathbf S_{\mathbf y\mathbf y}^{-1/2}=\mathbf U{\pmb \Sigma} \mathbf V^\top=\sum_{j=1}^t \sigma_j \mathbf u_j \mathbf v_j^\top.
 \]</span></p>
 <p>We found the maximum value of the correlation <span class="math inline">\({\mathbb{C}\operatorname{or}}(\mathbf a^\top\mathbf x, \mathbf b^\top\mathbf y)\)</span> to be <span class="math inline">\(\sigma_1\)</span>, achieved using the linear combinations <span class="math inline">\(\eta_1=\mathbf a_1^\top (\mathbf x-\bar{\mathbf x})\)</span> and <span class="math inline">\(\psi_1=\mathbf b_1^\top (\mathbf y-\bar{\mathbf y})\)</span> with</p>
-<p><span class="math display">\[\mathbf a_1=\mathbf S_{\mathbf x\mathbf x}^{-1/2}\mathbf u_1 \quad\mbox{ and } \mathbf b_1=\mathbf S_{\mathbf y\mathbf y}^{-1/2}\mathbf v_1.\]</span></p>
+<p><span class="math display">\[\mathbf a_1=\mathbf S_{\mathbf x\mathbf x}^{-1/2}\mathbf u_1 \quad\text{ and } \mathbf b_1=\mathbf S_{\mathbf y\mathbf y}^{-1/2}\mathbf v_1.\]</span></p>
 <p>We now repeat this process to find the next most important linear combination, subject to being uncorrelated with the first linear combination, as we did with PCA. For <span class="math inline">\(\mathbf a^\top \mathbf x\)</span> to be uncorrelated with <span class="math inline">\(\eta_1 = \mathbf a_1^\top \mathbf x\)</span> we require
 <span class="math display">\[0 = {\mathbb{C}\operatorname{ov}}(\mathbf a_1^\top \mathbf x, \mathbf a^\top \mathbf x) = \mathbf a_1^\top \mathbf S_{xx}\mathbf a,\]</span>
 and similarly we require the condition <span class="math inline">\(\mathbf b_1^\top \mathbf S_{yy} \mathbf b=0\)</span> for <span class="math inline">\(\mathbf b\)</span>.</p>
@@ -429,6 +429,7 @@ subject to the constraints
 \mathbf a^\top \mathbf S_{\mathbf x\mathbf x}\mathbf a= \mathbf b^\top \mathbf S_{\mathbf y\mathbf y}\mathbf b=1,
 \tag{5.10}
 \end{equation}\]</span>
+and
 <span class="math display" id="eq:conny22">\[\begin{equation}
 \mathbf a_1^\top \mathbf S_{\mathbf x\mathbf x} \mathbf a= \mathbf b_1^\top \mathbf S_{\mathbf y\mathbf y}\mathbf b=0.
 \tag{5.11}
@@ -437,7 +438,7 @@ Note that maximising <a href="5.2-the-full-set-of-canonical-correlations.html#eq
 What is
 new are the constraints <a href="5.2-the-full-set-of-canonical-correlations.html#eq:conny22">(5.11)</a>, which take into account that we have already found the first canonical correlation.</p>
 <p>It will probably not surprise you to find that the solution is
-<span class="math display">\[\mathbf a^\top \mathbf S_{xy}\mathbf b= \sigma_2\quad\mbox{ achieved at} \quad \mathbf a=\mathbf a_2 := \mathbf S_{xx}^{-1/2}\mathbf u_2 \mbox{ and } \mathbf b=\mathbf b_2 := \mathbf S_{yy}^{-1/2}\mathbf v_2\]</span>
+<span class="math display">\[\mathbf a^\top \mathbf S_{xy}\mathbf b= \sigma_2\quad\text{ achieved at} \quad \mathbf a=\mathbf a_2 := \mathbf S_{xx}^{-1/2}\mathbf u_2 \text{ and } \mathbf b=\mathbf b_2 := \mathbf S_{yy}^{-1/2}\mathbf v_2\]</span>
 where <span class="math inline">\(\sigma_2\)</span> is the second largest singular value of <span class="math inline">\(\mathbf Q\)</span>, and <span class="math inline">\(\mathbf u_2\)</span> and <span class="math inline">\(\mathbf v_2\)</span> are the corresponding left and right singular vectors.</p>
 <div id="main-results" class="section level4 unnumbered hasAnchor">
 <h4>Main results<a href="5.2-the-full-set-of-canonical-correlations.html#main-results" class="anchor-section" aria-label="Anchor link to header"></a></h4>
@@ -445,18 +446,18 @@ where <span class="math inline">\(\sigma_2\)</span> is the second largest singul
 <div class="proposition">
 <p><span id="prp:ccafull" class="proposition"><strong>Proposition 5.3  </strong></span>For <span class="math inline">\(k=1, \ldots, r = \operatorname{rank}(\mathbf S_{xy})\)</span>, the solution to sequence of optimization problems
 <span class="math display">\[\begin{align}
-\mbox{Maximize} \quad &amp;\mathbf a^\top \mathbf S_{xy}\mathbf b\\
-\mbox{subject to }  \;\;&amp;\mathbf a^\top \mathbf S_{xx}\mathbf a=\mathbf b^\top\mathbf S_{yy} \mathbf b=1\\
-\mbox{ and }\;\;\;&amp;\mathbf a_i^\top \mathbf S_{xx}\mathbf a=\mathbf b_i^\top \mathbf S_{yy}\mathbf b= 0 \mbox{ for }i=1, \ldots, k-1
+\text{Maximize} \quad &amp;\mathbf a^\top \mathbf S_{xy}\mathbf b\\
+\text{subject to }  \;\;&amp;\mathbf a^\top \mathbf S_{xx}\mathbf a=\mathbf b^\top\mathbf S_{yy} \mathbf b=1\\
+\text{ and }\;\;\;&amp;\mathbf a_i^\top \mathbf S_{xx}\mathbf a=\mathbf b_i^\top \mathbf S_{yy}\mathbf b= 0 \text{ for }i=1, \ldots, k-1
 \end{align}\]</span>
 is achieved at <span class="math inline">\(\mathbf a_k = \mathbf S_{xx}^{-1/2}\mathbf u_k\)</span> and <span class="math inline">\(\mathbf b_k=\mathbf S_{yy}^{-1/2}\mathbf v_k\)</span> with <span class="math inline">\(\mathbf a_k^\top \mathbf S_{xy}\mathbf b_k = \sigma_k\)</span>.</p>
 </div>
 <p><br></br>
 Note that a closely related way of writing down the problem is as
 <span class="math display">\[\begin{align*}
-\mbox{Maximize } \quad \operatorname{tr}(\mathbf A^\top \mathbf S_{xy}\mathbf B) &amp;= \sum_{i=1}^k \mathbf a_i^\top \mathbf S_{xy}\mathbf b_i\\
-\mbox{ subject to} \quad \mathbf A^\top \mathbf S_{xx}\mathbf A&amp;=\mathbf I\\
-\mbox{ and }\quad \mathbf B^\top \mathbf S_{yy}\mathbf B&amp;= \mathbf I
+\text{Maximize } \quad \operatorname{tr}(\mathbf A^\top \mathbf S_{xy}\mathbf B) &amp;= \sum_{i=1}^k \mathbf a_i^\top \mathbf S_{xy}\mathbf b_i\\
+\text{ subject to} \quad \mathbf A^\top \mathbf S_{xx}\mathbf A&amp;=\mathbf I\\
+\text{ and }\quad \mathbf B^\top \mathbf S_{yy}\mathbf B&amp;= \mathbf I
 \end{align*}\]</span>
 which is in the form of the general problem given in Equation <a href="4-pca.html#eq:dimredopt">(4.1)</a> if <span class="math display">\[\mathbf A= \begin{pmatrix}\mathbf a_1&amp;\ldots &amp;\mathbf a_k\end{pmatrix}, \quad \mathbf B= \begin{pmatrix}\mathbf b_1&amp;\ldots &amp;\mathbf b_k\end{pmatrix}\]</span>
 are matrices containing the canonical correlation vectors as columns.
@@ -467,9 +468,9 @@ Before we prove this result, we first give an extension of Proposition <a href="
 <p><span id="prp:svdopt3" class="proposition"><strong>Proposition 5.4  </strong></span>Let <span class="math inline">\(\mathbf Q\)</span> be an arbitrary matrix with SVD <span class="math inline">\(\mathbf Q= \sum_{i=1}^r \sigma_i \mathbf u_i \mathbf v^\top_i\)</span>.
 For <span class="math inline">\(k=1, \ldots, r\)</span> the solution to the optimization problem
 <span class="math display">\[\begin{align}
-\mbox{Maximize}\quad  &amp;\mathbf a^\top \mathbf Q\mathbf b\\
-\mbox{subject to} \quad &amp;\mathbf a^\top \mathbf a= \mathbf b^\top \mathbf b=1\\
-&amp;\mathbf a_i^\top\mathbf a= \mathbf b_i^\top\mathbf b= 0 \mbox{ for } i = 1, \ldots, k-1
+\text{Maximize}\quad  &amp;\mathbf a^\top \mathbf Q\mathbf b\\
+\text{subject to} \quad &amp;\mathbf a^\top \mathbf a= \mathbf b^\top \mathbf b=1\\
+&amp;\mathbf a_i^\top\mathbf a= \mathbf b_i^\top\mathbf b= 0 \text{ for } i = 1, \ldots, k-1
   \end{align}\]</span>
 is achieved at
 <span class="math display">\[\mathbf a_k=\mathbf u_k, \qquad \mathbf b_k = \mathbf v_k\]</span>
@@ -481,7 +482,7 @@ with
 </div>
 <div class="proof">
 <p><span id="unlabeled-div-20" class="proof"><em>Proof</em>. </span><strong>Proof of Proposition <a href="5.2-the-full-set-of-canonical-correlations.html#prp:ccafull">5.3</a></strong>. We note as before that if we write <span class="math inline">\(\tilde{\mathbf a}_j =\mathbf S_{\mathbf x\mathbf x}^{1/2} \mathbf a_j\)</span> and <span class="math inline">\(\tilde{\mathbf b}_j=\mathbf S_{\mathbf y\mathbf y}^{1/2} \mathbf b_j\)</span>, then the constraints become
-<span class="math display">\[\tilde{\mathbf a}^\top \tilde{\mathbf a}=\tilde{\mathbf b}^\top\tilde{ \mathbf b}=1 \;\mbox{ and }\;\tilde{\mathbf a}_i^\top \tilde{\mathbf a}=\tilde{\mathbf b}_i^\top \tilde{\mathbf b} = 0 \mbox{ for }i=1, \ldots, k-1.
+<span class="math display">\[\tilde{\mathbf a}^\top \tilde{\mathbf a}=\tilde{\mathbf b}^\top\tilde{ \mathbf b}=1 \;\text{ and }\;\tilde{\mathbf a}_i^\top \tilde{\mathbf a}=\tilde{\mathbf b}_i^\top \tilde{\mathbf b} = 0 \text{ for }i=1, \ldots, k-1.
 \]</span>
 Consequently, we may view constraints <a href="5.2-the-full-set-of-canonical-correlations.html#eq:conny22">(5.11)</a> as corresponding to orthogonality constraints (cf. PCA) in modified coordinate systems.</p>
 <p>The objective <span class="math inline">\(\mathbf a^\top \mathbf S_{xy}\mathbf b\)</span> becomes
@@ -499,7 +500,7 @@ Thus applying Proposition <a href="5.2-the-full-set-of-canonical-correlations.ht
 <span class="math display">\[\eta_{ik} = \mathbf a_k^\top (\mathbf x_i-\bar{\mathbf x}), \qquad \psi_{ik} = \mathbf b_k^\top (\mathbf y_i-\bar{\mathbf y}).\]</span></p></li>
 </ul>
 <p>We define the CC variable/score vectors to be
-<span class="math display">\[{\pmb \eta}_k=(\eta_{1k}, \ldots , \eta_{nk})^\top \mbox{ and }{\pmb \psi}_{k}=(\psi_{1k}, \ldots , \psi_{nk})^\top.\]</span></p>
+<span class="math display">\[{\pmb \eta}_k=(\eta_{1k}, \ldots , \eta_{nk})^\top \text{ and }{\pmb \psi}_{k}=(\psi_{1k}, \ldots , \psi_{nk})^\top.\]</span></p>
 <p><br> </br></p>
 </div>
 <div id="example-continued" class="section level3 hasAnchor" number="5.2.1">

@@ -473,14 +473,14 @@ which we have decomposed into the within-class variance of <span class="math inl
 <div class="proof">
 <p><span id="unlabeled-div-47" class="proof"><em>Proof</em>. </span>Firstly, note that an equivalent optimization problem is</p>
 <p><span class="math display">\[\begin{align*}
-\mbox{Maximize } &amp;\mathbf a^\top \mathbf B\mathbf a\\
-\mbox{ subject to } &amp;\mathbf a^\top \mathbf W\mathbf a=1
+\text{Maximize } &amp;\mathbf a^\top \mathbf B\mathbf a\\
+\text{ subject to } &amp;\mathbf a^\top \mathbf W\mathbf a=1
 \end{align*}\]</span></p>
 <p>as we can rescale <span class="math inline">\(\mathbf a\)</span> without changing the objective <a href="8.3-FLDA.html#eq:ldaFisheropt">(8.5)</a>. This looks a lot like the optimization problems we saw in the chapters on PCA and CCA.</p>
 <p>To solve this, note that if we write <span class="math inline">\(\mathbf b=\mathbf W^{\frac{1}{2}}\mathbf a\)</span> then the optimization problem becomes</p>
 <p><span class="math display">\[\begin{align*}
-\mbox{Maximize } &amp;\mathbf b^\top \mathbf W^{-\frac{1}{2}}\mathbf B\mathbf W^{-\frac{1}{2}}\mathbf b\\
-\mbox{ subject to } &amp;\mathbf b^\top \mathbf b=1.
+\text{Maximize } &amp;\mathbf b^\top \mathbf W^{-\frac{1}{2}}\mathbf B\mathbf W^{-\frac{1}{2}}\mathbf b\\
+\text{ subject to } &amp;\mathbf b^\top \mathbf b=1.
 \end{align*}\]</span>
 Proposition <a href="3.4-svdopt.html#prp:two8">3.7</a> tells us that the maximum is obtained when <span class="math inline">\(\mathbf b=\mathbf v_1\)</span>, where <span class="math inline">\(\mathbf v_1\)</span> is the eigenvector of <span class="math inline">\(\mathbf W^{-\frac{1}{2}}\mathbf B\mathbf W^{-\frac{1}{2}}\)</span> corresponding to the largest eigenvalue of <span class="math inline">\(\mathbf W^{-\frac{1}{2}}\mathbf B\mathbf W^{-\frac{1}{2}}\)</span>, <span class="math inline">\(\lambda_1\)</span> say.</p>
 <p>Converting back to <span class="math inline">\(\mathbf a\)</span> gives the solution to the original optimization problem <a href="8.3-FLDA.html#eq:ldaFisheropt">(8.5)</a> to be
@@ -737,8 +737,8 @@ where the last line follows since $\bW = (n_1 + n_2 - 2)\widehat{\bSigma}$.  Thi
 <p>For <span class="math inline">\(g &gt; 2\)</span>, the sample ML rule and Fisher’s linear rule will not, in general, be the same. Fisher’s rule is linear when <span class="math inline">\(g&gt;2\)</span> and is easier to implement than ML rules when there are several populations. It is often reasonable to use Fisher’s rule for non-normal populations. In particular, Fisher’s rule requires fewer assumptions than ML rules. However, the ML rule is ‘optimal’ in some sense when its assumptions are valid.</p>
 <p>There is also a link between LDA and linear regression when there are only two groups. If we let</p>
 <p><span class="math display">\[
-y_i = \begin{cases} 1 &amp;\mbox{ if }i \mbox{ is from } \Pi_1\\
--1 &amp;\mbox{ otherwise}
+y_i = \begin{cases} 1 &amp;\text{ if }i \text{ is from } \Pi_1\\
+-1 &amp;\text{ otherwise}
 \end{cases}
 \]</span></p>
 <p>then if we fit the model (with an intercept)

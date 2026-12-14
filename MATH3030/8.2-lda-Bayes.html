@@ -484,7 +484,7 @@ and
 <span id="cb257-15"><a href="8.2-lda-Bayes.html#cb257-15" tabindex="-1"></a><span class="co"># Or more easily using a package</span></span>
 <span id="cb257-16"><a href="8.2-lda-Bayes.html#cb257-16" tabindex="-1"></a><span class="fu">library</span>(vcvComp)</span>
 <span id="cb257-17"><a href="8.2-lda-Bayes.html#cb257-17" tabindex="-1"></a>S_u <span class="ot">=</span> <span class="fu">cov.W</span>(iris3[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], iris3[,<span class="dv">3</span>], <span class="at">weighted=</span><span class="cn">TRUE</span>) </span></code></pre></div>
-<p>The sample ML discriminant rule allocates a new observation <span class="math inline">\(\mathbf x= (x_1, x_2)^\top\)</span> to <span class="math inline">\(\Pi_{\mbox{setosa}}\)</span> if and only if
+<p>The sample ML discriminant rule allocates a new observation <span class="math inline">\(\mathbf x= (x_1, x_2)^\top\)</span> to <span class="math inline">\(\Pi_{\text{setosa}}\)</span> if and only if
 <span class="math display">\[ \hat{\mathbf a}^\top (\mathbf x- \hat{\mathbf h}) = \begin{pmatrix}-10.235&amp;11.64 \\\end{pmatrix} \begin{pmatrix} x_1 - 5.797 \\ x_2 - 3.201 \end{pmatrix} &gt; 0.\]</span></p>
 <p>If we draw on the line defined by
 <span class="math display">\[\mathbf a^\top (\mathbf x-\mathbf h)=0\]</span>

@@ -2545,13 +2545,13 @@ main section.level2 { break-inside: avoid; }
 <li>The data matrix is <span class="math display">\[\mathbf X=\begin{pmatrix}1 &amp;-1\\
 -1 &amp; 1\\
 2 &amp; 2
-\end{pmatrix}, \mbox{ so } \bar{\mathbf x} = (\frac{2}{3}, \frac{2}{3})^\top\]</span>
+\end{pmatrix}, \text{ so } \bar{\mathbf x} = (\frac{2}{3}, \frac{2}{3})^\top\]</span>
 </li>
 </ul>
 <p>Thus <span class="math display">\[\mathbf H\mathbf X= \begin{pmatrix}\frac{1}{3} &amp;-\frac{5}{3}\\
 -\frac{5}{3} &amp; \frac{1}{3}\\
 \frac{4}{3} &amp; \frac{4}{3}
-\end{pmatrix}\mbox{ and } \mathbf S= \frac{1}{3}\mathbf X^\top \mathbf H\mathbf X= \frac{1}{9}\begin{pmatrix} 14&amp;2\\
+\end{pmatrix}\text{ and } \mathbf S= \frac{1}{3}\mathbf X^\top \mathbf H\mathbf X= \frac{1}{9}\begin{pmatrix} 14&amp;2\\
 2 &amp; 14\end{pmatrix}\]</span></p>
 <p>Check</p>
 <div class="cell">
@@ -2820,11 +2820,11 @@ y_3 &amp;=&amp; \mathbf v_3^\top \mathbf z= 0.4603 - 0.7568 + 0.4641 = 0.1676. \
 <ol start="3" type="i">
 <li>The first PC score is obtained by projecting onto PC1. So it is</li>
 </ol>
-<p><span class="math display">\[\begin{align*}y_1 = &amp;-0.5(\mbox{100m record}- \mbox{average 100m record})\\
-&amp;- 0.51(\mbox{200m record}- \mbox{average 200m record})\\
-&amp;-0.3(\mbox{400m record}- \mbox{average 400m record})\\
-&amp;+0.45(\mbox{5k record}- \mbox{average 5k record})\\
-&amp;+0.44(\mbox{10k record}- \mbox{average 10k record})
+<p><span class="math display">\[\begin{align*}y_1 = &amp;-0.5(\text{100m record}- \text{average 100m record})\\
+&amp;- 0.51(\text{200m record}- \text{average 200m record})\\
+&amp;-0.3(\text{400m record}- \text{average 400m record})\\
+&amp;+0.45(\text{5k record}- \text{average 5k record})\\
+&amp;+0.44(\text{10k record}- \text{average 10k record})
 \end{align*}\]</span> So a country that had faster than average sprint records, but slower than average distance records (e.g. Jamaica), would have a large positive value for <span class="math inline">\(y_1\)</span>. Conversely, a country that had slower than average sprint records but faster than average distance records (e.g. Ethiopia), would have a large negative value of <span class="math inline">\(y_1\)</span>.</p>
 <p>Working through the same reasoning, PC2 seems to measure overall quality of running, with more emphasis given to long distance events. Large values of <span class="math inline">\(y_2\)</span> would indicate poor (slow) national records, large negative values of <span class="math inline">\(y_2\)</span> would indicate fast national records across all events.</p>
 <ol start="4" type="i">

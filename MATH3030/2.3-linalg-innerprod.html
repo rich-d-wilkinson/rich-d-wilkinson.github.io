@@ -449,9 +449,9 @@ The <strong>length</strong> of <span class="math inline">\(\mathbf u\)</span> is
 Note that <span class="math inline">\(||\mathbf u||_2=0\)</span> if and only if <span class="math inline">\(\mathbf u={\mathbf 0}_n\)</span> where <span class="math inline">\(\stackrel{n\times 1}{\mathbf 0}_n=(0,0,\dots ,0)^\top\)</span>.</p>
 <p>We say <span class="math inline">\(\mathbf u\)</span> is orthogonal to <span class="math inline">\(\mathbf v\)</span> if <span class="math inline">\(\mathbf u^\top \mathbf v=0\)</span>.
 For example, if
-<span class="math display">\[\mathbf u=\left(\begin{array}{c}1\\2\end{array}\right) \mbox{ and } \mathbf v=\left(\begin{array}{c}-2\\1\end{array}\right)\]</span>
+<span class="math display">\[\mathbf u=\left(\begin{array}{c}1\\2\end{array}\right) \text{ and } \mathbf v=\left(\begin{array}{c}-2\\1\end{array}\right)\]</span>
 then
-<span class="math display">\[||\mathbf u||_2 = \sqrt{5}\mbox{ and } \mathbf u^\top \mathbf v=0.\]</span>
+<span class="math display">\[||\mathbf u||_2 = \sqrt{5}\text{ and } \mathbf u^\top \mathbf v=0.\]</span>
 We will write <span class="math inline">\(\mathbf u\perp \mathbf v\)</span> if <span class="math inline">\(\mathbf u\)</span> is orthogonal to <span class="math inline">\(\mathbf v\)</span>.</p>
 </div>
 <div class="definition">
@@ -464,7 +464,7 @@ We will write <span class="math inline">\(\mathbf u\perp \mathbf v\)</span> if <
 <h3><span class="header-section-number">2.3.2</span> Orthogonal matrices<a href="2.3-linalg-innerprod.html#orthogonal-matrices" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div class="definition">
 <p><span id="def:orthogonal" class="definition"><strong>Definition 2.9  </strong></span>A <strong>unit vector</strong> <span class="math inline">\(\mathbf v\)</span> is a vector satisfying <span class="math inline">\(||{\mathbf v}||=1\)</span>, i.e., it is a vector of length <span class="math inline">\(1\)</span>. Vectors <span class="math inline">\(\mathbf u\)</span> and <span class="math inline">\(\mathbf v\)</span> are orthonormal if
-<span class="math display">\[||\mathbf u||=||\mathbf v|| = 1 \mbox{ and } \langle \mathbf u, \mathbf v\rangle =0.\]</span></p>
+<span class="math display">\[||\mathbf u||=||\mathbf v|| = 1 \text{ and } \langle \mathbf u, \mathbf v\rangle =0.\]</span></p>
 <p>An <span class="math inline">\(n\times n\)</span> matrix <span class="math inline">\({\mathbf Q}\)</span> is an <strong>orthogonal matrix</strong> if <span class="math display">\[{\mathbf Q}\mathbf Q^\top = {\mathbf Q}^\top {\mathbf Q}={\mathbf I}_n.\]</span></p>
 <p>Equivalently, a matrix <span class="math inline">\(\mathbf Q\)</span> is orthogonal if <span class="math inline">\({\mathbf Q}^{-1}={\mathbf Q}^\top.\)</span></p>
 <p>If <span class="math inline">\({\mathbf Q}=[\mathbf q_1,\ldots, \mathbf q_n]\)</span> is an orthogonal matrix, then the columns <span class="math inline">\(\mathbf q_1, \ldots, \mathbf q_n\)</span> are mutually <strong>orthonormal</strong> vectors, i.e.
@@ -567,7 +567,7 @@ a projection matrix.</p>
 </div>
 <p>In other words, the orthogonal projection of <span class="math inline">\(\mathbf w\)</span> onto <span class="math inline">\(U\)</span> is the <em>best possible approximation</em> of <span class="math inline">\(\mathbf w\)</span> in <span class="math inline">\(U\)</span>.</p>
 <p>As above, we can split <span class="math inline">\(W\)</span> into <span class="math inline">\(U\)</span> and its orthogonal complement
-<span class="math display">\[U^\perp = \{\mathbf x\in W: \langle \mathbf x,\mathbf u\rangle = 0 \mbox{ for all } \mathbf u\in U\}\]</span>
+<span class="math display">\[U^\perp = \{\mathbf x\in W: \langle \mathbf x,\mathbf u\rangle = 0 \text{ for all } \mathbf u\in U\}\]</span>
 i.e., <span class="math inline">\(W=U \oplus U^\perp\)</span> so that any <span class="math inline">\(\mathbf w\in W\)</span> can be uniquely written as
 <span class="math inline">\(\mathbf w=\mathbf u+\mathbf v\)</span> with <span class="math inline">\(\mathbf u\in U\)</span> and <span class="math inline">\(\mathbf v\in U^\perp\)</span>. This makes clear why we call <span class="math inline">\(\mathbf u= \arg \min_{\mathbf u\in U} ||\mathbf w-\mathbf u||\)</span> the <em>orthogonal</em> projection of <span class="math inline">\(\mathbf w\)</span>, it is because it splits <span class="math inline">\(\mathbf w\)</span> into two orthogonal components: <span class="math inline">\(\mathbf w= \mathbf u+\mathbf v\)</span> with <span class="math inline">\(\langle \mathbf u, \mathbf v\rangle=0\)</span>.</p>
 <div class="proposition">

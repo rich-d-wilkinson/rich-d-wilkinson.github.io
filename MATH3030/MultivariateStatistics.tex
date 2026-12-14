@@ -1174,9 +1174,9 @@ then \(\text{det}({\mathbf A})=a_{11}a_{22}-a_{12}a_{21}\).
 \protect\hypertarget{def:posdef}{}\label{def:posdef}An \(n\times n\) matrix \(\mathbf A\) is symmetric if
 \[\mathbf A= \mathbf A^\top.\]
 An \(n\times n\) symmetric matrix \(\mathbf A\) is \textbf{positive-definite} if
-\[\mathbf x^\top \mathbf A\mathbf x>0 \mbox{ for all } \mathbf x\in \mathbb{R}^n, \mathbf x\not = {\boldsymbol 0}\]
+\[\mathbf x^\top \mathbf A\mathbf x>0 \text{ for all } \mathbf x\in \mathbb{R}^n, \mathbf x\not = {\boldsymbol 0}\]
 and is \textbf{positive semi-definite} if
-\[\mathbf x^\top \mathbf A\mathbf x\geq 0 \mbox{ for all } \mathbf x\in \mathbb{R}^n.\]
+\[\mathbf x^\top \mathbf A\mathbf x\geq 0 \text{ for all } \mathbf x\in \mathbb{R}^n.\]
 
 \(\mathbf A\) is \textbf{idempotent} if \(\mathbf A^2=\mathbf A\).
 \end{definition}
@@ -1266,7 +1266,7 @@ A subset \(U \subset V\) of a vector space \(V\) is called a vector \textbf{subs
         \begin{array}{c}
         a\\
       0  \end{array}
-        \right): a\in \mathbb{R}\right\}, \mbox{ and}\quad U_2 = \left\{a\left(
+        \right): a\in \mathbb{R}\right\}, \text{ and}\quad U_2 = \left\{a\left(
         \begin{array}{c}
        1 \\
       1  \end{array}
@@ -1295,9 +1295,9 @@ Otherwise, these vectors are said to be \textbf{linearly independent}.
 
 \begin{example}
 \protect\hypertarget{exm:basisRp}{}\label{exm:basisRp}Consider \(V=\mathbb{R}^2\). Then the following are both bases for \(V\):
-\[B_1=\left\{\left(\begin{array}{c}1\\0\end{array}\right), \left(\begin{array}{c}0\\1\end{array}\right)\right\}
-\]
-\[B_2=\left\{\left(\begin{array}{c}1\\1\end{array}\right), \left(\begin{array}{c}1\\2\end{array}\right)\right\}
+\[
+B_1=\left\{\left(\begin{array}{c}1\\0\end{array}\right), \left(\begin{array}{c}0\\1\end{array}\right)\right\}, \qquad
+B_2=\left\{\left(\begin{array}{c}1\\1\end{array}\right), \left(\begin{array}{c}1\\2\end{array}\right)\right\}.
 \]
 \end{example}
 
@@ -1492,9 +1492,9 @@ Note that \(||\mathbf u||_2=0\) if and only if \(\mathbf u={\mathbf 0}_n\) where
 
 We say \(\mathbf u\) is orthogonal to \(\mathbf v\) if \(\mathbf u^\top \mathbf v=0\).
 For example, if
-\[\mathbf u=\left(\begin{array}{c}1\\2\end{array}\right) \mbox{ and } \mathbf v=\left(\begin{array}{c}-2\\1\end{array}\right)\]
+\[\mathbf u=\left(\begin{array}{c}1\\2\end{array}\right) \text{ and } \mathbf v=\left(\begin{array}{c}-2\\1\end{array}\right)\]
 then
-\[||\mathbf u||_2 = \sqrt{5}\mbox{ and } \mathbf u^\top \mathbf v=0.\]
+\[||\mathbf u||_2 = \sqrt{5}\text{ and } \mathbf u^\top \mathbf v=0.\]
 We will write \(\mathbf u\perp \mathbf v\) if \(\mathbf u\) is orthogonal to \(\mathbf v\).
 \end{example}
 
@@ -1507,7 +1507,7 @@ We will write \(\mathbf u\perp \mathbf v\) if \(\mathbf u\) is orthogonal to \(\
 
 \begin{definition}
 \protect\hypertarget{def:orthogonal}{}\label{def:orthogonal}A \textbf{unit vector} \(\mathbf v\) is a vector satisfying \(||{\mathbf v}||=1\), i.e., it is a vector of length \(1\). Vectors \(\mathbf u\) and \(\mathbf v\) are orthonormal if
-\[||\mathbf u||=||\mathbf v|| = 1 \mbox{ and } \langle \mathbf u, \mathbf v\rangle =0.\]
+\[||\mathbf u||=||\mathbf v|| = 1 \text{ and } \langle \mathbf u, \mathbf v\rangle =0.\]
 
 An \(n\times n\) matrix \({\mathbf Q}\) is an \textbf{orthogonal matrix} if \[{\mathbf Q}\mathbf Q^\top = {\mathbf Q}^\top {\mathbf Q}={\mathbf I}_n.\]
 
@@ -1623,7 +1623,7 @@ We are mostly interested in \textbf{orthogonal} projections.
 In other words, the orthogonal projection of \(\mathbf w\) onto \(U\) is the \emph{best possible approximation} of \(\mathbf w\) in \(U\).
 
 As above, we can split \(W\) into \(U\) and its orthogonal complement
-\[U^\perp = \{\mathbf x\in W: \langle \mathbf x,\mathbf u\rangle = 0 \mbox{ for all } \mathbf u\in U\}\]
+\[U^\perp = \{\mathbf x\in W: \langle \mathbf x,\mathbf u\rangle = 0 \text{ for all } \mathbf u\in U\}\]
 i.e., \(W=U \oplus U^\perp\) so that any \(\mathbf w\in W\) can be uniquely written as
 \(\mathbf w=\mathbf u+\mathbf v\) with \(\mathbf u\in U\) and \(\mathbf v\in U^\perp\). This makes clear why we call \(\mathbf u= \arg \min_{\mathbf u\in U} ||\mathbf w-\mathbf u||\) the \emph{orthogonal} projection of \(\mathbf w\), it is because it splits \(\mathbf w\) into two orthogonal components: \(\mathbf w= \mathbf u+\mathbf v\) with \(\langle \mathbf u, \mathbf v\rangle=0\).
 
@@ -2286,8 +2286,8 @@ then its determinant is the product of its eigenvalues, i.e.~\(\text{det}(\mathb
 \end{proposition}
 
 Thus,
-\[\mathbf A\mbox{ is invertible } \iff  \det(\mathbf A)\not=0 \iff 
-\lambda_i\not=0 \forall i \iff \mathbf A\mbox{ is of full rank}\]
+\[\mathbf A\text{ is invertible } \iff  \det(\mathbf A)\not=0 \iff 
+\lambda_i\not=0 \forall i \iff \mathbf A\text{ is of full rank}\]
 
 \subsection{Spectral decomposition}\label{spectral-decomposition}
 
@@ -2382,7 +2382,7 @@ We now give a generalisation of this result which applies to \emph{all} matrices
 If matrix \(\mathbf A\) is not a square matrix, then it cannot have eigenvectors. Instead, it has \textbf{singular vectors} corresponding to \textbf{singular values}.
 Suppose \(\mathbf A\) is an \(n\times p\) matrix. Then we say \(\sigma\) is a
 \textbf{singular value} with corresponding \textbf{left} and \textbf{right} singular vectors \(\mathbf u\) and \(\mathbf v\) (respectively) if
-\[\mathbf A\mathbf v= \sigma \mathbf u\quad \mbox{ and }\quad \mathbf A^\top \mathbf u= \sigma \mathbf v\]
+\[\mathbf A\mathbf v= \sigma \mathbf u\quad \text{ and }\quad \mathbf A^\top \mathbf u= \sigma \mathbf v\]
 If \(\mathbf A\) is a symmetric positive semi-definite matrix then \(\mathbf u=\mathbf v\) is an eigenvector and \(\sigma\) is an eigenvalue (for a general symmetric matrix, \(\sigma=|\lambda|\) for an eigenvalue \(\lambda\), and \(\mathbf u=\pm\mathbf v\)).
 
 The singular value decomposition (SVD) \textbf{diagonalizes} \(\mathbf A\) into a product of a matrix of left singular vectors \(\mathbf U\), a diagonal matrix of singular values \(\boldsymbol{\Sigma}\), and a matrix of right singular vectors \(\mathbf V\).
@@ -2428,11 +2428,11 @@ where \(\mathbf V\) is a \(p \times r\) semi-orthogonal matrix containing the or
 For \(i=1,\dots, r\), let \(\sigma_i =\sqrt{\lambda_i}\) and let \(\mathbf u_i = \frac{1}{\sigma_i} \mathbf A\mathbf v_i\). Then the vectors \(\mathbf u_i\) are orthonormal:
 \begin{align*}
 \mathbf u_i^\top \mathbf u_j &=\frac{1}{\sigma_i\sigma_j} \mathbf v_i^\top \mathbf A^\top\mathbf A\mathbf v_j\\
-&=\frac{\sigma_j^2}{\sigma_i\sigma_j} \mathbf v_i^\top\mathbf v_j \quad \mbox{ as }\mathbf v_j \mbox{ is an eigenvector of } \mathbf A^\top\mathbf A\\
+&=\frac{\sigma_j^2}{\sigma_i\sigma_j} \mathbf v_i^\top\mathbf v_j \quad \text{ as }\mathbf v_j \text{ is an eigenvector of } \mathbf A^\top\mathbf A\\
 &=\begin{cases}
-0 &\mbox{ if } i\not=j\\
-1 &\mbox{ if } i=j
-\end{cases}\quad \mbox{ as the } \mathbf v_i \mbox{ are orthonormal vectors.}
+0 &\text{ if } i\not=j\\
+1 &\text{ if } i=j
+\end{cases}\quad \text{ as the } \mathbf v_i \text{ are orthonormal vectors.}
 \end{align*}
 In addition
 \[\mathbf A^\top\mathbf u_i = \frac{1}{\sigma_i}\mathbf A^\top\mathbf A\mathbf v_i = \frac{\sigma^2_i}{\sigma_i}\mathbf v_i = \sigma_i\mathbf v_i\]
@@ -2482,7 +2482,7 @@ In practice, we don't compute SVDs of a matrix by hand: in R you can use the com
 
 \begin{example}
 \protect\hypertarget{exm:svd1}{}\label{exm:svd1}Consider the matrix \(\mathbf A= \mathbf x\mathbf y^\top\). We can see this is a rank-1 matrix, so it only has one non-zero singular value which is \(\sigma_1 = ||\mathbf x||.||\mathbf y||\). Its SVD is given by
-\[\mathbf U= \frac{1}{||\mathbf x|| }\mathbf x,\quad \mathbf V= \frac{1}{||\mathbf y|| }\mathbf y, \quad \mbox{ and } \boldsymbol{\Sigma}=  ||\mathbf x||.||\mathbf y||.\]
+\[\mathbf U= \frac{1}{||\mathbf x|| }\mathbf x,\quad \mathbf V= \frac{1}{||\mathbf y|| }\mathbf y, \quad \text{ and } \boldsymbol{\Sigma}=  ||\mathbf x||.||\mathbf y||.\]
 \end{example}
 
 \begin{example}
@@ -2493,7 +2493,7 @@ Let's try to find the SVD of \(\mathbf A\).
 
 We know the singular values are the square roots of the eigenvalues of \(\mathbf A\mathbf A^\top\) and \(\mathbf A^\top\mathbf A\). We'll work with the former as it is only \(2\times 2\).
 \[\mathbf A\mathbf A^\top =  \left(\begin{array}{cc}17&8\\
-               8&17\end{array}\right) \quad \mbox{ and so } \det(\mathbf A\mathbf A^\top-\lambda \mathbf I)=(17-\lambda)^2-64
+               8&17\end{array}\right) \quad \text{ and so } \det(\mathbf A\mathbf A^\top-\lambda \mathbf I)=(17-\lambda)^2-64
 \]
 
 Solving \(\det(\mathbf A\mathbf A^\top-\lambda \mathbf I)=0\) gives the eigenvalues to be \(\lambda=25\) or \(9\). Thus the singular values of \(\mathbf A\) are \(\sigma_1=\sqrt{25}=5\) and \(\sigma_2=\sqrt{9}=3\), and
@@ -2502,7 +2502,7 @@ Solving \(\det(\mathbf A\mathbf A^\top-\lambda \mathbf I)=0\) gives the eigenval
 
 The columns of \(\mathbf U\) are the \emph{unit} eigenvectors of \(\mathbf A\mathbf A^\top\) which we can find by solving
 \begin{align*}(\mathbf A\mathbf A^\top-25\mathbf I_2)\mathbf u&=\left(\begin{array}{cc}-8&8\\
-               8&-8\end{array}\right)\left(\begin{array}{c}u_1\\u_2\\\end{array}\right)=\left(\begin{array}{c}0\\0\\\end{array}\right) \quad \mbox{ and }\\ (\mathbf A\mathbf A^\top-9\mathbf I_2)\mathbf u&=\left(\begin{array}{cc}8&8\\
+               8&-8\end{array}\right)\left(\begin{array}{c}u_1\\u_2\\\end{array}\right)=\left(\begin{array}{c}0\\0\\\end{array}\right) \quad \text{ and }\\ (\mathbf A\mathbf A^\top-9\mathbf I_2)\mathbf u&=\left(\begin{array}{cc}8&8\\
                8&8\end{array}\right)\left(\begin{array}{c}u_1\\u_2\\\end{array}\right)=\left(\begin{array}{c}0\\0\\\end{array}\right).\end{align*}
 And so, remembering that the eigenvectors used to form \(\mathbf U\) need to be \emph{unit} vectors, we can see that
 \[\mathbf U=\frac{1}{\sqrt{2}}\left(\begin{array}{cc}1&1\\
@@ -2570,7 +2570,7 @@ For example, suppose \(\mathbf x\in\mathbb{R}^n\) is a random variable with \({\
 To make the question interesting we need to constrain the length of \(\mathbf a\) so let's assume that \(||\mathbf a||_2 = \sqrt{\mathbf a^\top \mathbf a}=1\), otherwise we could just take \(\mathbf a={\boldsymbol 0}\) to obtain a projection with variance zero. So we want to solve the optimization problems involving the quadratic form \(\mathbf a^\top \boldsymbol{\Sigma}\mathbf a\):
 
 \begin{equation}
-\max_{\mathbf a: \;\mathbf a^\top \mathbf a=1}\mathbf a^\top \boldsymbol{\Sigma}\mathbf a, \quad \mbox{and}\quad
+\max_{\mathbf a: \;\mathbf a^\top \mathbf a=1}\mathbf a^\top \boldsymbol{\Sigma}\mathbf a, \quad \text{and}\quad
 \min_{\mathbf a: \;\mathbf a^\top \mathbf a=1}\mathbf a^\top \boldsymbol{\Sigma}\mathbf a.
 \label{eq:eigenopt}
 \end{equation}
@@ -2601,7 +2601,7 @@ where the minimum occurs at \(\mathbf a= \pm \mathbf v_n\), where \(\lambda_i, \
 Note that \[\frac{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a}{\mathbf a^\top\mathbf a}=\frac{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a}{||\mathbf a||^2} = (\frac{\mathbf a}{||\mathbf a||})^\top \boldsymbol{\Sigma}(\frac{\mathbf a}{||\mathbf a||})\]
 and so another way to write the maximization problems \eqref{eq:eigenopt} is as unconstrained optimization problems:
 
-\[\max_{\mathbf a\neq{\boldsymbol 0}}\frac{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a}{\mathbf a^\top\mathbf a}\quad \mbox{ and } \quad \min_{\mathbf a\neq{\boldsymbol 0}}\frac{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a}{\mathbf a^\top\mathbf a}.\]
+\[\max_{\mathbf a\neq{\boldsymbol 0}}\frac{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a}{\mathbf a^\top\mathbf a}\quad \text{ and } \quad \min_{\mathbf a\neq{\boldsymbol 0}}\frac{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a}{\mathbf a^\top\mathbf a}.\]
 
 We obtain a similar result for non-square matrices using the singular value decomposition.
 
@@ -2700,11 +2700,11 @@ where \(k\leq r=\operatorname{rank}(\mathbf A)\) (with the convention \(\sigma_{
 
 \begin{theorem}
 \protect\hypertarget{thm:Eckart-Young}{}\label{thm:Eckart-Young}\textbf{(Eckart-Young-Mirsky)} For either the 2-norm \(||\cdot||_2\) or the Frobenius norm \(||\cdot||_F\)
-\[||\mathbf A-\mathbf A_k|| \leq ||\mathbf A-\mathbf B|| \mbox{ for all matrices }\mathbf B\mbox{ with } \operatorname{rank}(\mathbf B)\leq k.\]
+\[||\mathbf A-\mathbf A_k|| \leq ||\mathbf A-\mathbf B|| \text{ for all matrices }\mathbf B\text{ with } \operatorname{rank}(\mathbf B)\leq k.\]
 Moreover,
 \[||\mathbf A-\mathbf A_k|| =\begin{cases}
-\sigma_{k+1} &\mbox{for the }||\cdot||_2 \mbox{ norm}\\
-\left(\sum_{i=k+1}^r \sigma_{i}^2\right)^{\frac{1}{2}} &\mbox{for the }||\cdot||_F \mbox{ norm.}\\
+\sigma_{k+1} &\text{for the }||\cdot||_2 \text{ norm}\\
+\left(\sum_{i=k+1}^r \sigma_{i}^2\right)^{\frac{1}{2}} &\text{for the }||\cdot||_F \text{ norm.}\\
 \end{cases}\]
 \end{theorem}
 
@@ -2724,12 +2724,12 @@ Because \(\mathbf w\in \mathcal{C}(\mathbf V_{k+1})\) we can write \(\mathbf w= 
 
 Then
 \begin{align*}
-||\mathbf A-\mathbf B||_2^2 &\geq ||(\mathbf A-\mathbf B)\mathbf w||_{2}^2 \quad \mbox{ by definition of the matrix 2-norm}\\
-&=||\mathbf A\mathbf w||_2^2 \quad \mbox{ as } \mathbf w\in \mathcal{N}(\mathbf B)\\
-&=\mathbf w^\top \mathbf V\boldsymbol{\Sigma}^\top\boldsymbol{\Sigma}\mathbf V^\top \mathbf w\quad\mbox{ using the SVD } \mathbf A=\mathbf U\boldsymbol{\Sigma}\mathbf V^\top\\
-&=\sum_{i=1}^{k+1}\sigma_i^2 w_i^2 \quad\mbox{ by substituting }\mathbf w= \sum_{i=1}^{k+1}w_i \mathbf v_i\\
-&\geq \sigma_{k+1}^2 \sum_{i=1}^{k+1} w_i^2\quad\mbox{ as } \sigma_1\geq\sigma_2\geq\ldots\\
-&= \sigma_{k+1}^2 \quad\mbox{ as } \sum_{i=1}^{k+1}w_i^2=1\\
+||\mathbf A-\mathbf B||_2^2 &\geq ||(\mathbf A-\mathbf B)\mathbf w||_{2}^2 \quad \text{ by definition of the matrix 2-norm}\\
+&=||\mathbf A\mathbf w||_2^2 \quad \text{ as } \mathbf w\in \mathcal{N}(\mathbf B)\\
+&=\mathbf w^\top \mathbf V\boldsymbol{\Sigma}^\top\boldsymbol{\Sigma}\mathbf V^\top \mathbf w\quad\text{ using the SVD } \mathbf A=\mathbf U\boldsymbol{\Sigma}\mathbf V^\top\\
+&=\sum_{i=1}^{k+1}\sigma_i^2 w_i^2 \quad\text{ by substituting }\mathbf w= \sum_{i=1}^{k+1}w_i \mathbf v_i\\
+&\geq \sigma_{k+1}^2 \sum_{i=1}^{k+1} w_i^2\quad\text{ as } \sigma_1\geq\sigma_2\geq\ldots\\
+&= \sigma_{k+1}^2 \quad\text{ as } \sum_{i=1}^{k+1}w_i^2=1\\
 &=||\mathbf A-\mathbf A_k||_2^2
 \end{align*}
 as required
@@ -3042,7 +3042,7 @@ We won't discuss how the SVD is computed in practice, but there are a variety of
   \textbf{Hint}: You can either do this directly for this problem, or you can show that the least squares solution \((\mathbf A^\top \mathbf A)^{-1}\mathbf A^\top \mathbf y=\tilde{\mathbf x}\).
 \item
   Consider the system
-  \[\mathbf B\mathbf x= \mathbf y\mbox{ with }\mathbf B=\left(\begin{array}{ccc}1&0&1\\1&1&0\end{array}
+  \[\mathbf B\mathbf x= \mathbf y\text{ with }\mathbf B=\left(\begin{array}{ccc}1&0&1\\1&1&0\end{array}
   \right),\mathbf y= \left(\begin{array}{c}1\\1\end{array}
   \right).\]
   This is an underdetermined system, as there are 2 equations in 3 unknowns, and so there are an infinite number of solutions for \(\mathbf x\) in this case.
@@ -3235,8 +3235,8 @@ If \(\dim(\mathbf y)=r<p=\dim(\mathbf x)\) then we have reduced the dimension of
 We will study a variety of methods for choosing \(\mathbf U\). The methods can all be expressed as constrained optimization problems:
 
 \begin{align}
-\mbox{minimize} f_{\mathbf X}(\mathbf U) \label{eq:dimredopt} \\
-\mbox{ subject to } \mathbf U\in \mathcal{U} 
+\text{minimize} f_{\mathbf X}(\mathbf U) \label{eq:dimredopt} \\
+\text{ subject to } \mathbf U\in \mathcal{U} 
 \end{align}
 
 The objective \(f_{\mathbf X}(\mathbf U)\) varies between methods: principal component analysis (PCA) maximizes variance or minimizes reconstruction error; canonical correlation analysis (CCA) maximizes correlation; multidimensional scaling (MDS) maximizes spread etc.
@@ -3326,11 +3326,11 @@ We will need to remember this scaling if we use the SVD of \(\mathbf X\) to do P
 \begin{align*}
 s_{y_2y_1} &=\frac{1}{n}\sum_{i=1}^n \mathbf u_2^\top \mathbf x_i \mathbf x_i^\top \mathbf v_1\\ 
 &= \mathbf u_2^\top \mathbf S\mathbf v_1\\
-& = \lambda_1 \mathbf u_2^\top \mathbf v_1 \mbox{ as } \mathbf v_1 \mbox{ is an eigenvector of } \mathbf S
+& = \lambda_1 \mathbf u_2^\top \mathbf v_1 \text{ as } \mathbf v_1 \text{ is an eigenvector of } \mathbf S
 \end{align*}
 So to make \(y_2\) uncorrelated with \(y_1\) we have to choose \(\mathbf u_2\) to be orthogonal to \(\mathbf v_1\), i.e., \(\mathbf u_2^\top \mathbf v_1=0\). So we choose \(\mathbf u_2\) to be the solution to the optimization problem
 
-\[\max_{\mathbf u} \mathbf u^\top \mathbf S\mathbf u\mbox{ subject to } \mathbf u^\top \mathbf v_1=0.\]
+\[\max_{\mathbf u} \mathbf u^\top \mathbf S\mathbf u\text{ subject to } \mathbf u^\top \mathbf v_1=0.\]
 The solution to this problem is to take \(\mathbf u_2 = \mathbf v_2\), i.e., the second eigenvector of \(\mathbf S\) (or second right singular vector of \(\mathbf X\)), and then \[\mathbf v_2^\top \mathbf S\mathbf v_2=\lambda_2.\]
 We'll prove this result in the next section.
 
@@ -3806,7 +3806,7 @@ We can prove this using the method of Lagrange multipliers. For \(j=1\) our obje
 Differentiating (see \ref{vectordiff}) with respect to \(\mathbf u\) and setting the derivative equal to zero gives
 \[2\mathbf S\mathbf u-2\lambda \mathbf u=0\]
 Rearranging we see that \(\mathbf u\) must satisfy
-\[\mathbf S\mathbf u=\lambda \mathbf u\mbox{ with } \mathbf u^\top \mathbf u=1\]
+\[\mathbf S\mathbf u=\lambda \mathbf u\text{ with } \mathbf u^\top \mathbf u=1\]
 i.e., \(\mathbf u\) is a unit eigenvector of \(\mathbf S\). Substituting this back in to the objective we see
 \[\mathbf u^\top \mathbf S\mathbf u= \lambda\]
 and so we must choose \(\mathbf u=\mathbf v_1\), the eigenvector corresponding to the largest eigenvalue of \(\mathbf S\).
@@ -3818,8 +3818,8 @@ Differentiating with respect to \(\mathbf u\) and setting equal to zero gives
 \[2\mathbf S\mathbf u- 2\lambda \mathbf u- \sum_{k=1}^{j-1} \mu_k\mathbf v_k=0 \]
 If we left multiply by \(\mathbf v_l^\top\) we get
 \[2\mathbf v_l^\top \mathbf S\mathbf u- 2\lambda \mathbf v_l^\top \mathbf u- \sum \mu_k \mathbf v_l^\top \mathbf v_k =0\]
-We know \(\mathbf v_l\) is an eigenvector of \(\mathbf S\) and so \(\mathbf S\mathbf v_l=\lambda_l \mathbf v_l\) and hence \(\mathbf v_l^\top \mathbf S\mathbf u=0\) as \(\mathbf v_l^\top \mathbf u=0\). Also \[\mathbf v_l^\top\mathbf v_k=\begin{cases}1 &\mbox{ if } k=l\\
-0 &\mbox{ otherwise, }\end{cases}\] and thus we've shown that \(\mu_l=0\) for \(l=1, \ldots, j-1\). So again we have that \[\mathbf S\mathbf u= \lambda \mathbf u\]
+We know \(\mathbf v_l\) is an eigenvector of \(\mathbf S\) and so \(\mathbf S\mathbf v_l=\lambda_l \mathbf v_l\) and hence \(\mathbf v_l^\top \mathbf S\mathbf u=0\) as \(\mathbf v_l^\top \mathbf u=0\). Also \[\mathbf v_l^\top\mathbf v_k=\begin{cases}1 &\text{ if } k=l\\
+0 &\text{ otherwise, }\end{cases}\] and thus we've shown that \(\mu_l=0\) for \(l=1, \ldots, j-1\). So again we have that \[\mathbf S\mathbf u= \lambda \mathbf u\]
 i.e., \(\mathbf u\) must be a unit eigenvector of \(\mathbf S\). It only remains to show \emph{which} eigenvector it is. Because \(\mathbf u\) must be orthogonal to \(\mathbf v_1, \ldots, \mathbf v_{j-1}\),
 and as \(\mathbf v_l^\top \mathbf S\mathbf v_l = \lambda_l\), we must choose \(\mathbf u=\mathbf v_j\), the eigenvector corresponding to the \(j^{th}\) largest eigenvalue.
 \end{proof}
@@ -3883,7 +3883,7 @@ For 2. the sample covariance matrix of \(\mathbf y_1, \ldots, \mathbf y_n\) is
 \begin{align*}
 \frac{1}{n}\sum_{i=1}^n \mathbf y_i \mathbf y_i^\top &=\frac{1}{n} \sum \mathbf V^\top (\mathbf x_i-\bar{\mathbf x})(\mathbf x_i - \bar{\mathbf x})^\top \mathbf V\\
 &=\mathbf V^\top \mathbf S\mathbf V\\
-&=\mathbf V^\top \mathbf V\boldsymbol \Lambda\mathbf V^\top \mathbf V\mbox{ substituting the spectral decomposition for }\mathbf S\\
+&=\mathbf V^\top \mathbf V\boldsymbol \Lambda\mathbf V^\top \mathbf V\text{ substituting the spectral decomposition for }\mathbf S\\
 &=\boldsymbol \Lambda
 \end{align*}
 
@@ -4284,17 +4284,17 @@ In this section, we will again consider the situation in which the sample \(\mat
 
 To recap, in PCA to find the \(r\) leading principal components, we solve the optimization problem
 \begin{align*}
-\mbox{For } k=1, \ldots, r &\mbox{ maximize } \mathbf u_k^\top \mathbf S\mathbf u_k \\
- &\mbox{ subject to } \mathbf u_k^\top \mathbf u_j = \begin{cases}
- 1  &\mbox{ if } j=k\\
- 0 & \mbox{ if } j<k.
+\text{For } k=1, \ldots, r &\text{ maximize } \mathbf u_k^\top \mathbf S\mathbf u_k \\
+ &\text{ subject to } \mathbf u_k^\top \mathbf u_j = \begin{cases}
+ 1  &\text{ if } j=k\\
+ 0 & \text{ if } j<k.
  \end{cases}
  \end{align*}
 
 We can write this in the form given in the introduction to this chapter (Equation \eqref{eq:dimredopt}) as
 \begin{align*}
-&\mbox{Maximize } \operatorname{tr}(\mathbf U^\top \mathbf S\mathbf U) \\
- &\mbox{ subject to } \mathbf U^\top \mathbf U=\mathbf I_r,
+&\text{Maximize } \operatorname{tr}(\mathbf U^\top \mathbf S\mathbf U) \\
+ &\text{ subject to } \mathbf U^\top \mathbf U=\mathbf I_r,
  \end{align*}
 as \(\operatorname{tr}(\mathbf U^\top \mathbf S\mathbf U) = \sum_{k=1}^r \mathbf u_k^\top \mathbf S\mathbf u_k\) if \(\mathbf U\) has columns \(\mathbf u_1, \ldots, \mathbf u_r\). Note that the solution of this trace problem is only unique up to rotation: any \(\mathbf U= \mathbf V_r\mathbf Q\), where \(\mathbf V_r=[\mathbf v_1, \ldots, \mathbf v_r]\) and \(\mathbf Q\) is an \(r\times r\) orthogonal matrix, attains the maximum. So it determines the subspace \(\operatorname{span}\{\mathbf v_1, \ldots, \mathbf v_r\}\), and \(\mathbf U=\mathbf V_r\) is one solution.
 
@@ -4342,8 +4342,8 @@ which is the maximum variance objective we used to introduce PCA.
 
 So to summarize, the optimization problem
 \begin{align*}
-&\mbox{Minimize } ||\mathbf X^\top -\mathbf U\mathbf U^\top \mathbf X^\top||_F \\
- &\mbox{ subject to } \mathbf U^\top \mathbf U=\mathbf I_r,
+&\text{Minimize } ||\mathbf X^\top -\mathbf U\mathbf U^\top \mathbf X^\top||_F \\
+ &\text{ subject to } \mathbf U^\top \mathbf U=\mathbf I_r,
  \end{align*}
 is equivalent to (and has the same solution as) the PCA optimization problem.
 
@@ -4900,9 +4900,9 @@ One version of the optimisation problem we want to solve is: find non-zero vecto
 \]
 In other words:
 \begin{align}
-&\mbox{Maximise} \qquad\qquad \quad  {\mathbb{C}\operatorname{or}}(\mathbf a^\top \mathbf x,\mathbf b^\top \mathbf y),
+&\text{Maximise} \qquad\qquad \quad  {\mathbb{C}\operatorname{or}}(\mathbf a^\top \mathbf x,\mathbf b^\top \mathbf y),
 \label{eq:opt26}\\
-  &\mbox{for non-zero vectors}\quad  \mathbf a\;\; (p \times 1)\mbox{ and  } \mathbf b\;\; (q \times 1) \nonumber
+  &\text{for non-zero vectors}\quad  \mathbf a\;\; (p \times 1)\text{ and  } \mathbf b\;\; (q \times 1) \nonumber
 \end{align}
 
 where \({\mathbb{C}\operatorname{or}}(\cdot,\cdot)\) is defined in \eqref{eq:scr}.
@@ -4919,9 +4919,9 @@ However, note that for any \(\gamma>0\) and \(\delta>0\),
 A more useful way to formulate this optimisation problem is
 
 \begin{align}
-&\mbox{Maximize }\qquad \mathbf a^\top \mathbf S_{\mathbf x\mathbf y}\mathbf b
+&\text{Maximize }\qquad \mathbf a^\top \mathbf S_{\mathbf x\mathbf y}\mathbf b
 \label{eq:opt27a}\\
-  &\mbox{subject to } \qquad  \mathbf a^\top \mathbf S_{\mathbf x\mathbf x}\mathbf a=\mathbf b^\top \mathbf S_{\mathbf y\mathbf y}\mathbf b=1.\nonumber
+  &\text{subject to } \qquad  \mathbf a^\top \mathbf S_{\mathbf x\mathbf x}\mathbf a=\mathbf b^\top \mathbf S_{\mathbf y\mathbf y}\mathbf b=1.\nonumber
 \end{align}
 
 Thankfully, there is a link between the solutions of the two optimization problems \eqref{eq:opt26} and \eqref{eq:opt27a}. Firstly, the invariance of \({\mathbb{C}\operatorname{or}}(\mathbf a^\top \mathbf x, \mathbf b^\top \mathbf y)\) means that if
@@ -4981,8 +4981,8 @@ and so we can see that \(\mathbf b\) is an eigenvector of \(\mathbf Q^\top \math
 So \(\mathbf a=\mathbf u_j\) for some \(j\), i.e., \(\mathbf a\) is one of the left singular vectors of \(\mathbf Q\).
 
 Finally, consider the original objective with \(\mathbf a=\mathbf u_j\) and \(\mathbf b=\mathbf v_i\):
-\[\mathbf u_j^\top\mathbf Q\mathbf v_i = \sigma_i\mathbf u_j^\top \mathbf u_i = \begin{cases} \sigma_i &\mbox{ if } i = j\\
-0 &\mbox{ otherwise.}
+\[\mathbf u_j^\top\mathbf Q\mathbf v_i = \sigma_i\mathbf u_j^\top \mathbf u_i = \begin{cases} \sigma_i &\text{ if } i = j\\
+0 &\text{ otherwise.}
 \end{cases}
 \]
 Hence we maximize the objective by taking \(\mathbf a=\mathbf u_1\) and \(\mathbf b=\mathbf v_1\), and then we find
@@ -5002,7 +5002,7 @@ We're now in a position to describe the main result giving the first pair of can
 \end{equation}
 where \(t=\operatorname{rank}(\mathbf Q)\) and \(\sigma_1 \geq \cdots \geq \sigma_t >0\).
 
-Then the solution to the constrained optimization problem \eqref{eq:opt27a} is \[\mathbf a=\mathbf S_{\mathbf x\mathbf x}^{-1/2}{\mathbf u}_1\quad \mbox{and}\quad \mathbf b=\mathbf S_{\mathbf y\mathbf y}^{-1/2}{\mathbf v}_1.\]
+Then the solution to the constrained optimization problem \eqref{eq:opt27a} is \[\mathbf a=\mathbf S_{\mathbf x\mathbf x}^{-1/2}{\mathbf u}_1\quad \text{and}\quad \mathbf b=\mathbf S_{\mathbf y\mathbf y}^{-1/2}{\mathbf v}_1.\]
 
 The maximum value of the correlation coefficient is given by the largest singular value \(\sigma_1\):
 \[\max_{\mathbf a, \mathbf b} {\mathbb{C}\operatorname{or}}(\mathbf a^\top\mathbf x, \mathbf b^\top\mathbf y)=\sigma_1.\]
@@ -5036,12 +5036,12 @@ subject to
 \]
 
 Then by Proposition \ref{prp:svdmax2cca} we can see that
-\[\tilde{\mathbf a} = \mathbf u_1 \quad \mbox{and}\quad\tilde{\mathbf b} = \mathbf v_1\]
+\[\tilde{\mathbf a} = \mathbf u_1 \quad \text{and}\quad\tilde{\mathbf b} = \mathbf v_1\]
 and the result follows.
 \end{proof}
 
 We will label the solution found as
-\[\mathbf a_1 := \mathbf S_{xx}^{-\frac{1}{2}}\mathbf u_1\quad \mbox{ and }\quad\mathbf b_1 := \mathbf S_{yy}^{-\frac{1}{2}}\mathbf v_1\]
+\[\mathbf a_1 := \mathbf S_{xx}^{-\frac{1}{2}}\mathbf u_1\quad \text{ and }\quad\mathbf b_1 := \mathbf S_{yy}^{-\frac{1}{2}}\mathbf v_1\]
 to stress that \(\mathbf a_1\) and \(\mathbf b_1\) are the \textbf{first} pair of \textbf{canonical correlation (CC) vectors}. The variables \(\eta_1=\mathbf a_1^\top (\mathbf x-\bar{\mathbf x})\) and \(\psi_1=\mathbf b_1^\top (\mathbf y-\bar{\mathbf y})\) are called the first pair of \textbf{canonical correlation variables}, and \(\sigma_1={\mathbb{C}\operatorname{or}}(\eta_1, \psi_1)\) is the \textbf{first canonical correlation}.
 
 \subsection{Example: Premier league football}\label{premcca}
@@ -5306,7 +5306,7 @@ maximised the correlation, and expressed the answer in terms of quantities which
 
 We found the maximum value of the correlation \({\mathbb{C}\operatorname{or}}(\mathbf a^\top\mathbf x, \mathbf b^\top\mathbf y)\) to be \(\sigma_1\), achieved using the linear combinations \(\eta_1=\mathbf a_1^\top (\mathbf x-\bar{\mathbf x})\) and \(\psi_1=\mathbf b_1^\top (\mathbf y-\bar{\mathbf y})\) with
 
-\[\mathbf a_1=\mathbf S_{\mathbf x\mathbf x}^{-1/2}\mathbf u_1 \quad\mbox{ and } \mathbf b_1=\mathbf S_{\mathbf y\mathbf y}^{-1/2}\mathbf v_1.\]
+\[\mathbf a_1=\mathbf S_{\mathbf x\mathbf x}^{-1/2}\mathbf u_1 \quad\text{ and } \mathbf b_1=\mathbf S_{\mathbf y\mathbf y}^{-1/2}\mathbf v_1.\]
 
 We now repeat this process to find the next most important linear combination, subject to being uncorrelated with the first linear combination, as we did with PCA. For \(\mathbf a^\top \mathbf x\) to be uncorrelated with \(\eta_1 = \mathbf a_1^\top \mathbf x\) we require
 \[0 = {\mathbb{C}\operatorname{ov}}(\mathbf a_1^\top \mathbf x, \mathbf a^\top \mathbf x) = \mathbf a_1^\top \mathbf S_{xx}\mathbf a,\]
@@ -5322,6 +5322,7 @@ subject to the constraints
 \mathbf a^\top \mathbf S_{\mathbf x\mathbf x}\mathbf a= \mathbf b^\top \mathbf S_{\mathbf y\mathbf y}\mathbf b=1,
 \label{eq:conny21}
 \end{equation}
+and
 \begin{equation}
 \mathbf a_1^\top \mathbf S_{\mathbf x\mathbf x} \mathbf a= \mathbf b_1^\top \mathbf S_{\mathbf y\mathbf y}\mathbf b=0.
 \label{eq:conny22}
@@ -5331,7 +5332,7 @@ What is
 new are the constraints \eqref{eq:conny22}, which take into account that we have already found the first canonical correlation.
 
 It will probably not surprise you to find that the solution is
-\[\mathbf a^\top \mathbf S_{xy}\mathbf b= \sigma_2\quad\mbox{ achieved at} \quad \mathbf a=\mathbf a_2 := \mathbf S_{xx}^{-1/2}\mathbf u_2 \mbox{ and } \mathbf b=\mathbf b_2 := \mathbf S_{yy}^{-1/2}\mathbf v_2\]
+\[\mathbf a^\top \mathbf S_{xy}\mathbf b= \sigma_2\quad\text{ achieved at} \quad \mathbf a=\mathbf a_2 := \mathbf S_{xx}^{-1/2}\mathbf u_2 \text{ and } \mathbf b=\mathbf b_2 := \mathbf S_{yy}^{-1/2}\mathbf v_2\]
 where \(\sigma_2\) is the second largest singular value of \(\mathbf Q\), and \(\mathbf u_2\) and \(\mathbf v_2\) are the corresponding left and right singular vectors.
 
 \subsubsection*{Main results}\label{main-results}
@@ -5342,18 +5343,18 @@ We now state the result in its full generality.
 \begin{proposition}
 \protect\hypertarget{prp:ccafull}{}\label{prp:ccafull}For \(k=1, \ldots, r = \operatorname{rank}(\mathbf S_{xy})\), the solution to sequence of optimization problems
 \begin{align}
-\mbox{Maximize} \quad &\mathbf a^\top \mathbf S_{xy}\mathbf b\\
-\mbox{subject to }  \;\;&\mathbf a^\top \mathbf S_{xx}\mathbf a=\mathbf b^\top\mathbf S_{yy} \mathbf b=1\\
-\mbox{ and }\;\;\;&\mathbf a_i^\top \mathbf S_{xx}\mathbf a=\mathbf b_i^\top \mathbf S_{yy}\mathbf b= 0 \mbox{ for }i=1, \ldots, k-1
+\text{Maximize} \quad &\mathbf a^\top \mathbf S_{xy}\mathbf b\\
+\text{subject to }  \;\;&\mathbf a^\top \mathbf S_{xx}\mathbf a=\mathbf b^\top\mathbf S_{yy} \mathbf b=1\\
+\text{ and }\;\;\;&\mathbf a_i^\top \mathbf S_{xx}\mathbf a=\mathbf b_i^\top \mathbf S_{yy}\mathbf b= 0 \text{ for }i=1, \ldots, k-1
 \end{align}
 is achieved at \(\mathbf a_k = \mathbf S_{xx}^{-1/2}\mathbf u_k\) and \(\mathbf b_k=\mathbf S_{yy}^{-1/2}\mathbf v_k\) with \(\mathbf a_k^\top \mathbf S_{xy}\mathbf b_k = \sigma_k\).
 \end{proposition}
 
 Note that a closely related way of writing down the problem is as
 \begin{align*}
-\mbox{Maximize } \quad \operatorname{tr}(\mathbf A^\top \mathbf S_{xy}\mathbf B) &= \sum_{i=1}^k \mathbf a_i^\top \mathbf S_{xy}\mathbf b_i\\
-\mbox{ subject to} \quad \mathbf A^\top \mathbf S_{xx}\mathbf A&=\mathbf I\\
-\mbox{ and }\quad \mathbf B^\top \mathbf S_{yy}\mathbf B&= \mathbf I
+\text{Maximize } \quad \operatorname{tr}(\mathbf A^\top \mathbf S_{xy}\mathbf B) &= \sum_{i=1}^k \mathbf a_i^\top \mathbf S_{xy}\mathbf b_i\\
+\text{ subject to} \quad \mathbf A^\top \mathbf S_{xx}\mathbf A&=\mathbf I\\
+\text{ and }\quad \mathbf B^\top \mathbf S_{yy}\mathbf B&= \mathbf I
 \end{align*}
 which is in the form of the general problem given in Equation \eqref{eq:dimredopt} if \[\mathbf A= \begin{pmatrix}\mathbf a_1&\ldots &\mathbf a_k\end{pmatrix}, \quad \mathbf B= \begin{pmatrix}\mathbf b_1&\ldots &\mathbf b_k\end{pmatrix}\]
 are matrices containing the canonical correlation vectors as columns.
@@ -5365,9 +5366,9 @@ Before we prove this result, we first give an extension of Proposition \ref{prp:
 \protect\hypertarget{prp:svdopt3}{}\label{prp:svdopt3}Let \(\mathbf Q\) be an arbitrary matrix with SVD \(\mathbf Q= \sum_{i=1}^r \sigma_i \mathbf u_i \mathbf v^\top_i\).
 For \(k=1, \ldots, r\) the solution to the optimization problem
 \begin{align}
-\mbox{Maximize}\quad  &\mathbf a^\top \mathbf Q\mathbf b\\
-\mbox{subject to} \quad &\mathbf a^\top \mathbf a= \mathbf b^\top \mathbf b=1\\
-&\mathbf a_i^\top\mathbf a= \mathbf b_i^\top\mathbf b= 0 \mbox{ for } i = 1, \ldots, k-1
+\text{Maximize}\quad  &\mathbf a^\top \mathbf Q\mathbf b\\
+\text{subject to} \quad &\mathbf a^\top \mathbf a= \mathbf b^\top \mathbf b=1\\
+&\mathbf a_i^\top\mathbf a= \mathbf b_i^\top\mathbf b= 0 \text{ for } i = 1, \ldots, k-1
   \end{align}
 is achieved at
 \[\mathbf a_k=\mathbf u_k, \qquad \mathbf b_k = \mathbf v_k\]
@@ -5381,7 +5382,7 @@ We will work through the proof of this proposition in the Exercises.
 
 \begin{proof}
 \textbf{Proof of Proposition \ref{prp:ccafull}}. We note as before that if we write \(\tilde{\mathbf a}_j =\mathbf S_{\mathbf x\mathbf x}^{1/2} \mathbf a_j\) and \(\tilde{\mathbf b}_j=\mathbf S_{\mathbf y\mathbf y}^{1/2} \mathbf b_j\), then the constraints become
-\[\tilde{\mathbf a}^\top \tilde{\mathbf a}=\tilde{\mathbf b}^\top\tilde{ \mathbf b}=1 \;\mbox{ and }\;\tilde{\mathbf a}_i^\top \tilde{\mathbf a}=\tilde{\mathbf b}_i^\top \tilde{\mathbf b} = 0 \mbox{ for }i=1, \ldots, k-1.
+\[\tilde{\mathbf a}^\top \tilde{\mathbf a}=\tilde{\mathbf b}^\top\tilde{ \mathbf b}=1 \;\text{ and }\;\tilde{\mathbf a}_i^\top \tilde{\mathbf a}=\tilde{\mathbf b}_i^\top \tilde{\mathbf b} = 0 \text{ for }i=1, \ldots, k-1.
 \]
 Consequently, we may view constraints \eqref{eq:conny22} as corresponding to orthogonality constraints (cf.~PCA) in modified coordinate systems.
 
@@ -5405,7 +5406,7 @@ To summarize:
 \end{itemize}
 
 We define the CC variable/score vectors to be
-\[{\pmb \eta}_k=(\eta_{1k}, \ldots , \eta_{nk})^\top \mbox{ and }{\pmb \psi}_{k}=(\psi_{1k}, \ldots , \psi_{nk})^\top.\]
+\[{\pmb \eta}_k=(\eta_{1k}, \ldots , \eta_{nk})^\top \text{ and }{\pmb \psi}_{k}=(\psi_{1k}, \ldots , \psi_{nk})^\top.\]
 
 \subsection{Example continued}\label{example-continued}
 
@@ -5546,8 +5547,8 @@ The CC variables have a mean of zero. Their correlation structure is given in th
 \]
 and
 \[{\mathbb{C}\operatorname{or}}(\eta_j, \eta_k)= {\mathbb{C}\operatorname{or}}(\psi_j, \psi_k)=\begin{cases}
-1 &\mbox{ if } j=k\\
-0 &\mbox{otherwise}
+1 &\text{ if } j=k\\
+0 &\text{otherwise}
 \end{cases}
 \]
 \end{proposition}
@@ -5574,7 +5575,7 @@ Let's make the following assumptions:
 \end{enumerate}
 
 The first assumption means that
-\[\mathbf S_{xx}=\frac{1}{n}\mathbf X^\top \mathbf X\quad \mbox{and}\quad \mathbf S_{xy}=\frac{1}{n}\mathbf X^\top \mathbf y,\] and the second means that \((\mathbf X^\top \mathbf X)^{-1}\) exists.
+\[\mathbf S_{xx}=\frac{1}{n}\mathbf X^\top \mathbf X\quad \text{and}\quad \mathbf S_{xy}=\frac{1}{n}\mathbf X^\top \mathbf y,\] and the second means that \((\mathbf X^\top \mathbf X)^{-1}\) exists.
 
 Since \(q=1\), the matrix we decompose in CCA
 \[
@@ -5627,22 +5628,22 @@ Secondly, let's consider the effect of the rotations by an orthogonal matrix. We
 \end{equation}
 In the new coordinates we have
 \[
-\tilde{\mathbf S}_{\mathbf h\mathbf h}={\mathbf T} \mathbf S_{\mathbf x\mathbf x}{\mathbf T}^\top, \qquad \tilde{\mathbf S}_{\mathbf k\mathbf k}={\mathbf R}\mathbf S_{\mathbf y\mathbf y}{\mathbf R}^\top,
-\]
-\[
+\begin{gathered}
+\tilde{\mathbf S}_{\mathbf h\mathbf h}={\mathbf T} \mathbf S_{\mathbf x\mathbf x}{\mathbf T}^\top, \qquad \tilde{\mathbf S}_{\mathbf k\mathbf k}={\mathbf R}\mathbf S_{\mathbf y\mathbf y}{\mathbf R}^\top, \\
 \tilde{\mathbf S}_{\mathbf h\mathbf k}={\mathbf T}\mathbf S_{\mathbf x\mathbf y}{\mathbf R}^\top =
 \tilde{\mathbf S}_{\mathbf k\mathbf h}^\top,
+\end{gathered}
 \]
 where here and below, a tilde above a symbol is used to indicate that the corresponding term is defined in terms of the new \(\mathbf h\), \(\mathbf k\) coordinates, rather
 than the old \(\mathbf x\), \(\mathbf y\) coordinates.
 Due to the fact that \(\mathbf T\) and \(\mathbf R\) are orthogonal,
 \[
+\begin{gathered}
 \tilde{\mathbf S}_{\mathbf h\mathbf h}^{ 1/2}={\mathbf T}\mathbf S_{\mathbf x\mathbf x}^{ 1/2}{\mathbf T}^\top, \qquad
-\tilde{\mathbf S}_{\mathbf h\mathbf h}^{ -1/2}={\mathbf T}\mathbf S_{\mathbf x\mathbf x}^{ -1/2}{\mathbf T}^\top
-\]
-\[
+\tilde{\mathbf S}_{\mathbf h\mathbf h}^{ -1/2}={\mathbf T}\mathbf S_{\mathbf x\mathbf x}^{ -1/2}{\mathbf T}^\top, \\
 \tilde{\mathbf S}_{\mathbf k\mathbf k}^{ 1/2}={\mathbf R}\mathbf S_{\mathbf y\mathbf y}^{ 1/2}{\mathbf R}^\top \qquad \text{and} \qquad
 \tilde{\mathbf S}_{\mathbf k\mathbf k}^{ -1/2}={\mathbf R}\mathbf S_{\mathbf y\mathbf y}^{- 1/2}{\mathbf R}^\top.
+\end{gathered}
 \]
 The analogue of \eqref{eq:Axy} in the new coordinates is given by
 \begin{align*}
@@ -6331,8 +6332,8 @@ In other words, we are trying to create a spatial representation of the data, \(
 
 If we define the errors in terms of a square distance, then we can write the goal of MDS as the following optimization problem:
 \begin{align}
-\mbox{Find} \quad& \mathbf y_1, \ldots, \mathbf y_n \in \mathbb{R}^r\\
-\mbox{to minimize} \quad &\sum_{i=1}^n \sum_{j=1}^n (d_{ij} - d(\mathbf y_i, \mathbf y_j))^2.\label{eq:mdsopt}
+\text{Find} \quad& \mathbf y_1, \ldots, \mathbf y_n \in \mathbb{R}^r\\
+\text{to minimize} \quad &\sum_{i=1}^n \sum_{j=1}^n (d_{ij} - d(\mathbf y_i, \mathbf y_j))^2.\label{eq:mdsopt}
 \end{align}
 
 As an illustrative example, consider the location of some of England's cities.
@@ -6514,10 +6515,10 @@ These results say that if \(\mathbf D\) is a Euclidean distance matrix (which we
 
 Consider the five points in \(\mathbb{R}^2\):
 \[
-\mathbf x_1=(0,0)^\top,  \mathbf x_2 =(1,0)^\top, \quad \mathbf x_3 =(0,1)^\top
-\]
-\[
+\begin{gathered}
+\mathbf x_1=(0,0)^\top,  \mathbf x_2 =(1,0)^\top, \quad \mathbf x_3 =(0,1)^\top, \\
 \mathbf x_4 =(-1,0)^\top \quad \text{and} \quad \mathbf x_5=(0,-1)^\top.
+\end{gathered}
 \]
 
 The resulting distance matrix is
@@ -6828,7 +6829,7 @@ Theorem \ref{thm:five1} tells us that if the centred inner-product matrix
 Classical MDS (sometimes also called Principal Coordinate Analysis (PCoA)) tries to find a set of points that has approximately the same inner-product matrix, i.e., the same similarities, as the original data, but typically with the points in a low dimensional space. So we want to find \(\mathbf z_1, \ldots, \mathbf z_n \in \mathbb{R}^r\) (where typically \(r=2\)) which have inner-product close to \(\mathbf B\).
 
 As we are choosing the points \(\mathbf z_i\), we can choose them so that they have sample mean of \({\boldsymbol 0}\). Then the corresponding inner product matrix is
-\[\mathbf B_\mathbf z= \mathbf Z\mathbf Z^\top \qquad \mbox{ where } \qquad \mathbf Z= 
+\[\mathbf B_\mathbf z= \mathbf Z\mathbf Z^\top \qquad \text{ where } \qquad \mathbf Z= 
 \begin{pmatrix} - & \mathbf z_1^\top &-\\
  - & \mathbf z_2^\top& -\\
  \vdots & \vdots & \vdots\\
@@ -6845,7 +6846,7 @@ Note that if \(\mathbf Z\) is \(n \times r\) then \(\mathbf Z\mathbf Z^\top\) is
 where
 \[\mathbf U_r = \begin{pmatrix} |&\ldots &|\\
 \mathbf u_1 &\ldots & \mathbf u_r\\
-|&\ldots &|\end{pmatrix} \quad\mbox{ and }\quad \boldsymbol \Lambda_r = \operatorname{diag}(\lambda_1, \ldots, \lambda_r)\]
+|&\ldots &|\end{pmatrix} \quad\text{ and }\quad \boldsymbol \Lambda_r = \operatorname{diag}(\lambda_1, \ldots, \lambda_r)\]
 are the truncated eigenvector and eigenvalue matrices (with the eigenvalues in decreasing order). If \(\mathbf B\) has some negative eigenvalues, \(\mathbf B_r\) is still the best approximation among positive semi-definite matrices of the form \(\mathbf Z\mathbf Z^\top\), provided \(\lambda_r>0\).
 If we let
 \[\mathbf Z= \mathbf U_r \boldsymbol \Lambda_r^{\frac{1}{2}}\]
@@ -7486,7 +7487,7 @@ Read the description of more advanced methods \href{https://colah.github.io/post
     b_{ij}=a_{ij}-\bar{a}_{i+}-\bar{a}_{+j}+\bar{a}_{++},  \qquad i,j=1, \ldots , n,
     \]
     where\\
-    \[\bar{a}_{i+}= \frac{1}{n} \sum_{j=1}^n a_{ij}, \quad \bar{a}_{+j}=\frac{1}{n} \sum_{i=1}^n a_{ij}, \quad\mbox{and} \quad\bar{a}_{++} = \frac{1}{n^2} \sum_{i,j=1}^n a_{ij}.\]
+    \[\bar{a}_{i+}= \frac{1}{n} \sum_{j=1}^n a_{ij}, \quad \bar{a}_{+j}=\frac{1}{n} \sum_{i=1}^n a_{ij}, \quad\text{and} \quad\bar{a}_{++} = \frac{1}{n^2} \sum_{i,j=1}^n a_{ij}.\]
   \item
     Assume that \(\mathbf B\) is positive semi-definite with \(k\) strictly positive eigenvalues and let
     \[
@@ -7650,8 +7651,8 @@ enclose 66\% and 95\% of the data.
 \subsection{Transformations}\label{transformations}
 
 \begin{proposition}
-\protect\hypertarget{prp:six2}{}\label{prp:six2}If \(\mathbf x\sim N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\) then if \[\mathbf y= \mathbf A\mathbf x+ \mathbf c, \mbox{ where } \mathbf A\in \mathbb{R}^{q \times p} \mbox{ and }\mathbf c\in \mathbb{R}^q
-  \mbox{ are constant},\] then
+\protect\hypertarget{prp:six2}{}\label{prp:six2}If \(\mathbf x\sim N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\) then if \[\mathbf y= \mathbf A\mathbf x+ \mathbf c, \text{ where } \mathbf A\in \mathbb{R}^{q \times p} \text{ and }\mathbf c\in \mathbb{R}^q
+  \text{ are constant},\] then
 \[\mathbf y\sim N_q(\mathbf A{\boldsymbol{\mu}}+ \mathbf c, \mathbf A\boldsymbol{\Sigma}\mathbf A^\top).\]
 \end{proposition}
 
@@ -7671,7 +7672,7 @@ This implies that a linear transformation of a MVN random variable is also MVN. 
 
 \begin{proof}
 Apply Proposition \ref{prp:six2} with \(\mathbf A= \boldsymbol{\Sigma}^{1/2}\) and \(\mathbf c= {\boldsymbol{\mu}}\). Therefore
-\[{\mathbb{E}}(\mathbf y) = \boldsymbol{\Sigma}^{1/2} {\boldsymbol 0}_p + {\boldsymbol{\mu}}= {\boldsymbol{\mu}}\quad \mbox{and}\quad {\mathbb{V}\operatorname{ar}}(\mathbf y) = \boldsymbol{\Sigma}^{1/2} \mathbf I_p \boldsymbol{\Sigma}^{1/2} = \boldsymbol{\Sigma}.\]
+\[{\mathbb{E}}(\mathbf y) = \boldsymbol{\Sigma}^{1/2} {\boldsymbol 0}_p + {\boldsymbol{\mu}}= {\boldsymbol{\mu}}\quad \text{and}\quad {\mathbb{V}\operatorname{ar}}(\mathbf y) = \boldsymbol{\Sigma}^{1/2} \mathbf I_p \boldsymbol{\Sigma}^{1/2} = \boldsymbol{\Sigma}.\]
 \end{proof}
 
 The second corollary says that any MVN random variable can be transformed into standard form.
@@ -7717,8 +7718,8 @@ Proposition \ref{prp:six4} means that zero correlation implies independence for 
 
 \textbf{Note:} It is important that \(\mathbf x\) and \(\mathbf y\) are \textbf{jointly} multivariate normal. For example, suppose \(x \sim N(0, 1)\). Let
 \[z=\begin{cases}
-1 \mbox{ with probability } \frac{1}{2}\\
--1 \mbox{ otherwise}
+1 \text{ with probability } \frac{1}{2}\\
+-1 \text{ otherwise}
 \end{cases}
 \]
 with \(z\) independent of \(x\), and let \(y=zx\). Then clearly \(y\) is also a normal random variable: \(y \sim N(0,1)\). In addition, note that
@@ -7908,9 +7909,9 @@ Applying Proposition \ref{prp:six8} with \(\mathbf A= \mathbf a^\top\), we see \
 
 If we let \(z_i \sim N(0,1)\), and \(\sigma = (\mathbf a^\top \boldsymbol{\Sigma}\mathbf a)^\frac{1}{2}\), then \(\sigma z_i \sim N(0, \mathbf a^\top \boldsymbol{\Sigma}\mathbf a)\). Thus
 \begin{align*}
-\sum_{i=1}^n \sigma^2 z_i^2 &\sim W_1(\mathbf a^\top \boldsymbol{\Sigma}\mathbf a, n) \quad \mbox{by the definition of the Wishart distribution}\\
+\sum_{i=1}^n \sigma^2 z_i^2 &\sim W_1(\mathbf a^\top \boldsymbol{\Sigma}\mathbf a, n) \quad \text{by the definition of the Wishart distribution}\\
  &= \sigma^2 \sum_{i=1}^n z_i^2 \\
-&\sim (\mathbf a^\top \boldsymbol{\Sigma}\mathbf a)\chi^2_n \quad \mbox{by the definition of} \chi^2.
+&\sim (\mathbf a^\top \boldsymbol{\Sigma}\mathbf a)\chi^2_n \quad \text{by the definition of} \chi^2.
 \end{align*}
 
 \end{proof}
@@ -8010,7 +8011,7 @@ Then to prove the general case with covariance matrix \(\boldsymbol{\Sigma}\), n
 Thus
 \begin{align*}
 \mathbf X^\top \mathbf P\mathbf X&= \boldsymbol{\Sigma}^{1/2} \mathbf Z^\top\mathbf P\mathbf Z\boldsymbol{\Sigma}^{1/2}\\
-&\sim \boldsymbol{\Sigma}^{1/2} W_p(\mathbf I_p, r) \boldsymbol{\Sigma}^{1/2} \mbox{ by the result above}\\
+&\sim \boldsymbol{\Sigma}^{1/2} W_p(\mathbf I_p, r) \boldsymbol{\Sigma}^{1/2} \text{ by the result above}\\
 &\sim W_p(\boldsymbol{\Sigma}, r)
 \end{align*}
 where the final line follows by Proposition \ref{prp:six8}. Here,
@@ -8027,8 +8028,8 @@ and so the \(k, l^{th}\) element of the covariance matrix between \(\mathbf y_j\
 {\mathbb{E}}(y_{jk} y_{j'l}) &= {\mathbb{E}}(\sum_{i=1}^n  x_{ik}v_{ji} \sum_{i'=1}^n  x_{i'l}v_{j'i'})\\
 &=\sum_{i=1}^n\sum_{i'=1}^n v_{ji} {\mathbb{E}}(x_{ik}x_{i'l})v_{j'i'}\\
 &=\begin{cases}
-0 &\mbox{ if } k\not = l \mbox{ as } x_{ik} \mbox{ independent of } x_{il} \\
-\sum_{i=1}^n v_{ji} v_{j'i} &\mbox{ if } k=l\mbox{ as }x_{ik} \mbox{ is independent of } x_{i'k} \mbox{ for }i\not=i'.
+0 &\text{ if } k\not = l \text{ as } x_{ik} \text{ independent of } x_{il} \\
+\sum_{i=1}^n v_{ji} v_{j'i} &\text{ if } k=l\text{ as }x_{ik} \text{ is independent of } x_{i'k} \text{ for }i\not=i'.
 \end{cases}\\
 \end{align*}
 
@@ -8036,8 +8037,8 @@ Finally
 \begin{align*}
 \sum_{i=1}^n v_{ji} v_{j'i}&= \mathbf v_j^\top \mathbf v_{j'}\\
 &=\begin{cases}
-1 &\mbox{if } j=j'\\
-0 &\mbox{otherwise}.
+1 &\text{if } j=j'\\
+0 &\text{otherwise}.
 \end{cases}
 \end{align*}
 
@@ -8155,7 +8156,7 @@ Suppose that we have a null hypothesis \(H_0\) represented by a completely speci
   \begin{itemize}
   \tightlist
   \item
-    (Neyman-Pearson) reject \(H_0\) if \(T_{obs}>c\). Here \(c\) is chosen so that \(\mathbb{P}(T\geq c| H_0)=\alpha\) where \(\alpha\) is the \textbf{size} of the test, i.e., \(\mathbb{P}(\mbox{reject } H_0 | H_0 \mbox{ true})=\alpha\).
+    (Neyman-Pearson) reject \(H_0\) if \(T_{obs}>c\). Here \(c\) is chosen so that \(\mathbb{P}(T\geq c| H_0)=\alpha\) where \(\alpha\) is the \textbf{size} of the test, i.e., \(\mathbb{P}(\text{reject } H_0 | H_0 \text{ true})=\alpha\).
   \item
     (Fisherian) compute the p-value \(p=\mathbb{P}(T\geq T_{obs}|H_0)\) and report it. This represents the strength of evidence against \(H_0\).
   \end{itemize}
@@ -8164,11 +8165,11 @@ Suppose that we have a null hypothesis \(H_0\) represented by a completely speci
 \subsection{\texorpdfstring{\(\boldsymbol{\Sigma}\) known}{\textbackslash boldsymbol\{\textbackslash Sigma\} known}}\label{onesampleSigma}
 
 Let \(\mathbf x_1,\ldots,\mathbf x_n\) be a random sample from \(N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\) where
-\({\boldsymbol{\mu}}= (\mu_1,\ldots,\mu_p)^\top\). Suppose we wish to conduct the following hypothesis test \[H_0: {\boldsymbol{\mu}}= \mathbf a\mbox{ vs } H_1: {\boldsymbol{\mu}}\neq \mathbf a\] where \(\mathbf a\) is fixed and pre-specified.
+\({\boldsymbol{\mu}}= (\mu_1,\ldots,\mu_p)^\top\). Suppose we wish to conduct the following hypothesis test \[H_0: {\boldsymbol{\mu}}= \mathbf a\text{ vs } H_1: {\boldsymbol{\mu}}\neq \mathbf a\] where \(\mathbf a\) is fixed and pre-specified.
 Let's first \textbf{assume that \(\boldsymbol{\Sigma}\) is known}. This will result in the multivariate analogue of the z-test.
 
 One approach would be to conduct \(p\) separate univariate z-tests with null hypotheses
-\[H_0: \mu_i = a_i \qquad \text{vs.} \qquad H_1: \mu_i \neq a_i, \quad \mbox{for } i=1,\ldots,p.\]\\
+\[H_0: \mu_i = a_i \qquad \text{vs.} \qquad H_1: \mu_i \neq a_i, \quad \text{for } i=1,\ldots,p.\]\\
 However, this ignores possible correlations between the variables - see the example for a situation in which this can make a difference.
 
 A better approach is to conduct a single (multivariate) hypothesis test using the test statistic
@@ -8267,7 +8268,7 @@ The \(95\)\% confidence region is the interior of an ellipse, centred on \(\bar{
 \subsection{\texorpdfstring{\(\boldsymbol{\Sigma}\) unknown: 1 sample}{\textbackslash boldsymbol\{\textbackslash Sigma\} unknown: 1 sample}}\label{onesample}
 
 In the previous section we considered a hypothesis test of
-\[H_0: {\boldsymbol{\mu}}= \mathbf a\mbox{ vs } H_1: {\boldsymbol{\mu}}\neq \mathbf a\] based on an IID sample from \(N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\) when \(\boldsymbol{\Sigma}\) was \textbf{known}. In reality, we rarely know \(\boldsymbol{\Sigma}\), so we \textbf{replace it with the sample covariance matrix}, \(\mathbf S\). Corollary \ref{cor:csix6} tells us that the distribution is then \(F_{p,n-p}\) rather than \(\chi^2_p\) as was the case when \(\boldsymbol{\Sigma}\) was known.
+\[H_0: {\boldsymbol{\mu}}= \mathbf a\text{ vs } H_1: {\boldsymbol{\mu}}\neq \mathbf a\] based on an IID sample from \(N_p({\boldsymbol{\mu}},\boldsymbol{\Sigma})\) when \(\boldsymbol{\Sigma}\) was \textbf{known}. In reality, we rarely know \(\boldsymbol{\Sigma}\), so we \textbf{replace it with the sample covariance matrix}, \(\mathbf S\). Corollary \ref{cor:csix6} tells us that the distribution is then \(F_{p,n-p}\) rather than \(\chi^2_p\) as was the case when \(\boldsymbol{\Sigma}\) was known.
 
 More specifically, we use the test statistic:
 \[\gamma^2 = \frac{n-p}{p} (\bar{\mathbf x}-\mathbf a)^\top \mathbf S^{-1} (\bar{\mathbf x}-\mathbf a),\]
@@ -8398,7 +8399,7 @@ Suppose now we have data from two populations \(\mathbf x_1, \ldots, \mathbf x_n
 
 If \(m=n\) and there exists some experimental link between \(\mathbf x_i\) and \(\mathbf y_i\) then we can look at the differences \(\mathbf z_i = \mathbf y_i - \mathbf x_i\) for \(i=1,\ldots,n\). For example, \(\mathbf x_i\) and \(\mathbf y_i\) could be vectors of pre-treatment and post-treatment measurements, respectively, of the same variables. The crucial assumption is that the differences \(\mathbf z_i\) are IID \(N_p({\boldsymbol{\mu}}, \boldsymbol{\Sigma})\). To examine the null hypothesis of no difference between the means we would test
 
-\[H_0: {\boldsymbol{\mu}}={\mathbf 0}_p \mbox{ vs } H_1: {\boldsymbol{\mu}}\neq {\mathbf 0}_p.\]
+\[H_0: {\boldsymbol{\mu}}={\mathbf 0}_p \text{ vs } H_1: {\boldsymbol{\mu}}\neq {\mathbf 0}_p.\]
 
 We then base our inference on \(\bar{\mathbf z} = \frac{1}{n} \sum_{i=1}^n \mathbf z_i = \bar{\mathbf y} - \bar{\mathbf x}\), and proceed exactly as in the 1 sample case, using the test in Section \ref{onesampleSigma} if \(\boldsymbol{\Sigma}\) is known, or else the test in Section \ref{onesample} with \(\mathbf S= \frac{1}{n} \sum_{i=1}^n (\mathbf z_i - \bar{\mathbf z})(\mathbf z_i - \bar{\mathbf z})^\top\).
 
@@ -9165,7 +9166,7 @@ We can find these values in R as follows:
 \end{Highlighting}
 \end{Shaded}
 
-The sample ML discriminant rule allocates a new observation \(\mathbf x= (x_1, x_2)^\top\) to \(\Pi_{\mbox{setosa}}\) if and only if
+The sample ML discriminant rule allocates a new observation \(\mathbf x= (x_1, x_2)^\top\) to \(\Pi_{\text{setosa}}\) if and only if
 \[ \hat{\mathbf a}^\top (\mathbf x- \hat{\mathbf h}) = \begin{pmatrix}-10.235&11.64 \\\end{pmatrix} \begin{pmatrix} x_1 - 5.797 \\ x_2 - 3.201 \end{pmatrix} > 0.\]
 
 If we draw on the line defined by
@@ -9473,8 +9474,8 @@ How do we solve the optimization problem \eqref{eq:ldaFisheropt} and find the op
 Firstly, note that an equivalent optimization problem is
 
 \begin{align*}
-\mbox{Maximize } &\mathbf a^\top \mathbf B\mathbf a\\
- \mbox{ subject to } &\mathbf a^\top \mathbf W\mathbf a=1
+\text{Maximize } &\mathbf a^\top \mathbf B\mathbf a\\
+ \text{ subject to } &\mathbf a^\top \mathbf W\mathbf a=1
 \end{align*}
 
 as we can rescale \(\mathbf a\) without changing the objective \eqref{eq:ldaFisheropt}. This looks a lot like the optimization problems we saw in the chapters on PCA and CCA.
@@ -9482,8 +9483,8 @@ as we can rescale \(\mathbf a\) without changing the objective \eqref{eq:ldaFish
 To solve this, note that if we write \(\mathbf b=\mathbf W^{\frac{1}{2}}\mathbf a\) then the optimization problem becomes
 
 \begin{align*}
-\mbox{Maximize } &\mathbf b^\top \mathbf W^{-\frac{1}{2}}\mathbf B\mathbf W^{-\frac{1}{2}}\mathbf b\\
- \mbox{ subject to } &\mathbf b^\top \mathbf b=1.
+\text{Maximize } &\mathbf b^\top \mathbf W^{-\frac{1}{2}}\mathbf B\mathbf W^{-\frac{1}{2}}\mathbf b\\
+ \text{ subject to } &\mathbf b^\top \mathbf b=1.
 \end{align*}
 Proposition \ref{prp:two8} tells us that the maximum is obtained when \(\mathbf b=\mathbf v_1\), where \(\mathbf v_1\) is the eigenvector of \(\mathbf W^{-\frac{1}{2}}\mathbf B\mathbf W^{-\frac{1}{2}}\) corresponding to the largest eigenvalue of \(\mathbf W^{-\frac{1}{2}}\mathbf B\mathbf W^{-\frac{1}{2}}\), \(\lambda_1\) say.
 
@@ -9668,8 +9669,8 @@ For \(g > 2\), the sample ML rule and Fisher's linear rule will not, in general,
 There is also a link between LDA and linear regression when there are only two groups. If we let
 
 \[
-y_i = \begin{cases} 1 &\mbox{ if }i \mbox{ is from } \Pi_1\\
--1 &\mbox{ otherwise}
+y_i = \begin{cases} 1 &\text{ if }i \text{ is from } \Pi_1\\
+-1 &\text{ otherwise}
 \end{cases}
 \]
 
@@ -9928,7 +9929,7 @@ In this task we check what the \texttt{lda} command does (see the note at the st
   Prove that \(\mathbf W^{-1}\mathbf B\) and \(\mathbf W^{-\frac{1}{2}}\mathbf B\mathbf W^{-\frac{1}{2}}\) have the same eigenvalues and find an expression relating their eigenvectors.
 \item
   Prove Proposition \ref{prp:ldaconvex}. Note that region \(\mathcal{R}\) is convex and connected if for \(\mathbf x_1, \mathbf x_2 \in \mathcal{R}\) we have
-  \[\lambda \mathbf x_1+(1-\lambda) \mathbf x_2 \in \mathcal{R} \mbox{ for all } \lambda \in [0,1].\]
+  \[\lambda \mathbf x_1+(1-\lambda) \mathbf x_2 \in \mathcal{R} \text{ for all } \lambda \in [0,1].\]
 \end{enumerate}
 
 \begin{enumerate}
@@ -10262,8 +10263,8 @@ Suppose observation \(i\), \(\mathbf x_i\), gets classified to cluster \(\hat{\m
 Then consider the encoder \(\boldsymbol \delta\) that is the same as \(\hat{\boldsymbol \delta}\), but which moves \(\mathbf x_i\) from \(\hat{\mathcal{C}}_j\) to \(\hat{\mathcal{C}}_k\).
 
 \[\delta(i') =\begin{cases}
-\hat{\delta}(i') &\mbox{ for } i' \not = i\\
- k & \mbox{ for } i' = i
+\hat{\delta}(i') &\text{ for } i' \not = i\\
+ k & \text{ for } i' = i
 \end{cases}\]
 
 Then the likelihood of \(\boldsymbol \delta\) is
@@ -10953,10 +10954,10 @@ where \(\hat{\mathbf y}\in \mathcal{C}(\mathbf X)\) and \(\mathbf v\in \mathcal{
 \[\hat{\mathbf y}=\arg \min_{\mathbf y' \in \mathcal{C}(\mathbf X)}||\mathbf y- \mathbf y'||.\]
 
 Now because \(\mathbf y-\hat{\mathbf y}\in \mathcal{C}(\mathbf X)^\perp\), we must have
-\[\mathbf z^\top(\mathbf y-\hat{\mathbf y})=0 \mbox{ for all } \mathbf z\in \mathcal{C}(\mathbf X).\]
+\[\mathbf z^\top(\mathbf y-\hat{\mathbf y})=0 \text{ for all } \mathbf z\in \mathcal{C}(\mathbf X).\]
 Any \(\mathbf z\in \mathcal{C}(\mathbf X)\) can be written as \(\mathbf z= \mathbf X\boldsymbol \alpha\) for some \(\boldsymbol \alpha\in \mathbb{R}^p\), and similarly there must be a \(\hat{\boldsymbol \beta}\in \mathbb{R}^p\) such that \(\hat{\mathbf y}=\mathbf X\hat{\boldsymbol \beta}\), which gives that
 
-\[{\boldsymbol \alpha}^\top\mathbf X^\top (\mathbf y-\mathbf X\hat{\boldsymbol \beta})=0 \mbox{ for all } \boldsymbol \alpha\in \mathbb{R}^p.\]
+\[{\boldsymbol \alpha}^\top\mathbf X^\top (\mathbf y-\mathbf X\hat{\boldsymbol \beta})=0 \text{ for all } \boldsymbol \alpha\in \mathbb{R}^p.\]
 
 Taking \(\boldsymbol \alpha= \mathbf e_i\), the standard basis, for \(i=1, \ldots, p\), gives that
 
@@ -11162,8 +11163,8 @@ To choose the number of components to retain, we can use cross-validation. This 
 ## VALIDATION: RMSEP
 ## Cross-validated using 10 random segments.
 ##        (Intercept)  1 comps  2 comps  3 comps
-## CV          0.8308   0.5439   0.3907   0.3200
-## adjCV       0.8308   0.5435   0.3902   0.3194
+## CV          0.8308   0.5448   0.3917   0.3189
+## adjCV       0.8308   0.5444   0.3913   0.3185
 ## 
 ## TRAINING: % variance explained
 ##               1 comps  2 comps  3 comps
@@ -11286,7 +11287,7 @@ The value of lambda that minimizes the prediction error can be found by
 \end{Shaded}
 
 \begin{verbatim}
-## [1] 0.0001258925
+## [1] 0.0007943282
 \end{verbatim}
 
 and the largest value of lambda that gives a prediction error within one standard error of the minimum can be found using:
@@ -11298,7 +11299,7 @@ and the largest value of lambda that gives a prediction error within one standar
 \end{Shaded}
 
 \begin{verbatim}
-## [1] 0.02511886
+## [1] 0.01584893
 \end{verbatim}
 
 \section{Multi-output Linear Model}\label{multi-output-linear-model}
@@ -11354,10 +11355,10 @@ This is a vector subspace of \(M_{n,q}\). As before, we can see that
 In other words, we want to find the orthogonal projection of \(\mathbf Y\) onto \(\mathcal{C}_q(\mathbf X)\). Let \(\hat{\mathbf Y} = \arg \min_{\mathbf Y' \in \mathcal{C}_q(\mathbf X)} ||\mathbf Y- \mathbf Y'||_F^2\) be the orthogonal projection, and let \(\hat{\mathbf B}\in \mathbb{R}^{p \times q}\) be the matrix such that \(\hat{\mathbf Y}=\mathbf X\hat{\mathbf B}\). Then
 \[\mathbf Y-\hat{\mathbf Y} \in \mathcal{C}_q(\mathbf X)^\perp\]
 and so
-\[\langle \mathbf Z, \mathbf Y-\hat{\mathbf Y}\rangle_F=0 \quad \mbox{ for all}\quad \mathbf Z\in \mathcal{C}_q(\mathbf X).\]
+\[\langle \mathbf Z, \mathbf Y-\hat{\mathbf Y}\rangle_F=0 \quad \text{ for all}\quad \mathbf Z\in \mathcal{C}_q(\mathbf X).\]
 Writing \(\mathbf Z= \mathbf X\mathbf A\) for some \(\mathbf A\in M_{p,q}\) we can see we must have
 
-\[\operatorname{tr}(\mathbf A^\top \mathbf X^\top(\mathbf Y-\mathbf X\hat{\mathbf B}))=0 \quad \mbox{ for all}\quad \mathbf A\in M_{p,q}.\]
+\[\operatorname{tr}(\mathbf A^\top \mathbf X^\top(\mathbf Y-\mathbf X\hat{\mathbf B}))=0 \quad \text{ for all}\quad \mathbf A\in M_{p,q}.\]
 
 Setting \(\mathbf A=\mathbf e_{ij}\), the standard basis for \(M_{p,q}\) (ie the \(p\times q\) matrix that is all zeros except for the \(ij\) entry which is \(1\)), for \(i=1,\ldots, p\) and \(j=1, \ldots,q\) we get that
 \[\mathbf X^\top(\mathbf Y-\mathbf X\hat{\mathbf B})={\boldsymbol 0}_{p,q}.\]

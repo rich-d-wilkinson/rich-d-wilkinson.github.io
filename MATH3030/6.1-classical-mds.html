@@ -478,10 +478,10 @@ This illustrates why we call <span class="math inline">\(\mathbf B\)</span> the 
 <div class="example">
 <p><span id="exm:mds-hand" class="example"><strong>Example 6.1  (Classical MDS by hand) </strong></span>Consider the five points in <span class="math inline">\(\mathbb{R}^2\)</span>:
 <span class="math display">\[
-\mathbf x_1=(0,0)^\top,  \mathbf x_2 =(1,0)^\top, \quad \mathbf x_3 =(0,1)^\top
-\]</span>
-<span class="math display">\[
+\begin{gathered}
+\mathbf x_1=(0,0)^\top,  \mathbf x_2 =(1,0)^\top, \quad \mathbf x_3 =(0,1)^\top, \\
 \mathbf x_4 =(-1,0)^\top \quad \text{and} \quad \mathbf x_5=(0,-1)^\top.
+\end{gathered}
 \]</span></p>
 <p>The resulting distance matrix is
 <span class="math display">\[
@@ -675,7 +675,7 @@ This is a distance matrix, but is it a <em>Euclidean</em> distance matrix? I.e.,
 <span class="math inline">\(\mathbf B\)</span> is positive semi-definite with rank <span class="math inline">\(k\)</span>, then we can find a set of <span class="math inline">\(n\)</span> points <span class="math inline">\(\mathbf x_1,\ldots, \mathbf x_n \in \mathbb{R}^k\)</span> that have distance matrix <span class="math inline">\(\mathbf D\)</span>. However, if <span class="math inline">\(k\)</span> is large this may not be much use to us. The most common motivation for doing MDS is in order to find a way to visualise a dataset and to understand its structure. Thus, we are usually only interested in finding a set of points in <span class="math inline">\(\mathbb{R}^2\)</span> or <span class="math inline">\(\mathbb{R}^3\)</span> that have a distance matrix approximately equal to <span class="math inline">\(\mathbf D\)</span> so that we can visualize the points and look for patterns.</p>
 <p>Classical MDS (sometimes also called Principal Coordinate Analysis (PCoA)<!--or Torgerson Scaling-->) tries to find a set of points that has approximately the same inner-product matrix, i.e., the same similarities, as the original data, but typically with the points in a low dimensional space. So we want to find <span class="math inline">\(\mathbf z_1, \ldots, \mathbf z_n \in \mathbb{R}^r\)</span> (where typically <span class="math inline">\(r=2\)</span>) which have inner-product close to <span class="math inline">\(\mathbf B\)</span>.</p>
 <p>As we are choosing the points <span class="math inline">\(\mathbf z_i\)</span>, we can choose them so that they have sample mean of <span class="math inline">\({\boldsymbol 0}\)</span>. Then the corresponding inner product matrix is
-<span class="math display">\[\mathbf B_\mathbf z= \mathbf Z\mathbf Z^\top \qquad \mbox{ where } \qquad \mathbf Z=
+<span class="math display">\[\mathbf B_\mathbf z= \mathbf Z\mathbf Z^\top \qquad \text{ where } \qquad \mathbf Z=
 \begin{pmatrix} - &amp; \mathbf z_1^\top &amp;-\\
 - &amp; \mathbf z_2^\top&amp; -\\
 \vdots &amp; \vdots &amp; \vdots\\
@@ -689,7 +689,7 @@ This is a distance matrix, but is it a <em>Euclidean</em> distance matrix? I.e.,
 where
 <span class="math display">\[\mathbf U_r = \begin{pmatrix} |&amp;\ldots &amp;|\\
 \mathbf u_1 &amp;\ldots &amp; \mathbf u_r\\
-|&amp;\ldots &amp;|\end{pmatrix} \quad\mbox{ and }\quad \boldsymbol \Lambda_r = \operatorname{diag}(\lambda_1, \ldots, \lambda_r)\]</span>
+|&amp;\ldots &amp;|\end{pmatrix} \quad\text{ and }\quad \boldsymbol \Lambda_r = \operatorname{diag}(\lambda_1, \ldots, \lambda_r)\]</span>
 are the truncated eigenvector and eigenvalue matrices (with the eigenvalues in decreasing order). If <span class="math inline">\(\mathbf B\)</span> has some negative eigenvalues, <span class="math inline">\(\mathbf B_r\)</span> is still the best approximation among positive semi-definite matrices of the form <span class="math inline">\(\mathbf Z\mathbf Z^\top\)</span>, provided <span class="math inline">\(\lambda_r&gt;0\)</span>.
 If we let
 <span class="math display">\[\mathbf Z= \mathbf U_r \boldsymbol \Lambda_r^{\frac{1}{2}}\]</span>

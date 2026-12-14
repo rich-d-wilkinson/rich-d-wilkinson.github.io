@@ -413,7 +413,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>For example, suppose <span class="math inline">\(\mathbf x\in\mathbb{R}^n\)</span> is a random variable with <span class="math inline">\({\mathbb{C}\operatorname{ov}}(\mathbf x)=\boldsymbol{\Sigma}\)</span> (an <span class="math inline">\(n \times n\)</span> matrix), then can we find a projection of <span class="math inline">\(\mathbf x\)</span> that has either maximum or minimum variance? I.e., can we find <span class="math inline">\(\mathbf a\)</span> such that <span class="math display">\[{\mathbb{V}\operatorname{ar}}(\mathbf a^\top\mathbf x)=\mathbf a^\top \boldsymbol{\Sigma}\mathbf a\]</span> is maximized or minimized?
 To make the question interesting we need to constrain the length of <span class="math inline">\(\mathbf a\)</span> so let’s assume that <span class="math inline">\(||\mathbf a||_2 = \sqrt{\mathbf a^\top \mathbf a}=1\)</span>, otherwise we could just take <span class="math inline">\(\mathbf a={\boldsymbol 0}\)</span> to obtain a projection with variance zero. So we want to solve the optimization problems involving the quadratic form <span class="math inline">\(\mathbf a^\top \boldsymbol{\Sigma}\mathbf a\)</span>:</p>
 <p><span class="math display" id="eq:eigenopt">\[\begin{equation}
-\max_{\mathbf a: \;\mathbf a^\top \mathbf a=1}\mathbf a^\top \boldsymbol{\Sigma}\mathbf a, \quad \mbox{and}\quad
+\max_{\mathbf a: \;\mathbf a^\top \mathbf a=1}\mathbf a^\top \boldsymbol{\Sigma}\mathbf a, \quad \text{and}\quad
 \min_{\mathbf a: \;\mathbf a^\top \mathbf a=1}\mathbf a^\top \boldsymbol{\Sigma}\mathbf a.
 \tag{3.2}
 \end{equation}\]</span></p>
@@ -439,7 +439,7 @@ where the minimum occurs at <span class="math inline">\(\mathbf a= \pm \mathbf v
 </div>
 <p>Note that <span class="math display">\[\frac{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a}{\mathbf a^\top\mathbf a}=\frac{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a}{||\mathbf a||^2} = (\frac{\mathbf a}{||\mathbf a||})^\top \boldsymbol{\Sigma}(\frac{\mathbf a}{||\mathbf a||})\]</span>
 and so another way to write the maximization problems <a href="3.4-svdopt.html#eq:eigenopt">(3.2)</a> is as unconstrained optimization problems:</p>
-<p><span class="math display">\[\max_{\mathbf a\neq{\boldsymbol 0}}\frac{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a}{\mathbf a^\top\mathbf a}\quad \mbox{ and } \quad \min_{\mathbf a\neq{\boldsymbol 0}}\frac{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a}{\mathbf a^\top\mathbf a}.\]</span></p>
+<p><span class="math display">\[\max_{\mathbf a\neq{\boldsymbol 0}}\frac{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a}{\mathbf a^\top\mathbf a}\quad \text{ and } \quad \min_{\mathbf a\neq{\boldsymbol 0}}\frac{\mathbf a^\top \boldsymbol{\Sigma}\mathbf a}{\mathbf a^\top\mathbf a}.\]</span></p>
 <p>We obtain a similar result for non-square matrices using the singular value decomposition.</p>
 <div class="proposition">
 <p><span id="prp:svdmax1" class="proposition"><strong>Proposition 3.8  </strong></span>For any matrix <span class="math inline">\(\mathbf A\)</span>

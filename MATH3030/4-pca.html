@@ -483,8 +483,8 @@ then the new derived variable is
 <p>If <span class="math inline">\(\dim(\mathbf y)=r&lt;p=\dim(\mathbf x)\)</span> then we have reduced the dimension of the data. If <span class="math inline">\(\mathbf y\)</span> tells us all we need to know about the data, then we can work (plot, analyse, model) with <span class="math inline">\(\mathbf y\)</span> instead of <span class="math inline">\(\mathbf x\)</span>. If <span class="math inline">\(r\ll p\)</span> this can make working with the data significantly easier, as we can more easily visualise and understand low dimensional problems.</p>
 <p>We will study a variety of methods for choosing <span class="math inline">\(\mathbf U\)</span>. The methods can all be expressed as constrained optimization problems:</p>
 <p><span class="math display" id="eq:dimredopt">\[\begin{align}
-\mbox{minimize} f_{\mathbf X}(\mathbf U) \tag{4.1} \\
-\mbox{ subject to } \mathbf U\in \mathcal{U}
+\text{minimize} f_{\mathbf X}(\mathbf U) \tag{4.1} \\
+\text{ subject to } \mathbf U\in \mathcal{U}
 \end{align}\]</span></p>
 <p>The objective <span class="math inline">\(f_{\mathbf X}(\mathbf U)\)</span> varies between methods: principal component analysis (PCA) maximizes variance or minimizes reconstruction error; canonical correlation analysis (CCA) maximizes correlation; multidimensional scaling (MDS) maximizes spread etc.</p>
 <p>The constraint on the search space <span class="math inline">\(\mathcal{U}\)</span>, is usually that <span class="math inline">\(\mathbf U\)</span> must be (partially) orthogonal, but in other methods other constraints are used</p>

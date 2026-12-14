@@ -465,9 +465,9 @@ where <span class="math inline">\(\mathbf y_i = \mathbf A\mathbf x_i \sim N_q({\
 <p><span id="unlabeled-div-32" class="proof"><em>Proof</em>. </span>Applying Proposition <a href="7.2-the-wishart-distribution.html#prp:six8">7.7</a> with <span class="math inline">\(\mathbf A= \mathbf a^\top\)</span>, we see <span class="math inline">\(\mathbf a^\top \mathbf M\mathbf a\sim W_1( \mathbf a^\top \boldsymbol{\Sigma}\mathbf a, n)\)</span>.</p>
 <p>If we let <span class="math inline">\(z_i \sim N(0,1)\)</span>, and <span class="math inline">\(\sigma = (\mathbf a^\top \boldsymbol{\Sigma}\mathbf a)^\frac{1}{2}\)</span>, then <span class="math inline">\(\sigma z_i \sim N(0, \mathbf a^\top \boldsymbol{\Sigma}\mathbf a)\)</span>. Thus
 <span class="math display">\[\begin{align*}
-\sum_{i=1}^n \sigma^2 z_i^2 &amp;\sim W_1(\mathbf a^\top \boldsymbol{\Sigma}\mathbf a, n) \quad \mbox{by the definition of the Wishart distribution}\\
+\sum_{i=1}^n \sigma^2 z_i^2 &amp;\sim W_1(\mathbf a^\top \boldsymbol{\Sigma}\mathbf a, n) \quad \text{by the definition of the Wishart distribution}\\
 &amp;= \sigma^2 \sum_{i=1}^n z_i^2 \\
-&amp;\sim (\mathbf a^\top \boldsymbol{\Sigma}\mathbf a)\chi^2_n \quad \mbox{by the definition of} \chi^2.
+&amp;\sim (\mathbf a^\top \boldsymbol{\Sigma}\mathbf a)\chi^2_n \quad \text{by the definition of} \chi^2.
 \end{align*}\]</span></p>
 <!--But $W_1(1,n)$ is equal in distribution to $\sum_{i=1}^n z_i^2$ where the , and so has $\chi_n^2$ distribution.  Moreover,  using Proposition \@ref(prp:six8)  with $p=q=1$ and $A=\sigma$, it is seen that $W_1(\sigma^2,n)$ is equal in distribution to $\sigma^2 \chi_n^2$. -->
 </div>
@@ -563,7 +563,7 @@ definition of the Wishart distribution that <a href="7.2-the-wishart-distributio
 <p>Thus
 <span class="math display">\[\begin{align*}
 \mathbf X^\top \mathbf P\mathbf X&amp;= \boldsymbol{\Sigma}^{1/2} \mathbf Z^\top\mathbf P\mathbf Z\boldsymbol{\Sigma}^{1/2}\\
-&amp;\sim \boldsymbol{\Sigma}^{1/2} W_p(\mathbf I_p, r) \boldsymbol{\Sigma}^{1/2} \mbox{ by the result above}\\
+&amp;\sim \boldsymbol{\Sigma}^{1/2} W_p(\mathbf I_p, r) \boldsymbol{\Sigma}^{1/2} \text{ by the result above}\\
 &amp;\sim W_p(\boldsymbol{\Sigma}, r)
 \end{align*}\]</span>
 where the final line follows by Proposition <a href="7.2-the-wishart-distribution.html#prp:six8">7.7</a>. Here,
@@ -577,16 +577,16 @@ and so the <span class="math inline">\(k, l^{th}\)</span> element of the covaria
 {\mathbb{E}}(y_{jk} y_{j&#39;l}) &amp;= {\mathbb{E}}(\sum_{i=1}^n  x_{ik}v_{ji} \sum_{i&#39;=1}^n  x_{i&#39;l}v_{j&#39;i&#39;})\\
 &amp;=\sum_{i=1}^n\sum_{i&#39;=1}^n v_{ji} {\mathbb{E}}(x_{ik}x_{i&#39;l})v_{j&#39;i&#39;}\\
 &amp;=\begin{cases}
-0 &amp;\mbox{ if } k\not = l \mbox{ as } x_{ik} \mbox{ independent of } x_{il} \\
-\sum_{i=1}^n v_{ji} v_{j&#39;i} &amp;\mbox{ if } k=l\mbox{ as }x_{ik} \mbox{ is independent of } x_{i&#39;k} \mbox{ for }i\not=i&#39;.
+0 &amp;\text{ if } k\not = l \text{ as } x_{ik} \text{ independent of } x_{il} \\
+\sum_{i=1}^n v_{ji} v_{j&#39;i} &amp;\text{ if } k=l\text{ as }x_{ik} \text{ is independent of } x_{i&#39;k} \text{ for }i\not=i&#39;.
 \end{cases}\\
 \end{align*}\]</span></p>
 <p>Finally
 <span class="math display">\[\begin{align*}
 \sum_{i=1}^n v_{ji} v_{j&#39;i}&amp;= \mathbf v_j^\top \mathbf v_{j&#39;}\\
 &amp;=\begin{cases}
-1 &amp;\mbox{if } j=j&#39;\\
-0 &amp;\mbox{otherwise}.
+1 &amp;\text{if } j=j&#39;\\
+0 &amp;\text{otherwise}.
 \end{cases}
 \end{align*}\]</span></p>
 <p>Thus <span class="math inline">\({\mathbb{C}\operatorname{ov}}(\mathbf y_j, \mathbf y_{j&#39;}) = {\boldsymbol 0}_{p\times p}\)</span> for <span class="math inline">\(j\not = j&#39;\)</span> and <span class="math inline">\({\mathbb{V}\operatorname{ar}}(\mathbf y_j) = \mathbf I_p\)</span>. Thus we have proved the claim once we recall that uncorrelated implies independence for multivariate normal random variables.</p>

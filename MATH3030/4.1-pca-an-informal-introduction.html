@@ -470,10 +470,10 @@ We will need to remember this scaling if we use the SVD of <span class="math inl
 <span class="math display">\[\begin{align*}
 s_{y_2y_1} &amp;=\frac{1}{n}\sum_{i=1}^n \mathbf u_2^\top \mathbf x_i \mathbf x_i^\top \mathbf v_1\\
 &amp;= \mathbf u_2^\top \mathbf S\mathbf v_1\\
-&amp; = \lambda_1 \mathbf u_2^\top \mathbf v_1 \mbox{ as } \mathbf v_1 \mbox{ is an eigenvector of } \mathbf S
+&amp; = \lambda_1 \mathbf u_2^\top \mathbf v_1 \text{ as } \mathbf v_1 \text{ is an eigenvector of } \mathbf S
 \end{align*}\]</span>
 So to make <span class="math inline">\(y_2\)</span> uncorrelated with <span class="math inline">\(y_1\)</span> we have to choose <span class="math inline">\(\mathbf u_2\)</span> to be orthogonal to <span class="math inline">\(\mathbf v_1\)</span>, i.e., <span class="math inline">\(\mathbf u_2^\top \mathbf v_1=0\)</span>. So we choose <span class="math inline">\(\mathbf u_2\)</span> to be the solution to the optimization problem</p>
-<p><span class="math display">\[\max_{\mathbf u} \mathbf u^\top \mathbf S\mathbf u\mbox{ subject to } \mathbf u^\top \mathbf v_1=0.\]</span>
+<p><span class="math display">\[\max_{\mathbf u} \mathbf u^\top \mathbf S\mathbf u\text{ subject to } \mathbf u^\top \mathbf v_1=0.\]</span>
 The solution to this problem is to take <span class="math inline">\(\mathbf u_2 = \mathbf v_2\)</span>, i.e., the second eigenvector of <span class="math inline">\(\mathbf S\)</span> (or second right singular vector of <span class="math inline">\(\mathbf X\)</span>), and then <span class="math display">\[\mathbf v_2^\top \mathbf S\mathbf v_2=\lambda_2.\]</span>
 We’ll prove this result in the next section.</p>
 <div id="later-principal-components" class="section level4 unnumbered hasAnchor">

@@ -2533,7 +2533,7 @@ d^{Bayes}(\mathbf x)&amp;= \arg\min_{k} \frac{1}{2}(\mathbf x-{\boldsymbol{\mu}}
 </div>
 </div>
 </section><section id="question-3" class="level2"><h2 class="anchored" data-anchor-id="question-3">Question 3</h2>
-<p>Prove Proposition 8.1 that states the discriminant regions are convex. Note that region <span class="math inline">\(\mathcal{R}\)</span> is convex and connected if for <span class="math inline">\(\mathbf x_1, \mathbf x_2 \in \mathcal{R}\)</span> we have <span class="math display">\[\lambda \mathbf x_1+(1-\lambda) \mathbf x_2 \in \mathcal{R} \mbox{ for all } \lambda \in [0,1].\]</span></p>
+<p>Prove Proposition 8.1 that states the discriminant regions are convex. Note that region <span class="math inline">\(\mathcal{R}\)</span> is convex and connected if for <span class="math inline">\(\mathbf x_1, \mathbf x_2 \in \mathcal{R}\)</span> we have <span class="math display">\[\lambda \mathbf x_1+(1-\lambda) \mathbf x_2 \in \mathcal{R} \text{ for all } \lambda \in [0,1].\]</span></p>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2552,7 +2552,7 @@ d^{Bayes}(\mathbf x)&amp;= \arg\min_{k} \frac{1}{2}(\mathbf x-{\boldsymbol{\mu}}
 \delta_i(\lambda \bx_1+(1-\lambda) \bx_2 ) &amp;= \bv_i^\top (\lambda \bx_1 + (1-\lambda)\bx_2)+c_i\\
 &amp;= \lambda (\bv_i^\top \bx_1 +c_i)+(1-\lambda)(\bv_i^\top \bx_2+c_i)\\
 &amp;= \lambda \delta_i(\bx_1)+(1-\lambda)\delta_i(\bx_2)\\
-&amp;&gt; \lambda \delta_j(\bx_1)+(1-\lambda)\delta_j(\bx_2) \mbox{ for all } j \not = i\\
+&amp;&gt; \lambda \delta_j(\bx_1)+(1-\lambda)\delta_j(\bx_2) \text{ for all } j \not = i\\
 &amp;= \delta_j(\lambda \bx_1+(1-\lambda) \bx_2 )
 \end{align*}\]</span>
 <p>Thus <span class="math inline">\(\lambda \mathbf x_1+(1-\lambda) \mathbf x_2 \in \mathcal{R}_i\)</span> and we can conclude <span class="math inline">\(\mathcal{R}_i\)</span> is connected and convex.</p>
@@ -2782,8 +2782,8 @@ plot(penguins$bill_length_mm, penguins$bill_depth_mm, col=as.integer(penguins$sp
 <li>The likelihood of <span class="math inline">\(x\)</span> for population 1 is <span class="math display">\[f_1(x) = \frac{1}{2}\]</span> and for population 2 it is <span class="math display">\[f_2(x) = 0.25^x0.75^{1-x}.\]</span>
 </li>
 </ol>
-<p>We can see that <span class="math display">\[f_1(0)&lt;f_2(0) \mbox{ and } f_1(1) &gt; f_2(1)\]</span> Thus the ML discriminant rule is <span class="math display">\[d(x) = \begin{cases} 1 \mbox{ if } x=1\\
-2 \mbox{ if } x=0
+<p>We can see that <span class="math display">\[f_1(0)&lt;f_2(0) \text{ and } f_1(1) &gt; f_2(1)\]</span> Thus the ML discriminant rule is <span class="math display">\[d(x) = \begin{cases} 1 \text{ if } x=1\\
+2 \text{ if } x=0
 \end{cases}
 \]</span></p>
 <ol start="2" type="i">

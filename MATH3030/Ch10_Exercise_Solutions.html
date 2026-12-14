@@ -2663,7 +2663,8 @@ main section.level2 { break-inside: avoid; }
 <ol type="i">
 <li><p>Under the model, the distribution of <span class="math inline">\(\mathbf y_i\)</span> given <span class="math inline">\(\mathbf x_i\)</span> is <span class="math inline">\(N_q(\mathbf B^\top \mathbf x_i, \boldsymbol{\Sigma})\)</span> which has pdf <span class="math display">\[f(\mathbf y_i| \mathbf x_i) = \frac{1}{\sqrt{|2\pi \boldsymbol{\Sigma}|}}\exp\left(- \frac{1}{2}(\mathbf y_i-\mathbf B^\top \mathbf x_i)^\top \boldsymbol{\Sigma}^{-1}(\mathbf y_i - \mathbf B^\top \mathbf x_i)\right)\]</span> The likelihood is therefore <span class="math display">\[L(\mathbf B, \boldsymbol{\Sigma}) = \frac{1}{|2\pi \boldsymbol{\Sigma}|^{n/2}}\exp\left(-\sum_{i=1}^n \frac{1}{2}(\mathbf y_i-\mathbf B^\top \mathbf x_i)^\top \boldsymbol{\Sigma}^{-1}(\mathbf y_i - \mathbf B^\top \mathbf x_i)\right)\]</span> and the log-likelihood is <span class="math display">\[\ell(\mathbf B, \boldsymbol{\Sigma}) = - \frac{n}{2}\log |2\pi \boldsymbol{\Sigma}| -\sum_{i=1}^n \frac{1}{2}(\mathbf y_i-\mathbf B^\top \mathbf x_i)^\top \boldsymbol{\Sigma}^{-1}(\mathbf y_i - \mathbf B^\top \mathbf x_i)
 \]</span></p></li>
-<li><p>This is easy to see once we expand the matrix-matrix product <span class="math display">\[\begin{align*}
+<li><p>This is easy to see once we expand the matrix-matrix product <span class="math display">\[
+\begin{aligned}
 (\mathbf Y- &amp;\mathbf X\mathbf B) \boldsymbol{\Sigma}^{-1}(\mathbf Y-\mathbf X\mathbf B)^\top\\
 &amp;=
 \begin{pmatrix}
@@ -2676,21 +2677,23 @@ main section.level2 { break-inside: avoid; }
 | &amp; &amp;|
 \end{pmatrix}\\
 &amp;=C=\{c_{ij}\}_{i,j=1}^n
-\end{align*}
+\end{aligned}
 \]</span> where <span class="math display">\[c_{ij}= (\mathbf y_i - \mathbf B^\top \mathbf x_i)^\top \boldsymbol{\Sigma}^{-1}(\mathbf y_j - \mathbf B^\top \mathbf x_j)\]</span></p></li>
 </ol>
 <p>Hence <span class="math display">\[\operatorname{tr}\left\{(\mathbf Y- \mathbf X\mathbf B) \boldsymbol{\Sigma}^{-1}(\mathbf Y-\mathbf X\mathbf B)^\top\right\}= \operatorname{tr}(C)=\sum_{i=1}^n (\mathbf y_i - \mathbf B^\top \mathbf x_i)^\top \boldsymbol{\Sigma}^{-1}(\mathbf y_i - \mathbf B^\top \mathbf x_i)\]</span> iii. <span class="math display">\[\mathbf P\mathbf X=(\mathbf I-\mathbf X(\mathbf X^\top \mathbf X)^{-1} \mathbf X^\top)\mathbf X= \mathbf X-\mathbf X=\boldsymbol 0\]</span> and <span class="math inline">\(\mathbf X^\top \mathbf P= (\mathbf P\mathbf X)^\top=\boldsymbol 0\)</span>.</p>
 <ol start="4" type="i">
-<li><p><span class="math display">\[\begin{align*}
-\operatorname{tr}\{ (\mathbf Y-\mathbf X\mathbf B) \boldsymbol{\Sigma}^{-1} (\mathbf Y-\mathbf X\mathbf B)^\top\}=\operatorname{tr}\{ (\mathbf Y-\mathbf X\hat{\mathbf B}+\mathbf X\hat{\mathbf B}-\mathbf X\mathbf B) \boldsymbol{\Sigma}^{-1} (\mathbf Y-\mathbf X\hat{\mathbf B}+\mathbf X\hat{\mathbf B}-\mathbf X\mathbf B)^\top\}\end{align*}
-\]</span> But note that <span class="math inline">\(\mathbf P\mathbf Y= \mathbf Y-\mathbf X\hat{\mathbf B}\)</span> and so <span class="math display">\[\begin{align*}
+<li><p><span class="math display">\[
+\begin{aligned}
+\operatorname{tr}\{ (\mathbf Y-\mathbf X\mathbf B) \boldsymbol{\Sigma}^{-1} (\mathbf Y-\mathbf X\mathbf B)^\top\}=\operatorname{tr}\{ (\mathbf Y-\mathbf X\hat{\mathbf B}+\mathbf X\hat{\mathbf B}-\mathbf X\mathbf B) \boldsymbol{\Sigma}^{-1} (\mathbf Y-\mathbf X\hat{\mathbf B}+\mathbf X\hat{\mathbf B}-\mathbf X\mathbf B)^\top\}\end{aligned}
+\]</span> But note that <span class="math inline">\(\mathbf P\mathbf Y= \mathbf Y-\mathbf X\hat{\mathbf B}\)</span> and so <span class="math display">\[
+\begin{aligned}
 \operatorname{tr}\{ (\mathbf Y-\mathbf X\mathbf B) \boldsymbol{\Sigma}^{-1} (\mathbf Y-\mathbf X\mathbf B)^\top\} &amp;=
 \operatorname{tr}\{ (\mathbf P\mathbf Y-\mathbf X(\hat{\mathbf B}-\mathbf B)) \boldsymbol{\Sigma}^{-1} (\mathbf P\mathbf Y-\mathbf X(\hat{\mathbf B}-\mathbf B))^\top\}\\
 &amp;=
 \operatorname{tr}\{  \boldsymbol{\Sigma}^{-1} (\mathbf P\mathbf Y-\mathbf X(\hat{\mathbf B}-\mathbf B))^\top(\mathbf P\mathbf Y-\mathbf X(\hat{\mathbf B}-\mathbf B))\}\\
 &amp;=\operatorname{tr}\{  \boldsymbol{\Sigma}^{-1} (\mathbf Y^\top \mathbf P\mathbf P\mathbf Y+ (\mathbf X(\hat{\mathbf B}-\mathbf B))^\top (\mathbf X(\hat{\mathbf B}-\mathbf B)))\}\\
 &amp;=\operatorname{tr}\{\mathbf P\mathbf Y\boldsymbol{\Sigma}^{-1}\mathbf Y^\top \mathbf P\}+\operatorname{tr}\{(\mathbf X(\hat{\mathbf B}-\mathbf B))\boldsymbol{\Sigma}^{-1} (\mathbf X(\hat{\mathbf B}-\mathbf B))^\top   \}
-\end{align*}
+\end{aligned}
 \]</span> as required, where we have used result iii) and that <span class="math inline">\(\operatorname{tr}(AB)=\operatorname{tr}(BA)\)</span>.</p></li>
 <li><p>From part iv) we can see that maximizing the log-likelihood is equivalent to minimizing <span class="math display">\[\operatorname{tr}\{(\mathbf X(\hat{\mathbf B}-\mathbf B))\boldsymbol{\Sigma}^{-1} (\mathbf X(\hat{\mathbf B}-\mathbf B))^\top\} \]</span></p></li>
 </ol>

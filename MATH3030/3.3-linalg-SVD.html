@@ -414,7 +414,7 @@ We now give a generalisation of this result which applies to <em>all</em> matric
 <p>If matrix <span class="math inline">\(\mathbf A\)</span> is not a square matrix, then it cannot have eigenvectors. Instead, it has <strong>singular vectors</strong> corresponding to <strong>singular values</strong>.
 Suppose <span class="math inline">\(\mathbf A\)</span> is an <span class="math inline">\(n\times p\)</span> matrix. Then we say <span class="math inline">\(\sigma\)</span> is a
 <strong>singular value</strong> with corresponding <strong>left</strong> and <strong>right</strong> singular vectors <span class="math inline">\(\mathbf u\)</span> and <span class="math inline">\(\mathbf v\)</span> (respectively) if
-<span class="math display">\[\mathbf A\mathbf v= \sigma \mathbf u\quad \mbox{ and }\quad \mathbf A^\top \mathbf u= \sigma \mathbf v\]</span>
+<span class="math display">\[\mathbf A\mathbf v= \sigma \mathbf u\quad \text{ and }\quad \mathbf A^\top \mathbf u= \sigma \mathbf v\]</span>
 If <span class="math inline">\(\mathbf A\)</span> is a symmetric positive semi-definite matrix then <span class="math inline">\(\mathbf u=\mathbf v\)</span> is an eigenvector and <span class="math inline">\(\sigma\)</span> is an eigenvalue (for a general symmetric matrix, <span class="math inline">\(\sigma=|\lambda|\)</span> for an eigenvalue <span class="math inline">\(\lambda\)</span>, and <span class="math inline">\(\mathbf u=\pm\mathbf v\)</span>).</p>
 <p>The singular value decomposition (SVD) <strong>diagonalizes</strong> <span class="math inline">\(\mathbf A\)</span> into a product of a matrix of left singular vectors <span class="math inline">\(\mathbf U\)</span>, a diagonal matrix of singular values <span class="math inline">\(\boldsymbol{\Sigma}\)</span>, and a matrix of right singular vectors <span class="math inline">\(\mathbf V\)</span>.</p>
 <p><span class="math display">\[\mathbf A= \mathbf U\boldsymbol{\Sigma}\mathbf V^\top.\]</span></p>
@@ -452,11 +452,11 @@ where <span class="math inline">\(\mathbf V\)</span> is a <span class="math inli
 <p>For <span class="math inline">\(i=1,\dots, r\)</span>, let <span class="math inline">\(\sigma_i =\sqrt{\lambda_i}\)</span> and let <span class="math inline">\(\mathbf u_i = \frac{1}{\sigma_i} \mathbf A\mathbf v_i\)</span>. Then the vectors <span class="math inline">\(\mathbf u_i\)</span> are orthonormal:
 <span class="math display">\[\begin{align*}
 \mathbf u_i^\top \mathbf u_j &amp;=\frac{1}{\sigma_i\sigma_j} \mathbf v_i^\top \mathbf A^\top\mathbf A\mathbf v_j\\
-&amp;=\frac{\sigma_j^2}{\sigma_i\sigma_j} \mathbf v_i^\top\mathbf v_j \quad \mbox{ as }\mathbf v_j \mbox{ is an eigenvector of } \mathbf A^\top\mathbf A\\
+&amp;=\frac{\sigma_j^2}{\sigma_i\sigma_j} \mathbf v_i^\top\mathbf v_j \quad \text{ as }\mathbf v_j \text{ is an eigenvector of } \mathbf A^\top\mathbf A\\
 &amp;=\begin{cases}
-0 &amp;\mbox{ if } i\not=j\\
-1 &amp;\mbox{ if } i=j
-\end{cases}\quad \mbox{ as the } \mathbf v_i \mbox{ are orthonormal vectors.}
+0 &amp;\text{ if } i\not=j\\
+1 &amp;\text{ if } i=j
+\end{cases}\quad \text{ as the } \mathbf v_i \text{ are orthonormal vectors.}
 \end{align*}\]</span>
 In addition
 <span class="math display">\[\mathbf A^\top\mathbf u_i = \frac{1}{\sigma_i}\mathbf A^\top\mathbf A\mathbf v_i = \frac{\sigma^2_i}{\sigma_i}\mathbf v_i = \sigma_i\mathbf v_i\]</span>
@@ -494,7 +494,7 @@ We can think of these as a list of the building blocks of <span class="math inli
 <p>In practice, we don’t compute SVDs of a matrix by hand: in R you can use the command <code>svd(A)</code> to compute the SVD of matrix <code>A</code>. However, it is informative to do the calculation yourself a few times to help fix the ideas.</p>
 <div class="example">
 <p><span id="exm:svd1" class="example"><strong>Example 3.2  </strong></span>Consider the matrix <span class="math inline">\(\mathbf A= \mathbf x\mathbf y^\top\)</span>. We can see this is a rank-1 matrix, so it only has one non-zero singular value which is <span class="math inline">\(\sigma_1 = ||\mathbf x||.||\mathbf y||\)</span>. Its SVD is given by
-<span class="math display">\[\mathbf U= \frac{1}{||\mathbf x|| }\mathbf x,\quad \mathbf V= \frac{1}{||\mathbf y|| }\mathbf y, \quad \mbox{ and } \boldsymbol{\Sigma}=  ||\mathbf x||.||\mathbf y||.\]</span></p>
+<span class="math display">\[\mathbf U= \frac{1}{||\mathbf x|| }\mathbf x,\quad \mathbf V= \frac{1}{||\mathbf y|| }\mathbf y, \quad \text{ and } \boldsymbol{\Sigma}=  ||\mathbf x||.||\mathbf y||.\]</span></p>
 </div>
 <div class="example">
 <p><span id="exm:svd2" class="example"><strong>Example 3.3  </strong></span>Let
@@ -503,14 +503,14 @@ We can think of these as a list of the building blocks of <span class="math inli
 Let’s try to find the SVD of <span class="math inline">\(\mathbf A\)</span>.</p>
 <p>We know the singular values are the square roots of the eigenvalues of <span class="math inline">\(\mathbf A\mathbf A^\top\)</span> and <span class="math inline">\(\mathbf A^\top\mathbf A\)</span>. We’ll work with the former as it is only <span class="math inline">\(2\times 2\)</span>.
 <span class="math display">\[\mathbf A\mathbf A^\top =  \left(\begin{array}{cc}17&amp;8\\
-               8&amp;17\end{array}\right) \quad \mbox{ and so } \det(\mathbf A\mathbf A^\top-\lambda \mathbf I)=(17-\lambda)^2-64
+               8&amp;17\end{array}\right) \quad \text{ and so } \det(\mathbf A\mathbf A^\top-\lambda \mathbf I)=(17-\lambda)^2-64
 \]</span></p>
 <p>Solving <span class="math inline">\(\det(\mathbf A\mathbf A^\top-\lambda \mathbf I)=0\)</span> gives the eigenvalues to be <span class="math inline">\(\lambda=25\)</span> or <span class="math inline">\(9\)</span>. Thus the singular values of <span class="math inline">\(\mathbf A\)</span> are <span class="math inline">\(\sigma_1=\sqrt{25}=5\)</span> and <span class="math inline">\(\sigma_2=\sqrt{9}=3\)</span>, and
 <span class="math display">\[\boldsymbol{\Sigma}=\left(\begin{array}{cc}5&amp;0\\
                0&amp;3\end{array}\right).\]</span></p>
 <p>The columns of <span class="math inline">\(\mathbf U\)</span> are the <em>unit</em> eigenvectors of <span class="math inline">\(\mathbf A\mathbf A^\top\)</span> which we can find by solving
 <span class="math display">\[\begin{align*}(\mathbf A\mathbf A^\top-25\mathbf I_2)\mathbf u&amp;=\left(\begin{array}{cc}-8&amp;8\\
-               8&amp;-8\end{array}\right)\left(\begin{array}{c}u_1\\u_2\\\end{array}\right)=\left(\begin{array}{c}0\\0\\\end{array}\right) \quad \mbox{ and }\\ (\mathbf A\mathbf A^\top-9\mathbf I_2)\mathbf u&amp;=\left(\begin{array}{cc}8&amp;8\\
+               8&amp;-8\end{array}\right)\left(\begin{array}{c}u_1\\u_2\\\end{array}\right)=\left(\begin{array}{c}0\\0\\\end{array}\right) \quad \text{ and }\\ (\mathbf A\mathbf A^\top-9\mathbf I_2)\mathbf u&amp;=\left(\begin{array}{cc}8&amp;8\\
                8&amp;8\end{array}\right)\left(\begin{array}{c}u_1\\u_2\\\end{array}\right)=\left(\begin{array}{c}0\\0\\\end{array}\right).\end{align*}\]</span>
 And so, remembering that the eigenvectors used to form <span class="math inline">\(\mathbf U\)</span> need to be <em>unit</em> vectors, we can see that
 <span class="math display">\[\mathbf U=\frac{1}{\sqrt{2}}\left(\begin{array}{cc}1&amp;1\\

@@ -418,8 +418,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 \]</span>
 and
 <span class="math display">\[{\mathbb{C}\operatorname{or}}(\eta_j, \eta_k)= {\mathbb{C}\operatorname{or}}(\psi_j, \psi_k)=\begin{cases}
-1 &amp;\mbox{ if } j=k\\
-0 &amp;\mbox{otherwise}
+1 &amp;\text{ if } j=k\\
+0 &amp;\text{otherwise}
 \end{cases}
 \]</span></p>
 </div>
@@ -436,7 +436,7 @@ and
 <li>The covariance matrix for the <span class="math inline">\(x\)</span>-variables, <span class="math inline">\(\mathbf S_{\mathbf x\mathbf x}\)</span>, has full rank <span class="math inline">\(p\)</span>.</li>
 </ol>
 <p>The first assumption means that
-<span class="math display">\[\mathbf S_{xx}=\frac{1}{n}\mathbf X^\top \mathbf X\quad \mbox{and}\quad \mathbf S_{xy}=\frac{1}{n}\mathbf X^\top \mathbf y,\]</span> and the second means that <span class="math inline">\((\mathbf X^\top \mathbf X)^{-1}\)</span> exists.</p>
+<span class="math display">\[\mathbf S_{xx}=\frac{1}{n}\mathbf X^\top \mathbf X\quad \text{and}\quad \mathbf S_{xy}=\frac{1}{n}\mathbf X^\top \mathbf y,\]</span> and the second means that <span class="math inline">\((\mathbf X^\top \mathbf X)^{-1}\)</span> exists.</p>
 <p>Since <span class="math inline">\(q=1\)</span>, the matrix we decompose in CCA
 <span class="math display">\[
 \mathbf Q=\mathbf S_{\mathbf x\mathbf x}^{-1/2} \mathbf S_{\mathbf xy}\mathbf S_{yy}^{-1/2}
@@ -484,22 +484,22 @@ where <span class="math inline">\(\mathbf T\)</span> (<span class="math inline">
 \end{equation}\]</span>
 In the new coordinates we have
 <span class="math display">\[
-\tilde{\mathbf S}_{\mathbf h\mathbf h}={\mathbf T} \mathbf S_{\mathbf x\mathbf x}{\mathbf T}^\top, \qquad \tilde{\mathbf S}_{\mathbf k\mathbf k}={\mathbf R}\mathbf S_{\mathbf y\mathbf y}{\mathbf R}^\top,
-\]</span>
-<span class="math display">\[
+\begin{gathered}
+\tilde{\mathbf S}_{\mathbf h\mathbf h}={\mathbf T} \mathbf S_{\mathbf x\mathbf x}{\mathbf T}^\top, \qquad \tilde{\mathbf S}_{\mathbf k\mathbf k}={\mathbf R}\mathbf S_{\mathbf y\mathbf y}{\mathbf R}^\top, \\
 \tilde{\mathbf S}_{\mathbf h\mathbf k}={\mathbf T}\mathbf S_{\mathbf x\mathbf y}{\mathbf R}^\top =
 \tilde{\mathbf S}_{\mathbf k\mathbf h}^\top,
+\end{gathered}
 \]</span>
 where here and below, a tilde above a symbol is used to indicate that the corresponding term is defined in terms of the new <span class="math inline">\(\mathbf h\)</span>, <span class="math inline">\(\mathbf k\)</span> coordinates, rather
 than the old <span class="math inline">\(\mathbf x\)</span>, <span class="math inline">\(\mathbf y\)</span> coordinates.
 Due to the fact that <span class="math inline">\(\mathbf T\)</span> and <span class="math inline">\(\mathbf R\)</span> are orthogonal,
 <span class="math display">\[
+\begin{gathered}
 \tilde{\mathbf S}_{\mathbf h\mathbf h}^{ 1/2}={\mathbf T}\mathbf S_{\mathbf x\mathbf x}^{ 1/2}{\mathbf T}^\top, \qquad
-\tilde{\mathbf S}_{\mathbf h\mathbf h}^{ -1/2}={\mathbf T}\mathbf S_{\mathbf x\mathbf x}^{ -1/2}{\mathbf T}^\top
-\]</span>
-<span class="math display">\[
+\tilde{\mathbf S}_{\mathbf h\mathbf h}^{ -1/2}={\mathbf T}\mathbf S_{\mathbf x\mathbf x}^{ -1/2}{\mathbf T}^\top, \\
 \tilde{\mathbf S}_{\mathbf k\mathbf k}^{ 1/2}={\mathbf R}\mathbf S_{\mathbf y\mathbf y}^{ 1/2}{\mathbf R}^\top \qquad \text{and} \qquad
 \tilde{\mathbf S}_{\mathbf k\mathbf k}^{ -1/2}={\mathbf R}\mathbf S_{\mathbf y\mathbf y}^{- 1/2}{\mathbf R}^\top.
+\end{gathered}
 \]</span>
 The analogue of <a href="5.3-properties.html#eq:Axy">(5.13)</a> in the new coordinates is given by
 <span class="math display">\[\begin{align*}
